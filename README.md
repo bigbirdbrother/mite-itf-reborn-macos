@@ -1,7 +1,12 @@
-# MITE 1.6.4 + ITF-Reborn 17.3.4 —— 本机游戏目录
+# MITE 1.6.4 + ITF-Reborn 17.3.4 整合包
 
 Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17.3.4，
 基于 FishModLoader v3.4.4，从「MITE R196 多模组整合包 v1.3.3」移植了 64 个 mod。
+
+本仓库负责整合包分发与配置备份；核心 mod 与启动器来自原作者：
+
+- [MinecraftIsTooEasy/ITF-Reborn](https://github.com/MinecraftIsTooEasy/ITF-Reborn)
+- [voxelum/x-minecraft-launcher](https://github.com/voxelum/x-minecraft-launcher)（XMCL）
 
 ## 环境
 
@@ -18,7 +23,21 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 整合包以 **ITF-Reborn 17.3.4** 作为版本号；`1.6.4-MITE` 只是底层客户端版本，
 两者不要混用。XMCL 整合包、实例名和版本 id 都使用 `ITF-Reborn-17.3.4`。
 
-## 启动
+## 快速开始（推荐：XMCL 导入）
+
+1. 安装 [XMCL](https://github.com/voxelum/x-minecraft-launcher)。
+2. 到 [Releases](https://github.com/bigbirdbrother/mite-itf/releases/latest) 下载
+   `MITE-ITF-Reborn-17.3.4-xmcl.zip`。
+3. 把 zip 直接拖进 XMCL 窗口导入实例（需要 XMCL 0.7x；旧版用 `share/install-to-xmcl.sh` 手动安装）。
+4. 点实例的「安装 / 修复」拉取 legacy 资源（约 150 MB），然后启动。
+5. 需要 LittleSkin 皮肤时，编辑实例目录的 `config/littleskin.properties`。
+
+整合包已带好 MITE 客户端、FishModLoader、69 个 mod、官方资源包和空白 LittleSkin 配置。
+详细导入与排错说明见 [share/使用说明.md](share/使用说明.md)。
+
+## 备选：直接启动（不使用启动器）
+
+仅用于开发调试或没有 XMCL 的环境：
 
 ```bash
 ./launch-mite.sh [玩家名] [最大堆MB] [初始堆MB]
