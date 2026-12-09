@@ -34,13 +34,13 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
    `MITE-ITF-Reborn-17.3.4-xmcl.zip`。
 3. 把 zip 直接拖进 XMCL 窗口导入实例（需要 XMCL 0.7x；旧版用 `share/install-to-xmcl.sh` 手动安装）。
 4. 点实例的「安装 / 修复」拉取 legacy 资源（约 150 MB），然后启动。
-5. 需要 LittleSkin 皮肤时，编辑实例目录的 `config/littleskin.properties`。
+5. 登录账号选择 **LittleSkin**，输入用户名和密码即可；XMCL 会自动加载你当前的装扮，不需要再改 `config/littleskin.properties`。
 
 导入成功后的实例应类似下图（版本名形如 `mmc-MITE-ITF-Reborn-17.3.4-<hash>`）：
 
 ![XMCL 导入成功后的 MITE-ITF-Reborn 17.3.4 实例](docs/images/xmcl-import-success.png)
 
-整合包已带好 MITE 客户端、FishModLoader、69 个 mod、官方资源包和空白 LittleSkin 配置。
+整合包已带好 MITE 客户端、FishModLoader、69 个 mod 和官方资源包；皮肤通过 XMCL 的 LittleSkin 登录自动加载。
 详细导入与排错说明见 [share/使用说明.md](share/使用说明.md)。
 
 > 仅在 macOS（Apple Silicon）上实测；Windows / Linux 理论上可用 XMCL 导入，但未经验证。
@@ -60,6 +60,9 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 # x86_64 回退版（arm64 无手柄支持，需要手柄时用这个）
 ./launch-mite-x64.sh
 ```
+
+> 不用 XMCL、直接跑 `launch-mite.sh` 时，LittleSkin 账号仍需写在 `config/littleskin.properties`；
+> XMCL 导入的用户不需要。
 
 **两条必需 JVM 参数，缺一个就崩**：
 
@@ -81,7 +84,7 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 | 文件 | 用途 | 模板 |
 |---|---|---|
 | `.env` | 存档仓库地址、默认玩家名 | `.env.example` |
-| `config/littleskin.properties` | LittleSkin 账号/令牌 | `config/littleskin.properties.example` |
+| `config/littleskin.properties` | 仅备选直接启动（`launch-mite.sh`）时使用；XMCL 登录不需要 | `config/littleskin.properties.example` |
 
 这两个文件只留在本地；分享请用 `share/build-xmcl-pack.sh`（它会写入空白模板，不会带上 `.env`）。
 
