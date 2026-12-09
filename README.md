@@ -36,6 +36,10 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 4. 点实例的「安装 / 修复」拉取 legacy 资源（约 150 MB），然后启动。
 5. 需要 LittleSkin 皮肤时，编辑实例目录的 `config/littleskin.properties`。
 
+导入成功后的实例应类似下图（版本名形如 `mmc-MITE-ITF-Reborn-17.3.4-<hash>`）：
+
+![XMCL 导入成功后的 MITE-ITF-Reborn 17.3.4 实例](docs/images/xmcl-import-success.png)
+
 整合包已带好 MITE 客户端、FishModLoader、69 个 mod、官方资源包和空白 LittleSkin 配置。
 详细导入与排错说明见 [share/使用说明.md](share/使用说明.md)。
 
