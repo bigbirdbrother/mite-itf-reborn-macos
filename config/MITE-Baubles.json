@@ -1,0 +1,11 @@
+{
+  "ring": {
+    "_comment": "矿工指环的物品ID (4000-31999)",
+    "value": 6667
+  },
+  "splitSurvivalCreative": {
+    "_comment": "Split Baubles inventory for survival and creative game modes.",
+    "value": false
+  },
+  "config_version": 1
+}

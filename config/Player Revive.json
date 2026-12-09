@@ -1,0 +1,19 @@
+{
+  "Values": {
+    "playerrevive.playerReviveTime": {
+      "value": 100,
+      "useSlider": false,
+      "comment": "playerrevive.playerReviveTime"
+    },
+    "playerrevive.playerReviveSurviveTime": {
+      "value": 1200,
+      "useSlider": false,
+      "comment": "playerrevive.playerReviveSurviveTime"
+    },
+    "playerrevive.exhaustion": {
+      "value": 0.24,
+      "useSlider": false,
+      "comment": "playerrevive.exhaustion"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# LittleSkin Loader for MITE 1.6.4 + FishModLoader
+# 复制本文件为 config/littleskin.properties 后按需填写
+#
+# ---- Yggdrasil 外置登录(和 XMCL/HMCL 的"设置为 LittleSkin"是同一套) ----
+# 首次填 account + password，登录成功后 accessToken/profileId 会自动写入，
+# 之后可以把 password 清空，靠 refresh 自动续期。
+server=https://littleskin.cn/api/yggdrasil
+account=
+password=
+accessToken=
+clientToken=mite-littleskin-loader
+# profile 填 LittleSkin 角色名; 留空 = 用登录时选中的角色
+profile=
+profileId=
+
+# ---- 皮肤来源 ----
+# skinUrl/capeUrl 里的 %s 会被替换成 LittleSkin 角色名
+skinUrl=https://littleskin.cn/skin/%s.png
+capeUrl=https://littleskin.cn/cape/%s.png
+capeEnabled=false
+# scope: self=只有自己 / all=所有玩家 / whitelist=白名单
+scope=self
+whitelist=
+# nameMap: 游戏内ID=LittleSkin角色名，多个用逗号分隔
+nameMap=
+# modelType: auto=自动判断 slim / wide=强制宽手臂 / slim=强制转宽
+modelType=auto
+# flatten: 把 64x64 皮肤第二层的夹克/袖子/裤子烘焙进第一层(1.6.4 只有单层模型)
+flatten=true
+# flattenHat: 烘焙时是否包含帽子
+flattenHat=true
+enabled=true

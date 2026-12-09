@@ -1,0 +1,134 @@
+{
+  "HotKeys": {
+    "selectionBox.openConfig": {
+      "hotkey": {
+        "keys": "M,B"
+      },
+      "comment": "Open this config screen."
+    }
+  },
+  "Values": {
+    "selectionBox.enableBlockOutline": {
+      "value": true,
+      "comment": "Render colored block selection outlines."
+    },
+    "selectionBox.enableEntityOutline": {
+      "value": true,
+      "comment": "Render colored F3+B entity outlines."
+    },
+    "selectionBox.entityHitboxRenderMode": {
+      "value": "MODERN",
+      "comment": "Render entity hitboxes before entities like old versions or after entities like modern versions."
+    },
+    "selectionBox.blockPreset": {
+      "value": "CUSTOM",
+      "comment": "Preset style for block selection highlights."
+    },
+    "selectionBox.colorMode": {
+      "value": "GRADIENT",
+      "comment": "Use an animated gradient or a single solid block outline color."
+    },
+    "selectionBox.solidColor": {
+      "color": "#FFFF4D4D",
+      "comment": "The single block outline color used in solid mode."
+    },
+    "selectionBox.gradientStartColor": {
+      "color": "#FFFF4D4D",
+      "comment": "Block gradient start color."
+    },
+    "selectionBox.gradientEndColor": {
+      "color": "#FF4DD2FF",
+      "comment": "Block gradient end color. Ignored in solid mode."
+    },
+    "selectionBox.gradientMode": {
+      "value": "HSV",
+      "comment": "RGB or HSV block gradient interpolation."
+    },
+    "selectionBox.cycleSeconds": {
+      "value": 3.0,
+      "useSlider": true,
+      "comment": "Time for one full block color cycle."
+    },
+    "selectionBox.lineWidth": {
+      "value": 3.0,
+      "useSlider": true,
+      "comment": "Block outline line width."
+    },
+    "selectionBox.alpha": {
+      "value": 204,
+      "useSlider": true,
+      "comment": "Block outline alpha (opacity)."
+    },
+    "selectionBox.blockFillMode": {
+      "value": "OUTLINE_ONLY",
+      "comment": "Render only the block outline, only the fill, or both."
+    },
+    "selectionBox.blockOutlineVisibility": {
+      "value": "NORMAL",
+      "comment": "Whether block outlines respect depth or render through walls."
+    },
+    "selectionBox.blockFillVisibility": {
+      "value": "NORMAL",
+      "comment": "Whether block fill respects depth or renders through walls."
+    },
+    "selectionBox.blockAnimationMode": {
+      "value": "ANIMATED",
+      "comment": "Block outline animation behavior."
+    },
+    "selectionBox.entityPreset": {
+      "value": "CUSTOM",
+      "comment": "Preset style for entity hitbox highlights."
+    },
+    "selectionBox.entityColorMode": {
+      "value": "GRADIENT",
+      "comment": "Use an animated gradient or a single solid entity outline color."
+    },
+    "selectionBox.entitySolidColor": {
+      "color": "#FFFF4D4D",
+      "comment": "The single entity outline color used in solid mode."
+    },
+    "selectionBox.entityGradientStartColor": {
+      "color": "#FFFF4D4D",
+      "comment": "Entity gradient start color."
+    },
+    "selectionBox.entityGradientEndColor": {
+      "color": "#FF4DD2FF",
+      "comment": "Entity gradient end color. Ignored in solid mode."
+    },
+    "selectionBox.entityGradientMode": {
+      "value": "HSV",
+      "comment": "RGB or HSV entity gradient interpolation."
+    },
+    "selectionBox.entityCycleSeconds": {
+      "value": 3.0,
+      "useSlider": true,
+      "comment": "Time for one full entity color cycle."
+    },
+    "selectionBox.entityLineWidth": {
+      "value": 3.0,
+      "useSlider": true,
+      "comment": "Entity outline line width."
+    },
+    "selectionBox.entityAlpha": {
+      "value": 204,
+      "useSlider": true,
+      "comment": "Entity outline alpha (opacity)."
+    },
+    "selectionBox.entityFillMode": {
+      "value": "OUTLINE_ONLY",
+      "comment": "Render only the entity outline, only the fill, or both."
+    },
+    "selectionBox.entityOutlineVisibility": {
+      "value": "NORMAL",
+      "comment": "Whether entity outlines respect depth or render through walls."
+    },
+    "selectionBox.entityFillVisibility": {
+      "value": "NORMAL",
+      "comment": "Whether entity fill respects depth or renders through walls."
+    },
+    "selectionBox.entityAnimationMode": {
+      "value": "ANIMATED",
+      "comment": "Entity outline animation behavior."
+    }
+  }
+}

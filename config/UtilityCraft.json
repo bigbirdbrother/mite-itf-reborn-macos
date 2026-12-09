@@ -1,0 +1,16 @@
+{
+  "Values": {
+    "utilitycraft.rapierAttackSound": {
+      "value": false,
+      "comment": "config.comment.utilitycraft.rapierAttackSound"
+    },
+    "utilitycraft.saberAttackSound": {
+      "value": false,
+      "comment": "config.comment.utilitycraft.saberAttackSound"
+    },
+    "utilitycraft.nunchakuAttackSound": {
+      "value": false,
+      "comment": "config.comment.utilitycraft.nunchakuAttackSound"
+    }
+  }
+}

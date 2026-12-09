@@ -1,0 +1,67 @@
+{
+  "HotKeys": {
+    "simplebackpack.openBackpack": {
+      "hotkey": {
+        "keys": "B"
+      },
+      "comment": "打开背包快捷键"
+    }
+  },
+  "Values": {
+    "simplebackpack.backpackLeatherSize": {
+      "value": 9,
+      "useSlider": false,
+      "comment": "皮革背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数）"
+    },
+    "simplebackpack.backpackCopperSize": {
+      "value": 18,
+      "useSlider": false,
+      "comment": "铜背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数）"
+    },
+    "simplebackpack.backpackIronSize": {
+      "value": 27,
+      "useSlider": false,
+      "comment": "铁背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数）"
+    },
+    "simplebackpack.backpackAncientMetalSize": {
+      "value": 36,
+      "useSlider": false,
+      "comment": "远古金属背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数）"
+    },
+    "simplebackpack.backpackMithrilSize": {
+      "value": 45,
+      "useSlider": false,
+      "comment": "秘银背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数）"
+    },
+    "simplebackpack.backpackAdamantiumSize": {
+      "value": 54,
+      "useSlider": false,
+      "comment": "艾德曼背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数）"
+    },
+    "simplebackpack.backpackNickelSize": {
+      "value": 27,
+      "useSlider": false,
+      "comment": "镍背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数，需ITF-Reborn）"
+    },
+    "simplebackpack.backpackTungstenSize": {
+      "value": 36,
+      "useSlider": false,
+      "comment": "钨钢背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数，需ITF-Reborn）"
+    },
+    "simplebackpack.backpackUruSize": {
+      "value": 72,
+      "useSlider": false,
+      "comment": "乌鲁金属背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数，需ITF-Reborn）"
+    },
+    "simplebackpack.backpackVibraniumSize": {
+      "value": 72,
+      "useSlider": false,
+      "comment": "振金背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数，需MITE-ITE）"
+    },
+    "simplebackpack.backpackInfinitySize": {
+      "value": 133,
+      "useSlider": false,
+      "comment": "无尽背包的格子数（\u003c\u003d133为9的倍数，\u003e133为19的倍数，需BeyondExtreme）"
+    }
+  }
+}

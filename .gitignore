@@ -1,0 +1,85 @@
+# ============================================================
+#  MITE 1.6.4 + ITF 游戏目录 —— Git 忽略规则
+#
+#  原则：只把「环境配置」和「mod 组合」纳入版本管理，
+#  运行时产物、可重新下载的大文件、存档全部排除。
+# ============================================================
+
+# ---------- 运行时产物 ----------
+logs/
+crash-reports/
+*.log
+*.log.*
+*.lck
+output-client*.log*
+output-server*.log*
+suspicious.log*
+hs_err_pid*.log
+# FML 3.x 的 remap 缓存，改 mod 后删掉即可重建
+.fml/
+
+# ---------- 存档与玩家数据 ----------
+# 存档由 save-tools/ 同步到独立 GitHub 仓库 (地址在 .env 的 MITE_SAVES_REPO)，
+# 这里不重复纳入版本管理，避免大文件进历史。
+MITE/saves/
+MITE/stats/
+
+# ---------- 可重新下载 / 体积庞大的依赖 ----------
+# 资源索引与虚拟资源包 (~149 MB)，由安装器按需下载
+assets/
+# FML / LWJGL / Guava 等三方库 (~45 MB)，版本由 1.6.4-MITE.json 固定
+libraries/
+# 内置 JRE (~254 MB)
+runtime/
+# 早期字体实验的废弃中间产物，不是当前方案
+font-backup/
+
+# ---------- 安装器产物的二进制 ----------
+# versions/ 下的 jar 与 dylib 由安装器下载/编译，体积大且不手改；
+# 只保留版本描述 json（记录依赖与加载器版本）。
+versions/**/*.jar
+versions/**/*-natives/
+versions/**/*-natives-arm64/
+
+# ---------- 操作系统 / 编辑器 ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---------- ITF 运行时生成的代理数据 ----------
+# MITE/reference/ 下的表由 ITF 在启动时按当前 mod 组合重新导出
+# (新增 mod 会让方块 metadata 变体展开, 内容随之变化)。
+# 它反映运行态而非配置意图, 且每次启动都可能微变, 单独归类避免污染主配置历史。
+MITE/reference/
+
+# ---------- 各 mod 自己产生的缓存 ----------
+# MapWriter 小地图缓存的世界数据 (运行时会重建)
+saves/
+# spark 性能分析器的临时采样文件 (含 .jfr / .so 中间产物)
+config/spark/tmp/
+config/spark/tmp-client/
+config/spark/*.jfr
+
+
+# NetMusic 的 VIP 音乐功能需要填入网易云/QQ 音乐 cookie。
+# 这类凭证属于个人隐私, 一旦填入就不该进版本库。
+config/netmusic-player-vip-cookies.json
+
+# ---------- 分享用整合包 ----------
+# share/ 下的脚本与说明文档进版本库; 打包产物(zip, ~77 MB)不进,
+# 需要时用 ./share/build-xmcl-pack.sh 重新生成。
+share/*.zip
+
+# ---------- 本地私有配置 ----------
+# 真实仓库地址、默认玩家名等本地私有值；模板见 .env.example
+.env
+
+# ---------- LittleSkin Loader ----------
+# mod 的编译产物（./build.sh 重新生成即可）
+mod-src/**/build/
+# 该文件里会写 LittleSkin 账号/密码/访问令牌，属于个人凭证，不进版本库。
+# 模板见 config/littleskin.properties.example
+config/littleskin.properties

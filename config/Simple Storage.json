@@ -1,0 +1,69 @@
+{
+  "HotKeys": {
+    "ezstorage.emiFillSearchHotkey": {
+      "hotkey": {
+        "keys": "F"
+      },
+      "comment": "ezstorage.emiFillSearchHotkey"
+    }
+  },
+  "Values": {
+    "ezstorage.basicCapacity": {
+      "value": 400,
+      "useSlider": true,
+      "comment": "ezstorage.basicCapacity"
+    },
+    "ezstorage.condensedCapacity": {
+      "value": 4000,
+      "useSlider": true,
+      "comment": "ezstorage.condensedCapacity"
+    },
+    "ezstorage.hyperCapacity": {
+      "value": 400000,
+      "useSlider": true,
+      "comment": "ezstorage.hyperCapacity"
+    },
+    "ezstorage.maxItemTypes": {
+      "value": 0,
+      "useSlider": true,
+      "comment": "ezstorage.maxItemTypes"
+    },
+    "ezstorage.focusGuiInput": {
+      "value": false,
+      "comment": "ezstorage.focusGuiInput"
+    },
+    "ezstorage.guiSortMode": {
+      "value": "NAME",
+      "comment": "ezstorage.guiSortMode"
+    },
+    "ezstorage.guiSortOrder": {
+      "value": "DESCENDING",
+      "comment": "ezstorage.guiSortOrder"
+    },
+    "ezstorage.guiSearchMode": {
+      "value": "STANDARD",
+      "comment": "ezstorage.guiSearchMode"
+    },
+    "ezstorage.guiSaveSearch": {
+      "value": false,
+      "comment": "ezstorage.guiSaveSearch"
+    },
+    "ezstorage.guiAutoRefill": {
+      "value": true,
+      "comment": "ezstorage.guiAutoRefill"
+    },
+    "ezstorage.guiSearchText": {
+      "value": "",
+      "comment": "ezstorage.guiSearchText"
+    },
+    "ezstorage.renderCraftingPreview": {
+      "value": true,
+      "comment": "ezstorage.renderCraftingPreview"
+    },
+    "ezstorage.itemCountFontScalePercent": {
+      "value": 50,
+      "useSlider": true,
+      "comment": "ezstorage.itemCountFontScalePercent"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "Values": {
+    "uncannybaubles.luckyCloverDropProbability": {
+      "value": 1.0E-4,
+      "useSlider": true,
+      "comment": "uncannybaubles.luckyCloverDropProbability"
+    },
+    "uncannybaubles.spiderBezoarDropProbability": {
+      "value": 0.01,
+      "useSlider": true,
+      "comment": "uncannybaubles.spiderBezoarDropProbability"
+    },
+    "uncannybaubles.fireElementalLavaCharmDropProbability": {
+      "value": 0.01,
+      "useSlider": true,
+      "comment": "uncannybaubles.fireElementalLavaCharmDropProbability"
+    },
+    "uncannybaubles.witchRegenRingDropProbability": {
+      "value": 0.1,
+      "useSlider": true,
+      "comment": "uncannybaubles.witchRegenRingDropProbability"
+    },
+    "uncannybaubles.cowEternalSteakDropProbability": {
+      "value": 0.002,
+      "useSlider": true,
+      "comment": "uncannybaubles.cowEternalSteakDropProbability"
+    },
+    "uncannybaubles.horseLuckyHorseshoeDropProbability": {
+      "value": 0.05,
+      "useSlider": true,
+      "comment": "uncannybaubles.horseLuckyHorseshoeDropProbability"
+    },
+    "uncannybaubles.ancientBoneLordNecklaceDropProbability": {
+      "value": 0.05,
+      "useSlider": true,
+      "comment": "uncannybaubles.ancientBoneLordNecklaceDropProbability"
+    },
+    "uncannybaubles.hermesBootsPhaseSpiderDropProbability": {
+      "value": 0.05,
+      "useSlider": true,
+      "comment": "uncannybaubles.hermesBootsPhaseSpiderDropProbability"
+    },
+    "uncannybaubles.diggingClawsSilverfishDropProbability": {
+      "value": 0.02,
+      "useSlider": true,
+      "comment": "uncannybaubles.diggingClawsSilverfishDropProbability"
+    },
+    "uncannybaubles.ghastShinyRedBalloonDropProbability": {
+      "value": 0.05,
+      "useSlider": true,
+      "comment": "uncannybaubles.ghastShinyRedBalloonDropProbability"
+    },
+    "uncannybaubles.kittySlippersTempleChestProbability": {
+      "value": 0.2,
+      "useSlider": true,
+      "comment": "uncannybaubles.kittySlippersTempleChestProbability"
+    },
+    "uncannybaubles.fierceKittySlippersDungeonChestProbability": {
+      "value": 0.15,
+      "useSlider": true,
+      "comment": "uncannybaubles.fierceKittySlippersDungeonChestProbability"
+    },
+    "uncannybaubles.pocketPistonBlacksmithChestProbability": {
+      "value": 0.5,
+      "useSlider": true,
+      "comment": "uncannybaubles.pocketPistonBlacksmithChestProbability"
+    },
+    "uncannybaubles.lavaCharmFortressChestProbability": {
+      "value": 0.15,
+      "useSlider": true,
+      "comment": "uncannybaubles.lavaCharmFortressChestProbability"
+    },
+    "uncannybaubles.bottledCloudDungeonChestProbability": {
+      "value": 0.05,
+      "useSlider": true,
+      "comment": "uncannybaubles.bottledCloudDungeonChestProbability"
+    },
+    "uncannybaubles.regenRingSwampHutChestProbability": {
+      "value": 0.15,
+      "useSlider": true,
+      "comment": "uncannybaubles.regenRingSwampHutChestProbability"
+    },
+    "uncannybaubles.waterWalkerFishingProbability": {
+      "value": 0.15,
+      "useSlider": true,
+      "comment": "uncannybaubles.waterWalkerFishingProbability"
+    },
+    "uncannybaubles.shinyRedBalloonFishingProbability": {
+      "value": 0.05,
+      "useSlider": true,
+      "comment": "uncannybaubles.shinyRedBalloonFishingProbability"
+    },
+    "uncannybaubles.onionRingChestProbability": {
+      "value": 0.2,
+      "useSlider": true,
+      "comment": "uncannybaubles.onionRingChestProbability"
+    },
+    "uncannybaubles.eternalSteakCooldownTicks": {
+      "value": 600,
+      "useSlider": true,
+      "comment": "uncannybaubles.eternalSteakCooldownTicks"
+    }
+  }
+}

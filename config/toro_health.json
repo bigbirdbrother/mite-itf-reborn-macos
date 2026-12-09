@@ -1,0 +1,47 @@
+{
+  "Values": {
+    "toro_health.show_entity_model": {
+      "value": true,
+      "comment": "显示实体3D模型"
+    },
+    "toro_health.show_damage_particles": {
+      "value": true,
+      "comment": "显示伤害数字粒子"
+    },
+    "toro_health.entity_status_display": {
+      "value": "HEARTS",
+      "comment": "血量样式"
+    },
+    "toro_health.status_display_position": {
+      "value": "TOP_LEFT",
+      "comment": "显示位置"
+    },
+    "toro_health.skin": {
+      "value": "BASIC",
+      "comment": "皮肤"
+    },
+    "toro_health.status_display_x": {
+      "value": 0,
+      "useSlider": true,
+      "comment": "X偏移"
+    },
+    "toro_health.status_display_y": {
+      "value": 0,
+      "useSlider": true,
+      "comment": "Y偏移"
+    },
+    "toro_health.hide_delay": {
+      "value": 400,
+      "useSlider": true,
+      "comment": "隐藏延迟(ms)"
+    },
+    "toro_health.damage_color": {
+      "color": "#FFFF0000",
+      "comment": "伤害数字颜色"
+    },
+    "toro_health.heal_color": {
+      "color": "#FF00FF00",
+      "comment": "治疗数字颜色"
+    }
+  }
+}

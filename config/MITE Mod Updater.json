@@ -1,0 +1,32 @@
+{
+  "HotKeys": {
+    "mite-mod-updater.openUpdateScreen": {
+      "hotkey": {
+        "keys": ""
+      },
+      "comment": "mite-mod-updater.openUpdateScreen"
+    }
+  },
+  "Values": {
+    "mite-mod-updater.enabled": {
+      "value": true,
+      "comment": "mite-mod-updater.enabled"
+    },
+    "mite-mod-updater.updateUrl": {
+      "value": "https://updates.moddedmite.top/v1/mods/latest",
+      "comment": "mite-mod-updater.updateUrl"
+    },
+    "mite-mod-updater.includePrerelease": {
+      "value": false,
+      "comment": "mite-mod-updater.includePrerelease"
+    },
+    "mite-mod-updater.notificationMode": {
+      "value": "OFF",
+      "comment": "mite-mod-updater.notificationMode"
+    },
+    "mite-mod-updater.debugLogging": {
+      "value": false,
+      "comment": "mite-mod-updater.debugLogging"
+    }
+  }
+}

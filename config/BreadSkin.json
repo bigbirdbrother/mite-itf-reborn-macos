@@ -1,0 +1,53 @@
+{
+  "Values": {
+    "显示饱和度": {
+      "value": true,
+      "comment": "饱和度显示总开关"
+    },
+    "饱和度的显示高度": {
+      "value": 0,
+      "useSlider": true,
+      "comment": "每1单位为一行,增加数值为上升(类苹果皮模式无效)"
+    },
+    "类苹果皮模式": {
+      "value": false,
+      "comment": "在饱食度描边显示饱和度"
+    },
+    "绘制营养条": {
+      "value": true
+    },
+    "绘制胰岛素抵抗条": {
+      "value": false
+    },
+    "绘制脂肪营养条": {
+      "value": false
+    },
+    "breadSkin.nutritionBarMode": {
+      "value": "Separate"
+    },
+    "breadSkin.nutritionInfoMode": {
+      "value": "Mixed"
+    },
+    "二次递减": {
+      "value": true,
+      "comment": "ITF同款, 在营养接近满时更容易察觉变化"
+    },
+    "左侧营养条横向位置偏移": {
+      "value": 0,
+      "useSlider": true
+    },
+    "右侧营养条横向位置偏移": {
+      "value": 0,
+      "useSlider": true
+    },
+    "营养条纵向位置偏移": {
+      "value": 0,
+      "useSlider": true
+    },
+    "营养值上限覆盖": {
+      "value": 160000,
+      "useSlider": false,
+      "comment": "一般会自动探测, 你也可以手动设置"
+    }
+  }
+}

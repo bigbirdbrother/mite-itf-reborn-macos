@@ -1,0 +1,14 @@
+{
+  "Values": {
+    "containerpreview.previewScale": {
+      "value": 1.0,
+      "useSlider": true,
+      "comment": "containerpreview.previewScale"
+    },
+    "containerpreview.previewAlpha": {
+      "value": 1.0,
+      "useSlider": true,
+      "comment": "containerpreview.previewAlpha"
+    }
+  }
+}

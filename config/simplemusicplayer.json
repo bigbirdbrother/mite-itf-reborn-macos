@@ -1,0 +1,33 @@
+{
+  "HotKeys": {
+    "simplemusicplayer.nextMusic": {
+      "hotkey": {
+        "keys": ""
+      },
+      "comment": "切换到下一首音乐"
+    },
+    "simplemusicplayer.prevMusic": {
+      "hotkey": {
+        "keys": ""
+      },
+      "comment": "切换到上一首音乐"
+    },
+    "simplemusicplayer.pauseMusic": {
+      "hotkey": {
+        "keys": ""
+      },
+      "comment": "暂停/恢复音乐播放"
+    }
+  },
+  "Values": {
+    "simplemusicplayer.playInterval": {
+      "value": 0,
+      "useSlider": false,
+      "comment": "音乐之间的播放间隔（秒，0表示连续播放）"
+    },
+    "simplemusicplayer.showWelcomeMessage": {
+      "value": true,
+      "comment": "首次进入世界时显示音乐目录提示消息"
+    }
+  }
+}

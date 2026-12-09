@@ -1,0 +1,34 @@
+{
+  "Values": {
+    "玩家模型渲染": {
+      "value": false
+    },
+    "玩家模型渲染横向偏移": {
+      "value": 98,
+      "useSlider": true
+    },
+    "玩家模型渲染纵向偏移": {
+      "value": 14,
+      "useSlider": true
+    },
+    "玩家模型渲染大小": {
+      "value": 18,
+      "useSlider": true
+    },
+    "音乐随机间隔": {
+      "value": 12000,
+      "useSlider": false,
+      "comment": ""
+    },
+    "音乐固定间隔": {
+      "value": 12000,
+      "useSlider": false,
+      "comment": ""
+    },
+    "灰色史莱姆概率": {
+      "value": 100,
+      "useSlider": false,
+      "comment": ""
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "Gamma Option Max Limit": {
+    "_comment": "亮度选项上限值",
+    "value": 1.0
+  },
+  "Use Modern Create World Gui": {
+    "_comment": "使用1.19.4+的创建世界界面",
+    "value": true
+  },
+  "Use Modern Resource Pack Gui": {
+    "_comment": "使用1.7+的资源包界面",
+    "value": true
+  },
+  "Use Font Fix": {
+    "_comment": "开启字体修复",
+    "value": true
+  },
+  "Use TTF Font": {
+    "_comment": "使用资源包中的TTF字体",
+    "value": true
+  },
+  "Free Dev Allow Cheat": {
+    "_comment": "免dev允许作弊",
+    "value": true
+  },
+  "config_version": 1
+}

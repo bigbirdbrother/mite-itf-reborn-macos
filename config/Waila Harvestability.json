@@ -1,0 +1,49 @@
+{
+  "Values": {
+    "harvestability.harvestlevel": {
+      "value": true
+    },
+    "harvestability.harvestlevel_simple": {
+      "value": true
+    },
+    "harvestability.harvestlevel.sneakingonly": {
+      "value": false
+    },
+    "harvestability.effectivetool": {
+      "value": true
+    },
+    "harvestability.effectivetool.sneakingonly": {
+      "value": false
+    },
+    "harvestability.currentlyharvestable": {
+      "value": true
+    },
+    "harvestability.currentlyharvestable.sneakingonly": {
+      "value": false
+    },
+    "harvestability.oresonly": {
+      "value": false
+    },
+    "harvestability.minimal": {
+      "value": true
+    },
+    "harvestability.unharvestableonly": {
+      "value": false
+    },
+    "harvestability.toolrequiredonly": {
+      "value": true
+    },
+    "harvestability.shearability": {
+      "value": true
+    },
+    "harvestability.shearability.sneakingonly": {
+      "value": true
+    },
+    "harvestability.silktouchability": {
+      "value": true
+    },
+    "harvestability.silktouchability.sneakingonly": {
+      "value": true
+    }
+  }
+}

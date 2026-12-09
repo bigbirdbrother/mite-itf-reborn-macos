@@ -1,0 +1,87 @@
+{
+  "HotKeys": {
+    "打开配置屏幕": {
+      "hotkey": {
+        "keys": "I,C"
+      }
+    },
+    "整理物品栏": {
+      "hotkey": {
+        "keys": "R"
+      },
+      "comment": "按区域进行, 自动兼容几乎所有模组"
+    },
+    "丢出相同物品": {
+      "hotkey": {
+        "keys": "LSHIFT,Q"
+      }
+    },
+    "清空区域": {
+      "hotkey": {
+        "keys": "SPACE,Q"
+      },
+      "comment": "全部丢出"
+    },
+    "交易补货": {
+      "hotkey": {
+        "keys": "SPACE"
+      },
+      "comment": "类似高版本空格补货"
+    },
+    "移动相同物品(修饰键)": {
+      "hotkey": {
+        "keys": "LCONTROL"
+      },
+      "comment": "左键并按下可以移动相同物品"
+    },
+    "移动全部(修饰键)": {
+      "hotkey": {
+        "keys": "SPACE"
+      },
+      "comment": "左键并按下可以移动全部物品"
+    },
+    "分散物品(修饰键)": {
+      "hotkey": {
+        "keys": "LMENU"
+      },
+      "comment": "按住时点击会尝试将手中物品均分到点击区域全部槽位"
+    }
+  },
+  "Values": {
+    "连续操作": {
+      "value": true,
+      "comment": "长按Shift和左键时能连续移动物品"
+    },
+    "ommc.wheel_moving_order": {
+      "value": "DEFAULT"
+    },
+    "更好的快速移动": {
+      "value": true,
+      "comment": "例如将物品送入工作台"
+    },
+    "更好的关闭容器": {
+      "value": true,
+      "comment": "关闭屏幕时不再丢出"
+    },
+    "ommc.cached_sorting": {
+      "value": true,
+      "comment": "相比直接操作, 可减少发包"
+    },
+    "ommc.item_sorting_order": {
+      "value": "CREATIVE_INVENTORY"
+    },
+    "ommc.auto_crafting": {
+      "value": false
+    },
+    "ommc.auto_restock": {
+      "value": true,
+      "comment": "使mite内置补货更快"
+    },
+    "ommc.tool_switch_mode": {
+      "value": "None"
+    },
+    "ommc.weapon_switch": {
+      "value": false
+    }
+  }
+}

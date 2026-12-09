@@ -1,0 +1,34 @@
+{
+  "Values": {
+    "bettertips.nutritionInfo": {
+      "value": true
+    },
+    "bettertips.highLevelEnchantmentInfo": {
+      "value": true
+    },
+    "bettertips.burnInfo": {
+      "value": true
+    },
+    "bettertips.CreativeTabInfo": {
+      "value": true
+    },
+    "bettertips.modInfo": {
+      "value": true
+    },
+    "bettertips.reachBonusInfo": {
+      "value": true
+    },
+    "bettertips.unlocalizedNameInfo": {
+      "value": false
+    },
+    "bettertips.repairItemInfo": {
+      "value": false
+    },
+    "bettertips.maxQualityInfo": {
+      "value": false
+    },
+    "bettertips.enchantabilityInfo": {
+      "value": false
+    }
+  }
+}

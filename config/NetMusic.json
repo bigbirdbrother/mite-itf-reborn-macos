@@ -1,0 +1,46 @@
+{
+  "Values": {
+    "netmusic.general.enable_stereo": {
+      "value": true,
+      "comment": "netmusic.general.enable_stereo"
+    },
+    "netmusic.general.music_player_volume": {
+      "value": 0.5,
+      "useSlider": true,
+      "comment": "netmusic.general.music_player_volume"
+    },
+    "netmusic.general.music_player_hear_distance": {
+      "value": 64.0,
+      "useSlider": true,
+      "comment": "netmusic.general.music_player_hear_distance"
+    },
+    "netmusic.general.proxy_type": {
+      "value": "DIRECT",
+      "comment": "netmusic.general.proxy_type"
+    },
+    "netmusic.general.proxy_address": {
+      "value": "",
+      "comment": "netmusic.general.proxy_address"
+    },
+    "netmusic.general.cd_provider": {
+      "value": "NETEASE",
+      "comment": "netmusic.general.cd_provider"
+    },
+    "netmusic.general.enable_player_lyrics": {
+      "value": true,
+      "comment": "netmusic.general.enable_player_lyrics"
+    },
+    "netmusic.general.enable_debug_mode": {
+      "value": false,
+      "comment": "netmusic.general.enable_debug_mode"
+    },
+    "netmusic.general.original_player_lyrics_color": {
+      "color": "#FFAAAAAA",
+      "comment": "netmusic.general.original_player_lyrics_color"
+    },
+    "netmusic.general.translated_player_lyrics_color": {
+      "color": "#FFFFFFFF",
+      "comment": "netmusic.general.translated_player_lyrics_color"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "耐久": {
+    "extraGui.DisplayDurability": {
+      "value": true
+    },
+    "extraGui.DurabilityPercentageDisplay": {
+      "value": true
+    },
+    "extraGui.DurabilityLine": {
+      "value": false
+    },
+    "extraGui.DurabilityX": {
+      "value": 90,
+      "useSlider": true
+    },
+    "extraGui.DurabilityY": {
+      "value": 100,
+      "useSlider": true
+    },
+    "extraGui.DurabilitySize": {
+      "value": 1.0,
+      "useSlider": true
+    },
+    "extraGui.DurabilityColor": {
+      "color": "#FFFFFFFF"
+    },
+    "extraGui.DurabilityTextRight": {
+      "value": true
+    }
+  },
+  "信息": {
+    "extraGui.showInfo": {
+      "value": true
+    },
+    "extraGui.cancelDevInfo": {
+      "value": true
+    },
+    "extraGui.cancelErrorInfo": {
+      "value": true
+    },
+    "extraGui.RightAlign": {
+      "value": false
+    },
+    "extraGui.background": {
+      "value": true
+    },
+    "extraGui.timeZone": {
+      "value": "Asia/Shanghai",
+      "comment": "extraGui.timeZone"
+    },
+    "extraGui.xLevel": {
+      "value": 0,
+      "useSlider": true
+    },
+    "extraGui.yLevel": {
+      "value": 0,
+      "useSlider": true
+    },
+    "extraGui.InfoSize": {
+      "value": 0.5,
+      "useSlider": true
+    },
+    "extraGui.infoColor": {
+      "color": "#FFFFFFFF"
+    }
+  },
+  "显示信息": {
+    "extraGui.fps": {
+      "value": false
+    },
+    "extraGui.mem": {
+      "value": false
+    },
+    "extraGui.realTime": {
+      "value": true
+    },
+    "extraGui.day": {
+      "value": true
+    },
+    "extraGui.time": {
+      "value": true
+    },
+    "extraGui.position": {
+      "value": true
+    },
+    "extraGui.dimensionPosition": {
+      "value": false,
+      "comment": "extraGui.dimensionPosition"
+    },
+    "extraGui.chunkPosition": {
+      "value": false
+    },
+    "extraGui.direction": {
+      "value": true
+    },
+    "extraGui.yawPitchSpeed": {
+      "value": false
+    },
+    "extraGui.weather": {
+      "value": true
+    },
+    "extraGui.light": {
+      "value": false
+    },
+    "extraGui.biome": {
+      "value": false
+    },
+    "extraGui.biomeMore": {
+      "value": false
+    },
+    "extraGui.dimension": {
+      "value": false
+    },
+    "extraGui.moonPhases": {
+      "value": true
+    },
+    "extraGui.onePercentLowFps": {
+      "value": true
+    },
+    "extraGui.customString": {
+      "value": ""
+    }
+  },
+  "物品渲染": {
+    "extraGui.DisplayItemRender": {
+      "value": false
+    },
+    "extraGui.ItemRenderX": {
+      "value": 5,
+      "useSlider": true
+    },
+    "extraGui.ItemRenderY": {
+      "value": 25,
+      "useSlider": true
+    },
+    "extraGui.ItemRenderSize": {
+      "value": 7.0,
+      "useSlider": true
+    }
+  },
+  "杂项": {
+    "extraGui.EnableVanillaF3": {
+      "value": false
+    }
+  },
+  "快捷键": {
+    "extraGui.toggleShowInfo": {
+      "hotkey": {
+        "keys": ""
+      },
+      "comment": ""
+    },
+    "extraGui.Stats": {
+      "hotkey": {
+        "keys": "P"
+      }
+    },
+    "extraGui.MobStats": {
+      "hotkey": {
+        "keys": "LCONTROL,P"
+      },
+      "comment": ""
+    }
+  }
+}

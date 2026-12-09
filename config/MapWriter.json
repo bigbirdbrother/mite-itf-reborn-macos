@@ -1,0 +1,44 @@
+{
+  "HotKeys": {
+    "key.mw_open_gui": {
+      "hotkey": {
+        "keys": "K"
+      }
+    },
+    "key.mw_new_marker": {
+      "hotkey": {
+        "keys": "INSERT"
+      }
+    },
+    "key.mw_next_map_mode": {
+      "hotkey": {
+        "keys": "I"
+      }
+    },
+    "key.mw_next_marker_group": {
+      "hotkey": {
+        "keys": "COMMA"
+      }
+    },
+    "key.mw_teleport": {
+      "hotkey": {
+        "keys": "PERIOD"
+      }
+    },
+    "key.mw_zoom_in": {
+      "hotkey": {
+        "keys": "PRIOR"
+      }
+    },
+    "key.mw_zoom_out": {
+      "hotkey": {
+        "keys": "NEXT"
+      }
+    },
+    "key.mw_underground_mode": {
+      "hotkey": {
+        "keys": "U"
+      }
+    }
+  }
+}

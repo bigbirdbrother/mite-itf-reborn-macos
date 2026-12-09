@@ -1,0 +1,9 @@
+{
+  "Values": {
+    "obsidian_generator.generationSeconds": {
+      "value": 20,
+      "useSlider": false,
+      "comment": "config.comment.obsidian_generator.generationSeconds"
+    }
+  }
+}

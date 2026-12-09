@@ -1,0 +1,30 @@
+{
+  "configVersion": 3,
+  "randomBiomeRunegateMaxAttempts": 8192,
+  "randomBiomeRunegateMaxSearchTimeMs": 50,
+  "randomBiomeRunegateFailureCooldownSeconds": 8,
+  "randomBiomeRunegateRefreshSeconds": 5,
+  "randomBiomeRunegateMinDistance": 1000,
+  "randomBiomeRunegatePortalCacheLimit": 256,
+  "randomBiomeRunegateHistoryPerPortalLimit": 2048,
+  "runegateSearchRadii": [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+  ],
+  "runegateSearchMetricSampleLimit": 512,
+  "runegateLandSearchSameBiomeRadius": 96,
+  "runegateLandSearchAnyBiomeRadius": 256,
+  "runegateLandSearchStep": 16,
+  "runegateLandSearchRingSamples": 24,
+  "runegateCacheSweepIntervalMs": 30000,
+  "runegateLandCacheLimit": 2048,
+  "runegateLandCacheExpireSeconds": 300,
+  "runegateLandCacheGridSize": 128,
+  "playerBiomeRunegateLockLimit": 8192,
+  "playerBiomeRunegateGroupLimit": 64,
+  "playerBiomeRunegateUsedHistoryPerGroupLimit": 8192
+}

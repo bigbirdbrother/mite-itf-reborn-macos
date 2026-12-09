@@ -1,0 +1,45 @@
+{
+  "vanilla": {
+    "port": {
+      "_comment": "局域网监听端口 (1-65535)",
+      "value": 25565
+    },
+    "gameMode": {
+      "_comment": "游戏模式：survival / creative / adventure",
+      "value": "survival"
+    },
+    "allowCheat": {
+      "_comment": "是否允许作弊命令",
+      "value": false
+    },
+    "_comment": "原版局域网设置"
+  },
+  "server": {
+    "onlineMode": {
+      "_comment": "是否启用正版验证；关闭后非正版玩家也能加入",
+      "value": true
+    },
+    "pvp": {
+      "_comment": "是否允许玩家互相伤害",
+      "value": true
+    },
+    "maxPlayer": {
+      "_comment": "最大玩家数 (1-16)",
+      "value": 8
+    },
+    "_comment": "扩展服务器设置"
+  },
+  "preference": {
+    "enablePreference": {
+      "_comment": "打开界面时自动读取已保存的配置",
+      "value": true
+    },
+    "playerName": {
+      "_comment": "联机显示名；留空表示使用 Minecraft 用户名",
+      "value": ""
+    },
+    "_comment": "界面偏好设置"
+  },
+  "_comment": "LanServerProperties 配置",
+  "config_version": 1
+}

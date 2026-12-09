@@ -1,0 +1,256 @@
+# MITE 1.6.4 + ITF-Reborn 17.3.4 —— 本机游戏目录
+
+Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17.3.4，
+基于 FishModLoader v3.4.4，从「MITE R196 多模组整合包 v1.3.3」移植了 64 个 mod。
+
+## 环境
+
+| 项 | 值 |
+|---|---|
+| 整合包版本 | MITE-ITF-Reborn-17.3.4 |
+| Minecraft | 1.6.4-MITE（社区原版） |
+| 核心 mod | ITF-Reborn 17.3.4 |
+| 加载器 | FishModLoader v3.4.4 |
+| Java | openjdk@17（arm64 原生） |
+| 渲染分辨率 | 固定 1280×720（`options.txt` 的 `overrideWidth/overrideHeight`） |
+| mod 总数 | 69（本机原有 5 + 移植 64） |
+
+整合包以 **ITF-Reborn 17.3.4** 作为版本号；`1.6.4-MITE` 只是底层客户端版本，
+两者不要混用。XMCL 整合包、实例名和版本 id 都使用 `ITF-Reborn-17.3.4`。
+
+## 启动
+
+```bash
+./launch-mite.sh [玩家名] [最大堆MB] [初始堆MB]
+
+# 例：4G 堆上限 / 2G 初始堆（16GB 内存机器的实测最优值）
+./launch-mite.sh Player 4096 2048
+
+# 玩家名也可写在 .env 的 MITE_PLAYER 里，命令行参数优先
+
+# x86_64 回退版（arm64 无手柄支持，需要手柄时用这个）
+./launch-mite-x64.sh
+```
+
+**两条必需 JVM 参数，缺一个就崩**：
+
+- `-Duser.language=en -Duser.country=US` —— 中文 locale 下 MITE 的 `FontRenderer.charWidth`
+  只有 256 项，主菜单渲染会取到索引 7493 抛 `ArrayIndexOutOfBoundsException` 直接崩。
+  只改 JVM 内 locale，系统 LANG 不动；游戏内语言仍可在设置里选中文。
+- `-Dmixin.debug.countInjections=true` —— FML 3.4.3 有三个坏 mixin 描述符写死了混淆名，
+  不开校验会被静默应用，症状是**退出码 0、零异常输出、游戏根本不启动**。
+
+**改了 jar / 资源包或增删 mod 后**，删掉 `.fml/remappedJars/` 清 FML 重映射缓存。
+
+## 存档
+
+存档在 `MITE/saves/1.6.4/`，由 `save-tools/` 同步到独立 GitHub 私有仓库
+（地址在项目根目录 `.env` 的 `MITE_SAVES_REPO`，模板见 `.env.example`），本地不保留 git 历史。
+
+真实值统一放在被 `.gitignore` 排除的文件里，仓库只保留模板：
+
+| 文件 | 用途 | 模板 |
+|---|---|---|
+| `.env` | 存档仓库地址、默认玩家名 | `.env.example` |
+| `config/littleskin.properties` | LittleSkin 账号/令牌 | `config/littleskin.properties.example` |
+
+这两个文件只留在本地；分享请用 `share/build-xmcl-pack.sh`（它会写入空白模板，不会带上 `.env`）。
+
+```bash
+./save-tools/snapshot.sh "备注"   # 存一版
+./save-tools/restore.sh 2          # 回档：2 = 最新
+```
+
+**规矩：存版和回档前先退出游戏**（脚本会检测并在游戏运行时拒绝执行）。
+
+## 已安装的 mod（69 个）
+
+### ITF 深度适配（6 个）
+
+直接引用 ITF 内部类 `net.oilcake.mitelros.*`，与 ITF 严丝合缝。
+
+| mod 文件 | mod id | 版本 | 说明 |
+|---|---|---|---|
+| `[奇异饰品]UncannyBaubles-1.0.4.jar` | `uncannybaubles` | 1.0.4 | Baubles 饰品实现，直接对接 ITF 的 FoodWater |
+| `[实用工艺]utilitycraft-1.1.1.jar` | `utilitycraft` | 1.1.1 | 直接对接 ITF 的附魔/铁砧/材料系统，ITF 深度适配 |
+| `[更多食物]MoreFood-1.1.0.jar` | `more_food` | 1.1.0 | 对接 ITF 的 ITFRegistry/ITFPlugin，ITF 深度适配 |
+| `[简易存储]SimpleStorage-1.0.3.jar` | `ezstorage` | 1.0.3 | 对接 ITF 材料/物品注册表，ITF 深度适配 |
+| `[简易背包]simplebackpack-1.0.2.jar` | `simplebackpack` | 1.0.2 | 对接 ITF 物品注册表 + Baubles 槽位 |
+| `wgite-1.4.2.jar` | `rwg` | 1.4.2 | RWG 地形生成器，且已适配 ITF 的 ITFBiomes |
+
+### 核心库 / 宿主 mod（11 个）
+
+提供 API、界面和底层能力，是其它 mod 的地基。标「本机原有」的是移植前就在的。
+
+| mod 文件 | mod id | 版本 | 说明 |
+|---|---|---|---|
+| `EMI-1.1.27.jar` | `emi` | 1.1.27+1.6.4-MITE+fish | 物品浏览器，同时是 8 个 mod 的插件宿主（emi 入口） |
+| `ManyLib-2.3.1.jar` | `many-lib` | 2.3.1 | **本机原有** ·  |
+| `PinIn-Lib-1.6.0.jar` | `pinin` | 1.6.0 | **本机原有** ·  |
+| `[前置]ForgeConfig-0.0.2.jar` | `forge_config` | 0.0.2 | 配置库，本机没有；只有装 MapWriter 时才必须带上 |
+| `[更好的游戏设置]BetterGameSetting-MITE-dev-build.202610242209-1.5.0.2.jar` | `better_game_setting` | 1.5.0.2 | 设置界面，LanServerProperties / SocialInfo 依赖它 |
+| `[模组菜单]ModMenu-10.1.1.jar` | `modmenu` | 10.1.1 | mod 列表菜单，15 个 mod 的插件宿主 |
+| `[饰品栏]Baubles-1.1.3.jar` | `baubles` | 1.1.3 | 饰品栏，3 个 mod 的插件宿主；ITF 要求 >=1.1.1 |
+| `conditional-mixin-0.6.4.jar` | `conditional-mixin` | 0.6.4 | **本机原有** ·  |
+| `mite-itf-reborn-17.3.4-mc1.6.4-MITE-20261117.jar` | `mite-itf-reborn` | 17.3.4 | **本机原有** ·  |
+| `rusted-iron-core-1.5.8.jar` | `rusted_iron_core` | 1.5.8 | **本机原有** ·  |
+| `waila-2.0.8.jar` | `waila` | 2.0.8 | 信息显示核心，ITF 要求 >=2.0.8；是 3 个 mod 的宿主 |
+
+### 独立功能 mod（52 个）
+
+自带玩法或内容，装上直接生效。
+
+| mod 文件 | mod id | 版本 | 说明 |
+|---|---|---|---|
+| `BetterTips-1.5.2.jar` | `better_tips` | 1.5.2 | 给 Waila/EMI 增强提示信息 |
+| `BreadSkin-1.6.0.jar` | `bread_skin` | 1.6.0 | 改面包外观，独立 |
+| `ExtraGui-1.3.9-build.2026091000.jar` | `extragui` | 1.3.9 | 扩展 GUI 按钮，独立 |
+| `FreeCam-1.0.2.jar` | `freecam` | 1.0.2 | 自由相机，纯客户端独立功能 |
+| `LanServerProperties-1.2.1.jar` | `lanserverproperties` | 1.2.1 | 局域网房名配置，需先装 BetterGameSetting |
+| `LevelLimit-1.0.1.jar` | `lvllimit` | 1.0.1 | 等级上限，独立 |
+| `MapWriter-Mini-Map-MITE-2.0.21.jar` | `map_writer` | 2.0.21 | 小地图，需先装 ForgeConfig（本机没有） |
+| `NewMultimine-1.0.1.jar` | `multimine` | 1.0.1 | 连锁挖矿，独立 |
+| `OhMyCommands-3.0.0.jar` | `ohmycommands` | 3.0.0 | 命令系统，独立 |
+| `RWG-Come-Last-1.0.0.jar` | `rwgcomelast` | 1.0.0 | RWG 最后一个参数，独立 |
+| `StartWithTorch-1.0.1.jar` | `start_with_torch` | 1.0.1 | 开局送火把，独立 |
+| `StarterKit-1.0.4.jar` | `starter_kit` | 1.0.4 | 开局礼包，独立 |
+| `[FPS显著提升]FPSPlus-Ver-B-LF-MITE.jar` | `fpsplus` | Ver-B-LF | FPS 增强，独立 |
+| `[一键吃经验]QuickConsume-1.0.0.jar` | `quickconsume` | 1.0.0 | 一键吃经验，独立 |
+| `[传送石碑]MITE-WaystonesFork-1.0.3.jar` | `waystones` | 1.0.3 | 传送石碑，MITE 适配版，独立 |
+| `[信标增强]BeaconEnhancement-1.0.0.jar` | `beacon_enhancement` | 1.0.0 | 信标增强，独立 |
+| `[内测]Wise Inventory-1.0.6.jar` | `wise_inventory` | 1.0.6 | 内测版智能背包，与 Backpack/simplebackpack 功能重叠 |
+| `[去你丫的离线惩罚]SODisconnectPenalty.jar` | `sodp` | 1.0.0 | 服务端专用（server 环境），单机用不到 |
+| `[容器预览]ContainerPreview-1.0.2.jar` | `containerpreview` | 1.0.2 | 容器预览，独立 |
+| `[性能优化]performance_optimization-1.0.2.jar` | `performance_optimization` | 1.0.2 | 性能优化，独立 |
+| `[按C大小变]PlayerSizeMod-0.0.4.jar` | `playersize` | 0.0.4 | 按 C 改变玩家大小，独立 |
+| `[捕兽笼]mobcage-1.0.5.jar` | `mobcage` | 1.0.5 | 捕兽笼，独立 |
+| `[掉落物清理][双端]MiteSweep-1.0(sweep指令).jar` | `mite-sweep` | 1.0-FML3.0.0 | 掉落物清理，双端 |
+| `[方块选中框与实体碰撞箱]SelectionBox-1.1.1.jar` | `selection_box` | 1.1.1 | 显示碰撞箱，需先装 ModMenu |
+| `[板条箱]Crate Mod-1.0.4.jar` | `cratemod` | 1.0.4 | 板条箱，独立 |
+| `[模组更新检查]MITE-Mod-Updater-1.0.1.jar` | `mite-mod-updater` | 1.0.1 | 检查 mod 更新，纯辅助 |
+| `[死后墓碑]Tombstone-1.0.2.jar` | `tomestone` | 1.0.2 | 死亡墓碑，独立 |
+| `[火把箭矢]TorchArrow-1.0.0.jar` | `torcharrow` | 1.0.0 | 火把箭矢，独立 |
+| `[火花]spark-mite-1.10.0.jar` | `spark` | 1.10.0 | 性能分析器（spark），排查卡顿用，独立 |
+| `[玩家头像]player_head_hud-0.0.1.jar` | `player_head_hud` | 0.0.1 | HUD 显示玩家头像，独立 |
+| `[玩家小人模型]Fancy-Toys-0.4.3.jar` | `fancy_toys` | 0.4.3 | 玩家小人模型，独立 |
+| `[玩家救援]playerrevive-1.0.3.jar` | `playerrevive` | 1.0.3 | 玩家救援，独立 |
+| `[社交信息]SocialInfo-1.0.0.jar` | `social_info` | 1.0.0 | 社交信息，需先装 BetterGameSetting |
+| `[禁用全屏]NoFullScreen-1.0.1.jar` | `no-fullscreen` | 1.0.1 | 禁用全屏，独立 |
+| `[筛子]sieve-1.0.4.jar` | `sieve` | 1.0.4 | 筛子，独立 |
+| `[经验饰品]Exp-Baubles-1.1.0.jar` | `exp_baubles` | 1.1.0 | Baubles 经验饰品，需先装 Baubles |
+| `[网络音乐机]NetMusic-1.0.2.jar` | `netmusic` | 1.0.2 | 网络音乐机，独立 |
+| `[羊毛机]WoolReaper-1.0.0.jar` | `woolreaper` | 1.0.0 | 羊毛机，独立 |
+| `[群系传送门]biome_runestone-1.2.0.jar` | `biomerunestone` | 1.2.0 | 群系传送门，独立 |
+| `[自动存档备份模组 fml3]AutoBackupClient-1.0.0.jar` | `autobuckupclient` | 1.0.0 | 自动存档备份，纯客户端 |
+| `[自动钓鱼]auto-fishing-1.0.1.jar` | `auto-fishing` | 1.0.1 | 自动钓鱼，独立 |
+| `[自定义世界]CustomWorld-1.0.jar` | `custom_world` | 1.0-FML3.0.0 | 自定义世界，独立 |
+| `[自定义出生群系]SpawnBiomeSelector-1.0.0.jar` | `spawn_biome_selector` | 1.0.0 | 自定义出生群系，独立 |
+| `[自定义生命值]HLEditor-1.1.2.jar` | `heal_editor` | 1.1.2 | 生命值编辑，独立 |
+| `[附魔预测]MiteEnchantDivine-1.0.2 fml3.3.2.jar` | `mite-enchant-divine` | 1.0.2 | 附魔预测，独立 |
+| `[鞘翅]Elytra-v1.0.1-FML3.0.0.jar` | `elytra` | 1.0.1 | 鞘翅，独立 |
+| `[高亮挖掘提示]WailaHarvestability-1.2.1.jar` | `wailaharvestability` | 1.2.1 | Waila 挖掘高亮，需先装 Waila |
+| `[黑曜石生成器]obsidian-generator-1.0.1.jar` | `obsidian_generator` | 1.0.1 | 黑曜石生成器，独立 |
+| `[鼠标手势] _1.6.4_MITE__Mouse_Tweaks_2.3.4.jar` | `mod_mousetweaks` | 2.3.4 | 鼠标滚轮快速移动物品，独立 |
+| `simplemusicplayer-1.0.0.jar` | `simplemusicplayer` | 1.0.0 | 简单音乐播放器，独立 |
+| `team-1.1.1.jar` | `team` | 1.1.1 | 队伍系统，独立 |
+| `toro_health-2.0.7.jar` | `toro_health` | 2.0.7 | 生命机制，独立 |
+
+## 未安装的 mod（26 个）
+
+来自同一个整合包，共 90 个 jar。
+
+| mod 文件 | 判定 | 跳过原因 |
+|---|---|---|
+| `341dev.jar` | C | FishModLoader 作者的开发调试 mod（改写 DevMinecraft），非玩家日常用 |
+| `AntiqueAtlas-4.4.4-beta1.jar` | B | beta 版世界地图，与 MapWriter 小地图功能重叠，二选一 |
+| `ShadersModCore-dev-build.202610062008-v2.4.1.jar` | C | 光影核心，与 ITF 撞 7 个类；macOS OpenGL 走 Apple 转译层，着色器大概率不生效 |
+| `TwilightForest-MITE-1.0.0.jar` | B | MITE 定制版暮色森林，与 ITF 撞 23 个类，体量大建议单独测 |
+| `[内测][多态合成]polymorph-1.0.0.jar` | B | 内测版多态合成，ITF 内部类无交集但建议单独测 |
+| `[冒险地牢]roguelike_dungeons-1.0.7.jar` | B | 地牢生成，与 ITF 的 WorldProvider 生成链有交叉 |
+| `[前置]conditional-mixin-0.6.4.jar` | A | 本机已有 0.6.4 同版本，沿用本机的 |
+| `[副手]offhand-3.1.0.jar` | B | 副手功能，与 Baubles 饰品栏争背包格位 |
+| `[喜报]xibao-mite-1.0.3.jar` | A | **平台不支持** · OSChecker 只识别 Windows (WIN_X64/WIN_X32)，macOS 上抛 AssertionError「喜报模组不支持该设备」直接阻断启动 |
+| `[天赋技能树]goki_stats-1.0.6.jar` | B | 天赋树，与 ITF 自带技能系统可能叠加 |
+| `[很多库]ManyLib-2.3.1.jar` | A | 本机已有 2.3.1 同版本，沿用本机的 |
+| `[战斗高塔]battle_towers-1.0.6.jar` | B | 战斗高塔，世界生成类，与 ITF 生成链交叉 |
+| `[投影生存版]Schematica_survival-0.3.7.jar` | A | 投影类，进世界行为复杂，与 ITF 交叉，建议单独测 |
+| `[拼音库]PinIn-Lib-1.6.0.jar` | A | 本机已有 1.6.0 同版本，沿用本机的 |
+| `[更好的地形.海陆变迁]BetterTerrain-0.1.0+FML3.2.0.jar` | B | 地形生成，与 ITF 群系/地牢生成有交叉 |
+| `[未来MITE]FutureMITE-1.1.2.jar` | C | 与 ITF 撞 14 个类（含 RenderBlocks/ItemBlock），功能定位也高度重复，不建议与 ITF 同开 |
+| `[潜影盒]ShulkerBox-1.1.3.jar` | B | 潜影盒，与 Backpack/StorageRing 功能重叠 |
+| `[现代化MITE]ModernMITE-3.7.8.jar` | B | 修 MITE bug 并搬回高版本客户端特性，与 ITF 撞 4 个类 |
+| `[秘银核心]MithrilCore-1.0.9.jar` | B | 光照引擎+代码优化，与 ITF 撞 2 类；macOS 上建议先单独验证 |
+| `[纳戒]StorageRing-1.0.4.jar` | B | 纳戒，与 Backpack/潜影盒功能重叠 |
+| `[背包]Backpack-1.2.1.jar` | B | 背包 + Baubles 槽位，与 simplebackpack 重复；声明 breaks baubles<1.1.2 |
+| `[钕 优化模组]Neodymium-1.1.1.jar` | C | 现代 OpenGL 重写区块渲染，与 ITF 撞 1 类；macOS OpenGL 4.1 上不保证可用 |
+| `[锈铁核心]rustedironcore-1.5.9.jar` | D | 与本机 rusted-iron-core-1.5.8 同 id。核对整包 43 条版本要求最高仅 `>=1.5.7`，本机版本已全部满足，删掉这份即可，**无需升级** |
+| `[隐藏职业]NoMoreSkill-1.0.1.jar` | B | 隐藏职业，与 ITF 技能系统直接相关 |
+| `backport-terrain-1.0.0.jar` | B | 地形生成，与 ITF 群系生成有交叉 |
+| `veinminer-1.0.3.jar` | A | 连锁挖矿，与 NewMultimine 功能重叠，二选一 |
+
+判定含义：**A** 直接可用 · **B** 有前提/有交叉 · **C** 不建议 · **D** 冲突或平台不支持 · **—** 本机已有，无需重复安装。
+
+### 跳过时特别要记住的两条
+
+**`rusted_iron_core` 只能留一个。** 整合包给的 1.5.9 与本机原有的 1.5.8 是同一个 mod id，
+同时放会导致加载器重复注册崩溃。整包 43 条对它的版本要求最高只到 `>=1.5.7`，本机的 1.5.8
+已经全部满足 —— 所以**保留 1.5.8、删掉整合包那份**，不用升级。
+
+**别动 Baubles 和 Waila 的版本。** ITF 内置了 `breaks` 规则：`baubles<1.1.1` 和
+`waila<2.0.8` 不能共存。当前是 Baubles 1.1.3 和 Waila 2.0.8，正好卡在及格线上。
+
+## 已知无害的日志项
+
+跑起来后日志里会看到这些，**都不是移植引入的问题**，不用管：
+
+| 日志 | 来源 |
+|---|---|
+| `Missing resource: textures/blocks/biome_runestone_*.png` | biome_runestone 的资源叫 `_side`/`_top` 后缀，代码却按无后缀名查找 —— 上游 mod 自身的命名不匹配，只影响传送碑外观 |
+| `Missing resource: textures/blocks/crops/minecraft:beetroot/*` | MITE 1.6.4 之后的原版作物贴图缺口 |
+| `WailaHarvestability` 攻击生物时 NPE | 它没处理 `getBlockHit()` 返回 null（打实体时必然为 null），异常被捕获，战斗照常 |
+| `Realms: Server not available!` | Mojang 官方 Realms 云服务下线所致，与 mod 无关 |
+| `isItemStackEqual: subtypes are different...` | MITE 自身的物品比较警告 |
+| `EMI ... Error reading config` | 首次运行配置文件尚不存在时的一次性报错，EMI 随后正常初始化 |
+
+## Git 版本管理
+
+本目录已纳入 git，只跟踪环境配置与 mod 组合：
+
+**纳入**：`launch-*.sh`、`mods/`、`config/`、`options.txt`、`client.properties`、
+`versions/*.json`、`save-tools/`、`resourcepacks/`、`MITE/world_seeds.txt`
+
+**排除**（见 `.gitignore`）：
+
+| 类别 | 内容 |
+|---|---|
+| 运行时产物 | `logs/` `crash-reports/` `*.log` `.fml/`（remap 缓存） |
+| 存档与玩家数据 | `MITE/saves/` `MITE/stats/` —— 由 save-tools 同步到独立仓库，不重复入历史 |
+| 可重新下载的大文件 | `assets/`（149MB）`libraries/`（45MB）`runtime/`（254MB） |
+| 废弃实验残留 | `font-backup/` |
+| 二进制 | `versions/` 下的 jar 与 dylib natives |
+| ITF 运行时导出 | `MITE/reference/` —— ITF 按当前 mod 组合重新生成的代理数据 |
+| 各 mod 缓存 | `saves/`（MapWriter 小地图世界缓存）`config/spark/tmp*` |
+| 个人凭证 | `config/netmusic-player-vip-cookies.json` —— 填入的是网易云/QQ 音乐 cookie |
+
+```bash
+git log --oneline        # 查看历史
+git status               # 查看未提交变更
+
+# 回滚到移植 mod 之前的状态
+git reset --hard ec2b39e
+```
+
+> **注意**：存档不归 git 管。装了这些 mod 之后世界已被写入，
+> 之后再删某个 mod，同一个世界里可能残留它生成的方块和物品（会变成未知方块）。
+> 想干净回退，重开一个世界。
+
+## 启动参数调整
+
+`launch-mite.sh` 里 `ReservedCodeCacheSize` 256m→384m、`MaxMetaspaceSize` 512m→768m。
+原值是按 5 个 mod 测的，mod 数量到 69 时可能触发 CodeCache 满导致降级 JIT（越玩越卡），
+或元空间 GC 频繁扫类。堆仍是 4G 上限，内存总占用不变。
+
+```bash
+# 想还原成原值
+git checkout ec2b39e -- launch-mite.sh
+```

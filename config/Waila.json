@@ -1,0 +1,162 @@
+{
+  "general": {
+    "choice.showhidewaila": {
+      "value": true
+    },
+    "choice.showmods": {
+      "value": true
+    },
+    "choice.showEnts": {
+      "value": true
+    },
+    "choice.showhideidmeta": {
+      "value": false
+    },
+    "choice.showliquids": {
+      "value": false
+    },
+    "choice.shifttoggledblock": {
+      "value": false
+    },
+    "choice.shifttoggledents": {
+      "value": false
+    },
+    "choice.devMoveDownTooltip": {
+      "value": false
+    }
+  },
+  "features": {
+    "option.general.showhp": {
+      "value": true
+    },
+    "option.general.showatk": {
+      "value": true
+    },
+    "option.general.showarmor": {
+      "value": true
+    },
+    "option.general.showcrop": {
+      "value": true
+    },
+    "option.general.showcropdetails": {
+      "value": true
+    },
+    "option.general.showanimal": {
+      "value": true
+    },
+    "option.general.showlivestock": {
+      "value": true
+    },
+    "option.general.showzombieconversion": {
+      "value": true
+    },
+    "option.general.showspiderweb": {
+      "value": true
+    },
+    "option.general.showphaseevasions": {
+      "value": true
+    },
+    "option.vanilla.spawntype": {
+      "value": true
+    },
+    "option.vanilla.repeater": {
+      "value": true
+    },
+    "option.vanilla.redstone": {
+      "value": true
+    },
+    "option.vanilla.comparator": {
+      "value": true
+    },
+    "option.vanilla.leverstate": {
+      "value": true
+    },
+    "option.vanilla.skulltype": {
+      "value": true
+    },
+    "option.vanilla.position": {
+      "value": false
+    },
+    "option.vanilla.distance": {
+      "value": false
+    },
+    "option.vanilla.direction": {
+      "value": false
+    },
+    "option.vanilla.vsblock": {
+      "value": false
+    }
+  },
+  "screen": {
+    "screen.label.posX": {
+      "value": 50,
+      "useSlider": true,
+      "comment": ""
+    },
+    "screen.label.posY": {
+      "value": 1,
+      "useSlider": true,
+      "comment": ""
+    },
+    "screen.label.alpha": {
+      "value": 80,
+      "useSlider": true,
+      "comment": ""
+    },
+    "screen.label.scale": {
+      "value": 1.0,
+      "useSlider": true,
+      "comment": ""
+    },
+    "screen.label.lerpfactor": {
+      "value": 0.3,
+      "useSlider": true,
+      "comment": ""
+    },
+    "screen.label.icon": {
+      "value": true
+    },
+    "screen.label.TooltipTheme": {
+      "value": "Waila"
+    },
+    "screen.label.bgcolor": {
+      "color": "#FF100010"
+    },
+    "screen.label.gradient1": {
+      "color": "#FF5000FF"
+    },
+    "screen.label.gradient2": {
+      "color": "#FF28007F"
+    },
+    "screen.label.fontcolor": {
+      "color": "#FFA0A0A0"
+    }
+  },
+  "keybinding": {
+    "waila.keybind.wailaconfig": {
+      "hotkey": {
+        "keys": "NUMPAD0"
+      }
+    },
+    "waila.keybind.wailadisplay": {
+      "hotkey": {
+        "keys": "NUMPAD1"
+      }
+    },
+    "waila.keybind.liquid": {
+      "hotkey": {
+        "keys": "NUMPAD2"
+      }
+    },
+    "waila.keybind.recipe": {
+      "hotkey": {
+        "keys": "NUMPAD3"
+      }
+    },
+    "waila.keybind.usage": {
+      "hotkey": {
+        "keys": "NUMPAD4"
+      }
+    }
+  }
+}

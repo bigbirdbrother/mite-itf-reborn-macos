@@ -1,0 +1,14 @@
+{
+  "general": {
+    "lvllimt.max_level": {
+      "value": 200,
+      "useSlider": false,
+      "comment": ""
+    },
+    "lvllimt.min_level": {
+      "value": -40,
+      "useSlider": false,
+      "comment": ""
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "characters": [
+    {
+      "name": "Modded MITE社区",
+      "bio": "最大的MITE开发组织\n主要负责FishModLoader与FishModLoader模组的开发",
+      "links": {
+        "GitHub": "https://github.com/MinecraftIsTooEasy",
+        "QQ群（661223990）": "https://qm.qq.com/q/xHCpBeA2PY",
+        "ModdedMITE社区网站": "https://minecraftistooeasy.github.io/"
+      }
+    },
+    {
+      "name": "MITE资源\u0026闲聊群",
+      "bio": "MITE界资源、游戏资料最齐全的群聊。最大的Modded MITE群",
+      "links": {
+        "1群（795728891）": "https://qm.qq.com/q/4rfb0aYugU",
+        "2群（1009606363）": "https://qm.qq.com/q/TrpDjllvy2"
+      }
+    },
+    {
+      "name": "MITE Discord",
+      "bio": "MITE Discord服务器，海外MITE玩家聚集地",
+      "links": {
+        "Discord": "https://discord.gg/2tSuFhZxS8"
+      }
+    },
+    {
+      "name": "MITE汉化组",
+      "bio": "最早的MITE组织，负责汉化与在中文互联网宣传MITE\n群聊722893160",
+      "links": {
+        "MITE汉化组网站": "https://half-drop.github.io/mite-online-website/"
+      }
+    },
+    {
+      "name": "Xy_Lose",
+      "bio": "大部分FishModLoader-v3模组的开发者（之一）\n主要作品（包括移植与接手）：创世、MITE-ITE、极难、retroEMI-MITE、更好的游戏设置、waila、光影模组、模组菜单、鼠标手势\nMITE材质更新资源包开发者之一\nMITE“整合包”我全都要·水槽之旅制作者\n爱发电赞助助力更新",
+      "links": {
+        "爱发电": "https://afdian.com/a/xy_lose",
+        "哔哩哔哩": "https://space.bilibili.com/558094130",
+        "GitHub": "https://github.com/ysesiq"
+      }
+    },
+    {
+      "name": "Debris",
+      "bio": "MITE-ITF重生、娱乐新视野、ManyLib、OhMyMITEClient与ModernMITE主要开发者\n参与大部分FishModLoader-v3模组开发",
+      "links": {
+        "哔哩哔哩": "https://space.bilibili.com/81838451",
+        "GitHub": "https://github.com/de6ris"
+      }
+    },
+    {
+      "name": "XiaoYu_233",
+      "bio": "MITE主流模组加载器FishModLoader \u0026 MITE-ITE开发者",
+      "links": {
+        "爱发电": "https://afdian.com/a/xiaoyu233",
+        "GitHub": "https://github.com/wensc1996"
+      }
+    },
+    {
+      "name": "黎明的曙光",
+      "bio": "饰品栏、钕、fps减速器、磷、实体渲染机制优化、潜影盒、R键整理、ping等模组移植者\n秘银核心、自由视角、经验饰品、物理掉落轻量版等模组开发者",
+      "links": {
+        "爱发电": "https://afdian.tv/a/limingzxc",
+        "GitHub": "https://github.com/limingzxc"
+      }
+    },
+    {
+      "name": "FlyBird",
+      "bio": "未来的MITE、容器预览开发者\n合作挖掘、火把箭矢、捕兽笼移植者",
+      "links": {
+        "哔哩哔哩": "https://space.bilibili.com/175873463",
+        "GitHub": "https://github.com/fly6ird"
+      }
+    },
+    {
+      "name": "Huix",
+      "bio": "FishModLoader、FishModLoader Loom、retroEMI-MITE、光影模组贡献者\nFabric Language Kotlin移植者\nInfinity Way开发者, MITE-ITF开发者之一",
+      "links": {
+        "爱发电": "https://afdian.com/a/NiyuER",
+        "GitHub": "https://github.com/Huix97",
+        "Infinity Way": "https://ifw.huix.fun/"
+      }
+    },
+    {
+      "name": "洗玻璃呀",
+      "bio": "真实地形生成移植者，蜻蜓模组开发者，蜻蜓服务器服主",
+      "links": {
+        "GitHub": "https://github.com/Tesseract4D"
+      }
+    },
+    {
+      "name": "jeffrey m",
+      "bio": "自由观察模组开发者，MITE Discord频道主",
+      "links": {
+        "GitHub": "https://github.com/jeffinitup"
+      }
+    },
+    {
+      "name": "月煮雪",
+      "bio": "递进科技站站长，MITE娱乐、递进坐标器、地精传送与绝大多数MITE辅助软件开发者\nMITE龙之舞资源包开发者",
+      "links": {
+        "哔哩哔哩": "https://space.bilibili.com/195423",
+        "GitHub": "https://github.com/yuezhuxue",
+        "地精科技站": "https://yuezhuxue.github.io/mite/"
+      }
+    },
+    {
+      "name": "夏季的落晔",
+      "bio": "MITE模组创始人\nMITE魔法开发者",
+      "links": {
+        "GitHub": "https://github.com/defoliation1"
+      }
+    },
+    {
+      "name": "wensc",
+      "bio": "MITE传说、极难、娱乐p14开发者\n光影模组主要移植者\n直播工具开发者",
+      "links": {
+        "爱发电": "https://afdian.com/a/wensc",
+        "GitHub": "https://github.com/wensc1996",
+        "个人MITE开发网站": "https://wensc.cn/#/Home/Desktop"
+      }
+    },
+    {
+      "name": "Rizur",
+      "bio": "MITE-ITF主要开发者，极难重置开发者\n特性研究大师",
+      "links": {
+        "GitHub": "https://github.com/rizure"
+      }
+    },
+    {
+      "name": "简玩",
+      "bio": "MITE速通/命题挑战大师，MITE资源\u0026闲聊群群主，MITE懒人整合包制作者",
+      "links": {
+        "哔哩哔哩": "https://space.bilibili.com/392872923"
+      }
+    },
+    {
+      "name": "屑史莱姆",
+      "bio": "特性/机械研究员",
+      "links": {
+        "哔哩哔哩": "https://space.bilibili.com/1274115919",
+        "MITE生电向动物养殖": "https://www.mcmod.cn/post/3824.html"
+      }
+    },
+    {
+      "name": "锈铁锭",
+      "bio": "MITE创世开发者之一",
+      "links": {
+        "哔哩哔哩": "https://space.bilibili.com/689253641",
+        "GitHub": "https://github.com/rusted-iron-ingot"
+      }
+    },
+    {
+      "name": "某个大葱明",
+      "bio": "未来的MITE模组开发者之一",
+      "links": {
+        "GitHub": "https://github.com/mgdcm"
+      }
+    },
+    {
+      "name": "dudu",
+      "bio": "筛子模组开发者",
+      "links": {
+        "GitHub": "https://github.com/dudu-Dev0"
+      }
+    },
+    {
+      "name": "阿斌",
+      "bio": "更多食物开发者",
+      "links": {}
+    }
+  ]
+}

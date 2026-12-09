@@ -1,0 +1,33 @@
+{
+  "World": {
+    "autobackup.BackupWorld": {
+      "value": true
+    },
+    "autobackup.BackupDelay": {
+      "value": 1200,
+      "useSlider": false,
+      "comment": "autobackup.BackupDelay"
+    },
+    "autobackup.MaxBackupCount": {
+      "value": 10,
+      "useSlider": false,
+      "comment": ""
+    }
+  },
+  "dats": {
+    "autobackup.BackupDats": {
+      "value": true,
+      "comment": "autobackup.BackupDats.comment"
+    },
+    "autobackup.DatsBackupDelay": {
+      "value": 300,
+      "useSlider": false,
+      "comment": "autobackup.DatsBackupDelay"
+    },
+    "autobackup.MaxDatsBackupCount": {
+      "value": 20,
+      "useSlider": false,
+      "comment": ""
+    }
+  }
+}

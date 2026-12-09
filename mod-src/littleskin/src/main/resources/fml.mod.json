@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "littleskin",
+  "version": "1.3.0",
+  "name": "LittleSkin Loader",
+  "description": "让 MITE 1.6.4 的角色皮肤/披风从 LittleSkin 拉取（内置 Yggdrasil 外置登录 + 皮肤格式转换）",
+  "authors": [
+    "mcode"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.mcode.littleskin.LittleSkinMod"
+    ]
+  },
+  "mixins": [
+    "LittleSkin.mixins.json"
+  ],
+  "depends": {
+    "fishmodloader": ">=3.4.0"
+  },
+  "license": "GPL-3.0"
+}

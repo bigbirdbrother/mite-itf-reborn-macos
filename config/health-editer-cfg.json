@@ -1,0 +1,7 @@
+{
+  "healthLimit": {
+    "_comment": "玩家生命值上限",
+    "value": 20
+  },
+  "config_version": 1
+}

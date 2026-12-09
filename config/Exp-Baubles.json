@@ -1,0 +1,39 @@
+{
+  "copper_ring": {
+    "_comment": "铜戒指的物品ID",
+    "value": 6668
+  },
+  "silver_amulet": {
+    "_comment": "银护身符的物品ID",
+    "value": 6669
+  },
+  "gold_belt": {
+    "_comment": "金腰带的物品ID",
+    "value": 6670
+  },
+  "dirt_ring": {
+    "_comment": "泥土戒指的物品ID",
+    "value": 6670
+  },
+  "dragon_ring": {
+    "_comment": "龙之戒的物品ID",
+    "value": 6672
+  },
+  "clay_ring": {
+    "_comment": "粘土戒指的物品ID",
+    "value": 6673
+  },
+  "iron_ring": {
+    "_comment": "铁指环的物品ID",
+    "value": 6673
+  },
+  "night_vision_goggle": {
+    "_comment": "夜视眼镜的物品ID",
+    "value": 6673
+  },
+  "mithril_amulet": {
+    "_comment": "秘银项链的物品ID",
+    "value": 6673
+  },
+  "config_version": 1
+}
