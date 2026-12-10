@@ -1,0 +1,11 @@
+{
+  "shulkerbox_blockid": {
+    "_comment": "潜影盒的方块ID (257-4095)",
+    "value": 2234
+  },
+  "shulkerShell_itemid": {
+    "_comment": "潜影贝的物品ID (4000-31999)",
+    "value": 6666
+  },
+  "config_version": 1
+}

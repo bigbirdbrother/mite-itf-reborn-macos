@@ -77,6 +77,8 @@ key_key.command:53
 key_key.toggleRun:15
 key_key.zoom:44
 key_key.redrawChunks:19
+key_key.categories.goki_stats:ui.opmenu.name:21
+key_veinminer.key.enable:41
 key_keybind.baublesinventory:48
 key_key.hotbar.1:2
 key_key.hotbar.2:3

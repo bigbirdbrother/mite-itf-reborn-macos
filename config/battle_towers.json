@@ -1,0 +1,212 @@
+{
+  "MainOptions": {
+    "Minimum Distance of Battletowers from Spawn": {
+      "value": 96,
+      "useSlider": true,
+      "comment": "最小生成点距离"
+    },
+    "Minimum Distance between 2 BattleTowers": {
+      "value": 1000,
+      "useSlider": true,
+      "comment": "两座塔之间的最小距离"
+    },
+    "Tower Destroying Enabled": {
+      "value": true,
+      "comment": "塔崩塌是否启用"
+    },
+    "chanceTowerIsUnderGround": {
+      "value": 15,
+      "useSlider": true,
+      "comment": "地下塔生成概率 (0-100)"
+    },
+    "noGolemExplosions": {
+      "value": false,
+      "comment": "巨人攻击无爆炸"
+    },
+    "towerFallDestroysMobSpawners": {
+      "value": false,
+      "comment": "塔崩塌时摧毁刷怪笼"
+    },
+    "Days Before Generation": {
+      "value": 32,
+      "useSlider": true,
+      "comment": "高塔生成所需最小天数"
+    },
+    "Enable CobbleStone Tower": {
+      "value": true,
+      "comment": "启用圆石高塔"
+    },
+    "Enable CobbleStoneMossy Tower": {
+      "value": true,
+      "comment": "启用苔石高塔"
+    },
+    "Enable SandStone Tower": {
+      "value": true,
+      "comment": "启用沙岩高塔"
+    },
+    "Enable Ice Tower": {
+      "value": true,
+      "comment": "启用冰高塔"
+    },
+    "Enable SmoothStone Tower": {
+      "value": true,
+      "comment": "启用石高塔"
+    },
+    "Enable Netherrack Tower": {
+      "value": true,
+      "comment": "启用地狱岩高塔"
+    },
+    "Enable Jungle Tower": {
+      "value": true,
+      "comment": "启用丛林高塔"
+    }
+  },
+  "BattleTowerChestItems": {
+    "Item Generations per Floor": {
+      "value": 16,
+      "useSlider": true,
+      "comment": "每层物品生成尝试次数"
+    },
+    "Floor 1": {
+      "value": [
+        "stick-0-100-3-8",
+        "gravel-0-100-3-8",
+        "clay-0-100-2-6",
+        "sapling-0-100-3-6"
+      ],
+      "comment": "第1层战利品"
+    },
+    "Floor 2": {
+      "value": [
+        "silk-0-100-2-6",
+        "stick-0-100-3-8",
+        "rottenFlesh-0-100-1-3",
+        "copperNugget-0-100-6-20",
+        "silverNugget-0-80-4-14",
+        "leather-0-100-2-6",
+        "flint-0-100-2-6"
+      ],
+      "comment": "第2层战利品"
+    },
+    "Floor 3": {
+      "value": [
+        "shovelFlint-0-80-1-1",
+        "hatchetFlint-0-80-1-1",
+        "knifeFlint-0-80-1-1",
+        "pickaxeRustedIron-0-60-1-1",
+        "axeRustedIron-0-60-1-1",
+        "shovelRustedIron-0-60-1-1",
+        "appleRed-0-100-4-8",
+        "helmetChainIron-0-60-1-1",
+        "plateChainIron-0-60-1-1",
+        "torchWood-0-100-5-8",
+        "nameTag-0-100-1-1",
+        "manure-0-100-1-3",
+        "wheat-0-100-3-8"
+      ],
+      "comment": "第3层战利品"
+    },
+    "Floor 4": {
+      "value": [
+        "potato-0-80-1-4",
+        "onion-0-80-1-4",
+        "mushroomBrown-0-80-2-4",
+        "mushroomRed-0-80-2-4",
+        "rottenFlesh-0-80-1-3",
+        "wood-0-100-3-8",
+        "banana-0-100-1-3",
+        "appleRed-0-100-2-4"
+      ],
+      "comment": "第4层战利品"
+    },
+    "Floor 5": {
+      "value": [
+        "oreCopper-0-80-4-8",
+        "oreSilver-0-60-.-6",
+        "oreGold-0-100-3-8",
+        "leaves-0-100-3-8",
+        "bucketIronEmpty-0-30-1-1",
+        "horseArmorIron-0-100-1-1",
+        "ironNugget-0-100-8-20",
+        "book-0-100-1-10",
+        "shardObsidian-0-10-2-8",
+        "carrot-0-50-1-4",
+        "bowlEmpty-0-100-1-4"
+      ],
+      "comment": "第5层战利品"
+    },
+    "Floor 6": {
+      "value": [
+        "shardEmerald-0-100-1-4",
+        "dyePowder-4-60-2-6",
+        "potion-8-60-1-1",
+        "potion-2-60-1-1",
+        "potion-6-60-1-1",
+        "potion-1-60-1-1",
+        "potion-7-60-1-1",
+        "oreIron-0-100-4-8",
+        "bowlBeefStew-0-60-1-4",
+        "bowlIceCream-0-60-1-4",
+        "bowlChickenSoup-0-60-1-4",
+        "bowlVegetableSoup-0-60-1-4"
+      ],
+      "comment": "第6层战利品"
+    },
+    "Floor 7": {
+      "value": [
+        "shardDiamond-0-40-1-4",
+        "coinGold-0-40-2-8",
+        "enchantmentTableEmerald-0-15-1-1",
+        "bookShelf-0-30-1-3",
+        "swordIron-0-30-1-1",
+        "helmetIron-0-30-1-1",
+        "plateIron-0-30-1-1",
+        "legsIron-0-30-1-1",
+        "bootsIron-0-30-1-1",
+        "ingotIron-0-100-4-8",
+        "ingotGold-0-100-2-8"
+      ],
+      "comment": "第7层战利品"
+    },
+    "Floor 8": {
+      "value": [
+        "ingotIron-0-100-4-8",
+        "blockIron-0-70-1-3",
+        "coinAncientMetal-0-50-1-4",
+        "bookShelf-0-60-1-4",
+        "appleGold-0-80-2-6",
+        "emerald-0-40-2-6",
+        "ingotGold-0-100-2-8",
+        "book-0-80-4-16"
+      ],
+      "comment": "第8层战利品"
+    },
+    "Floor 9": {
+      "value": [
+        "pickaxeAncientMetal-0-25-1-1",
+        "axeAncientMetal-0-25-1-1",
+        "shovelAncientMetal-0-25-1-1",
+        "hoeAncientMetal-0-20-1-1",
+        "bowAncientMetal-0-80-1-1",
+        "bucketAncientMetalEmpty-0-25-1-1",
+        "diamond-0-40-2-6",
+        "enchantmentTable-0-15-1-1"
+      ],
+      "comment": "第9层战利品"
+    },
+    "Top Floor": {
+      "value": [
+        "helmetAncientMetal-0-25-1-1",
+        "plateAncientMetal-0-25-1-1",
+        "legsAncientMetal-0-25-1-1",
+        "bootsAncientMetal-0-25-1-1",
+        "diamond-0-50-2-8",
+        "appleGold-0-20-1-1",
+        "coinAncientMetal-0-30-1-6",
+        "mithrilNugget-0-25-2-4",
+        "horseArmorAncientMetal-0-15-1-1"
+      ],
+      "comment": "第10层(顶层)战利品"
+    }
+  }
+}

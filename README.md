@@ -5,7 +5,7 @@
 > MITE 1.6.4 + ITF-Reborn 17.3.4。
 
 Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17.3.4，
-基于 FishModLoader v3.4.4，从「MITE R196 多模组整合包 v1.3.3」移植了 64 个 mod。
+基于 FishModLoader v3.4.4，从「MITE R196 多模组整合包 v1.3.3」移植了 77 个 mod。
 
 本仓库负责整合包分发与配置备份。核心 mod 与启动器来自原作者：
 
@@ -22,7 +22,7 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 | 加载器 | FishModLoader v3.4.4 |
 | Java | openjdk@17（arm64 原生） |
 | 渲染分辨率 | 固定 1280×720（`options.txt` 的 `overrideWidth/overrideHeight`） |
-| mod 总数 | 69（本机原有 5 + 移植 64） |
+| mod 总数 | 82（本机原有 5 + 移植 77） |
 
 整合包以 **ITF-Reborn 17.3.4** 作为版本号；`1.6.4-MITE` 只是底层客户端版本，
 两者不要混用。XMCL 整合包、实例名和版本 id 都使用 `ITF-Reborn-17.3.4`。
@@ -40,10 +40,17 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 
 ![XMCL 导入成功后的 MITE-ITF-Reborn 17.3.4 实例](docs/images/xmcl-import-success.png)
 
-整合包已带好 MITE 客户端、FishModLoader、69 个 mod 和官方资源包；皮肤通过 XMCL 的 LittleSkin 登录自动加载。
+整合包已带好 MITE 客户端、FishModLoader、82 个 mod 和官方资源包；皮肤通过 XMCL 的 LittleSkin 登录自动加载。
 详细导入与排错说明见 [share/使用说明.md](share/使用说明.md)。
 
 > 仅在 macOS（Apple Silicon）上实测；Windows / Linux 理论上可用 XMCL 导入，但未经验证。
+
+## 实机截图
+
+macOS（Apple Silicon）上实际跑起来的样子：中文界面正常（调试信息栏也是中文），
+右上角是 MapWriter 小地图，底部 HUD、物品栏和 ITF 的数值条都显示正常。
+
+![游戏内实机截图](docs/images/in-game-screenshot.png)
 
 ## 备选：直接启动（不使用启动器）
 
@@ -95,7 +102,7 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 
 **规矩：存版和回档前先退出游戏**（脚本会检测并在游戏运行时拒绝执行）。
 
-## 已安装的 mod（69 个）
+## 已安装的 mod（82 个）
 
 ### ITF 深度适配（6 个）
 
@@ -187,38 +194,51 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 | `team-1.1.1.jar` | `team` | 1.1.1 | 队伍系统，独立 |
 | `toro_health-2.0.7.jar` | `toro_health` | 2.0.7 | 生命机制，独立 |
 
-## 未安装的 mod（26 个）
+### 新增的 13 个 mod（实测可用）
 
-来自同一个整合包，共 90 个 jar。
+这一批原先在「未安装」名单里，因为与 ITF 有交叉或功能重叠被跳过。
+装进实例后**连续实测一天，没有出现崩溃、卡死或存档异常**，所以正式纳入整合包。
+按键绑定与配置已随包带上（`options.txt` 新增 goki_stats / veinminer 两条按键）。
+
+| mod 文件 | mod id | 版本 | 说明 |
+|---|---|---|---|
+| `AntiqueAtlas-4.4.4-beta1.jar` | `antiqueatlas` | 4.4.4-beta1 | 书籍式世界地图，可无限滚动缩放；与 MapWriter 小地图并存 |
+| `backport-terrain-1.0.0.jar` | `bpt` | 1.0.0 | 把 1.7+ 的地形生成搬回 MITE |
+| `[更好的地形.海陆变迁]BetterTerrain-0.1.0+FML3.2.0.jar` | `betterterrain` | 0.1.0+FML3.2.0 | 海陆变迁地形生成 |
+| `[冒险地牢]roguelike_dungeons-1.0.7.jar` | `roguelike_dungeons` | 1.0.7 | 地牢生成，按群系出主题地牢 |
+| `[战斗高塔]battle_towers-1.0.6.jar` | `battle_towers` | 1.0.6 | 战斗高塔，依赖 ManyLib >= 2.3.0 |
+| `[天赋技能树]goki_stats-1.0.6.jar` | `goki_stats` | 1.0.6 | 天赋技能树，配置在 `config/GokiStats.json` + `config/gokistats/` |
+| `[未来MITE]FutureMITE-1.1.2.jar` | `futuremite` | 1.1.2 | 把高版本客户端特性搬回 1.6.4（与 ITF 有类重叠，实测无冲突） |
+| `[现代化MITE]ModernMITE-3.7.8.jar` | `modernmite` | 3.7.8 | 修 MITE bug + 输入法屏蔽，H+C 打开配置 |
+| `[秘银核心]MithrilCore-1.0.9.jar` | `mithrilcore` | 1.0.9 | 磷光光照引擎 + 代码优化，依赖 ManyLib >= 2.2.0 |
+| `[潜影盒]ShulkerBox-1.1.3.jar` | `shulkerbox` | 1.1.3 | 潜影盒，方块/物品 ID 见 `config/mite-shulkerbox.json` |
+| `[纳戒]StorageRing-1.0.4.jar` | `storagering` | 1.0.4 | 纳戒存储，依赖 conditional-mixin + ManyLib |
+| `[隐藏职业]NoMoreSkill-1.0.1.jar` | `nomoreskill` | 1.0.1 | 隐藏职业，纯客户端 |
+| `veinminer-1.0.3.jar` | `veinminer` | 1.0.3 | 连锁挖矿，与 NewMultimine 并存；配置在 `config/veinminer.json` + `config/veinminer/` |
+
+> 这批 mod 的世界生成类（`bpt` / `betterterrain` / `roguelike_dungeons` / `battle_towers`）
+> 会改地形。**已经生成的老世界不会追溯改写**，只有新开的区块会带上它们的地形；
+> 装了之后再删掉某个 mod，旧世界里可能残留它的方块和物品（会变成未知方块），想干净回退请重开世界。
+
+## 未安装的 mod（13 个）
+
+来自同一个整合包。此前跳过的 26 个里，上一节那 13 个已实测可用并装上，剩下的仍然跳过。
 
 | mod 文件 | 判定 | 跳过原因 |
 |---|---|---|
 | `341dev.jar` | C | FishModLoader 作者的开发调试 mod（改写 DevMinecraft），非玩家日常用 |
-| `AntiqueAtlas-4.4.4-beta1.jar` | B | beta 版世界地图，与 MapWriter 小地图功能重叠，二选一 |
 | `ShadersModCore-dev-build.202610062008-v2.4.1.jar` | C | 光影核心，与 ITF 撞 7 个类；macOS OpenGL 走 Apple 转译层，着色器大概率不生效 |
 | `TwilightForest-MITE-1.0.0.jar` | B | MITE 定制版暮色森林，与 ITF 撞 23 个类，体量大建议单独测 |
 | `[内测][多态合成]polymorph-1.0.0.jar` | B | 内测版多态合成，ITF 内部类无交集但建议单独测 |
-| `[冒险地牢]roguelike_dungeons-1.0.7.jar` | B | 地牢生成，与 ITF 的 WorldProvider 生成链有交叉 |
 | `[前置]conditional-mixin-0.6.4.jar` | A | 本机已有 0.6.4 同版本，沿用本机的 |
 | `[副手]offhand-3.1.0.jar` | B | 副手功能，与 Baubles 饰品栏争背包格位 |
 | `[喜报]xibao-mite-1.0.3.jar` | A | **平台不支持** · OSChecker 只识别 Windows (WIN_X64/WIN_X32)，macOS 上抛 AssertionError「喜报模组不支持该设备」直接阻断启动 |
-| `[天赋技能树]goki_stats-1.0.6.jar` | B | 天赋树，与 ITF 自带技能系统可能叠加 |
 | `[很多库]ManyLib-2.3.1.jar` | A | 本机已有 2.3.1 同版本，沿用本机的 |
-| `[战斗高塔]battle_towers-1.0.6.jar` | B | 战斗高塔，世界生成类，与 ITF 生成链交叉 |
 | `[投影生存版]Schematica_survival-0.3.7.jar` | A | 投影类，进世界行为复杂，与 ITF 交叉，建议单独测 |
 | `[拼音库]PinIn-Lib-1.6.0.jar` | A | 本机已有 1.6.0 同版本，沿用本机的 |
-| `[更好的地形.海陆变迁]BetterTerrain-0.1.0+FML3.2.0.jar` | B | 地形生成，与 ITF 群系/地牢生成有交叉 |
-| `[未来MITE]FutureMITE-1.1.2.jar` | C | 与 ITF 撞 14 个类（含 RenderBlocks/ItemBlock），功能定位也高度重复，不建议与 ITF 同开 |
-| `[潜影盒]ShulkerBox-1.1.3.jar` | B | 潜影盒，与 Backpack/StorageRing 功能重叠 |
-| `[现代化MITE]ModernMITE-3.7.8.jar` | B | 修 MITE bug 并搬回高版本客户端特性，与 ITF 撞 4 个类 |
-| `[秘银核心]MithrilCore-1.0.9.jar` | B | 光照引擎+代码优化，与 ITF 撞 2 类；macOS 上建议先单独验证 |
-| `[纳戒]StorageRing-1.0.4.jar` | B | 纳戒，与 Backpack/潜影盒功能重叠 |
 | `[背包]Backpack-1.2.1.jar` | B | 背包 + Baubles 槽位，与 simplebackpack 重复；声明 breaks baubles<1.1.2 |
 | `[钕 优化模组]Neodymium-1.1.1.jar` | C | 现代 OpenGL 重写区块渲染，与 ITF 撞 1 类；macOS OpenGL 4.1 上不保证可用 |
 | `[锈铁核心]rustedironcore-1.5.9.jar` | D | 与本机 rusted-iron-core-1.5.8 同 id。核对整包 43 条版本要求最高仅 `>=1.5.7`，本机版本已全部满足，删掉这份即可，**无需升级** |
-| `[隐藏职业]NoMoreSkill-1.0.1.jar` | B | 隐藏职业，与 ITF 技能系统直接相关 |
-| `backport-terrain-1.0.0.jar` | B | 地形生成，与 ITF 群系生成有交叉 |
-| `veinminer-1.0.3.jar` | A | 连锁挖矿，与 NewMultimine 功能重叠，二选一 |
 
 判定含义：**A** 直接可用 · **B** 有前提/有交叉 · **C** 不建议 · **D** 冲突或平台不支持 · **—** 本机已有，无需重复安装。
 
@@ -279,7 +299,7 @@ git reset --hard ec2b39e
 ## 启动参数调整
 
 `launch-mite.sh` 里 `ReservedCodeCacheSize` 256m→384m、`MaxMetaspaceSize` 512m→768m。
-原值是按 5 个 mod 测的，mod 数量到 69 时可能触发 CodeCache 满导致降级 JIT（越玩越卡），
+原值是按 5 个 mod 测的，mod 数量到 82 时可能触发 CodeCache 满导致降级 JIT（越玩越卡），
 或元空间 GC 频繁扫类。堆仍是 4G 上限，内存总占用不变。
 
 ```bash

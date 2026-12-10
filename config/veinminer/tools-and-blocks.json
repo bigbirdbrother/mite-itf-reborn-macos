@@ -1,0 +1,34 @@
+{
+  "tools": {
+    "axe": {
+      "name": "Axe",
+      "icon": "",
+      "toollist": [],
+      "blocklist": []
+    },
+    "hoe": {
+      "name": "Hoe",
+      "icon": "",
+      "toollist": [],
+      "blocklist": []
+    },
+    "pickaxe": {
+      "name": "Pickaxe",
+      "icon": "",
+      "toollist": [],
+      "blocklist": []
+    },
+    "shears": {
+      "name": "Shears",
+      "icon": "",
+      "toollist": [],
+      "blocklist": []
+    },
+    "shovel": {
+      "name": "Shovel",
+      "icon": "",
+      "toollist": [],
+      "blocklist": []
+    }
+  }
+}

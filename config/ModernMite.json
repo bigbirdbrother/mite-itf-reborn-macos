@@ -1,0 +1,81 @@
+{
+  "HotKeys": {
+    "打开配置屏幕": {
+      "hotkey": {
+        "keys": "H,C"
+      }
+    }
+  },
+  "Values": {
+    "IMBlocker": {
+      "value": true
+    },
+    "强制启用输入法的屏幕的类路径": {
+      "value": [
+        "net.minecraft.GuiScreenBook",
+        "net.minecraft.GuiEditSign",
+        "net.minecraft.GuiContainerCreative"
+      ]
+    },
+    "SlashIM": {
+      "value": false
+    },
+    "NoSpamLog": {
+      "value": true
+    },
+    "NoAttackDump": {
+      "value": false,
+      "comment": "创造模式按下Ctrl攻击时, 不再打开弹窗"
+    },
+    "SprintingMode": {
+      "value": "Toggle"
+    },
+    "NoReferenceFile": {
+      "value": true,
+      "comment": "即MITE/reference目录的文件, 这会稍微提升游戏启动速度"
+    },
+    "VanillaChat": {
+      "value": false,
+      "comment": "打开聊天界面暂停玩家行为，并不再锁定鼠标指针"
+    },
+    "模组更改警告": {
+      "value": true,
+      "comment": "当你更改模组后进入旧存档时会警告"
+    },
+    "屏蔽MITE网站请求": {
+      "value": true,
+      "comment": "屏蔽游戏对 minecraft-is-too-easy.com 的网络请求及相关网页跳转，可消除杀毒软件误报"
+    },
+    "资源定位修复": {
+      "value": true,
+      "comment": "空指针问题"
+    },
+    "合成速度修复": {
+      "value": true
+    },
+    "网络包24修复": {
+      "value": true
+    },
+    "Dev诅咒修复": {
+      "value": true
+    },
+    "合成踢出修复": {
+      "value": true
+    },
+    "乘船摔伤修复": {
+      "value": false,
+      "comment": "乘船时免受摔落伤害"
+    },
+    "蜘蛛空指针修复": {
+      "value": true
+    },
+    "下界之星修复": {
+      "value": true,
+      "comment": "使其对爆炸免疫"
+    },
+    "死亡信息修复": {
+      "value": true,
+      "comment": "修复了在服务器上只能翻译一半的问题"
+    }
+  }
+}

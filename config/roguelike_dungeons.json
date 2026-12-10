@@ -1,0 +1,79 @@
+{
+  "Values": {
+    "doNaturalSpawn": {
+      "value": true,
+      "comment": "是否自然生成地牢"
+    },
+    "doNoveltySpawn": {
+      "value": true,
+      "comment": "是否根据所在生物群系生成对应主题地牢"
+    },
+    "generous": {
+      "value": false,
+      "comment": "是否生成酿造台,铁砧等有用方块"
+    },
+    "preciousBlocks": {
+      "value": false,
+      "comment": "是否生成珍贵方块"
+    },
+    "rogueSpawners": {
+      "value": true,
+      "comment": "是否启用模组对刷怪笼的控制"
+    },
+    "encase": {
+      "value": true,
+      "comment": "是否启用地牢外壳"
+    },
+    "levelRange": {
+      "value": 80,
+      "useSlider": false,
+      "comment": "地牢生成范围"
+    },
+    "levelMaxRooms": {
+      "value": 30,
+      "useSlider": false,
+      "comment": "每层最大房间数"
+    },
+    "levelScatter": {
+      "value": 10,
+      "useSlider": false,
+      "comment": "地牢房间的距离"
+    },
+    "spawnFrequency": {
+      "value": 10,
+      "useSlider": false,
+      "comment": "地牢生成概率刻度值"
+    },
+    "upperLimit": {
+      "value": 100,
+      "useSlider": false,
+      "comment": "地牢入口搜索上限 y"
+    },
+    "lowerLimit": {
+      "value": 60,
+      "useSlider": false,
+      "comment": "地牢入口搜索下限 y"
+    },
+    "minDay": {
+      "value": 32,
+      "useSlider": false,
+      "comment": "地牢生成的最小游戏天数"
+    },
+    "looting": {
+      "value": 0.03,
+      "useSlider": false,
+      "comment": "地牢怪物掉落装备比例"
+    },
+    "dimensionWL": {
+      "value": [
+        "0",
+        "-2"
+      ],
+      "comment": "维度白名单 (允许生成地牢的维度 ID)"
+    },
+    "dimensionBL": {
+      "value": [],
+      "comment": "维度黑名单 (禁止生成地牢的维度 ID)"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "Values": {
+    "veinminer.limit.blocks": {
+      "value": 800,
+      "useSlider": true
+    },
+    "veinminer.limit.radius": {
+      "value": 20,
+      "useSlider": true
+    },
+    "veinminer.limit.blocksPerTick": {
+      "value": 10,
+      "useSlider": true
+    },
+    "veinminer.hungermodifier": {
+      "value": 100,
+      "useSlider": true
+    },
+    "veinminer.expmodifier": {
+      "value": 2,
+      "useSlider": true
+    },
+    "veinminer.override.allBlocks": {
+      "value": false
+    },
+    "veinminer.override.allTools": {
+      "value": false
+    },
+    "veinminer.client.preferredMode": {
+      "value": "PRESSED"
+    },
+    "veinminer.client.showLoginMessage": {
+      "value": false,
+      "comment": "true"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "HotKeys": {
+    "toggleChunkBordersDisplay": {
+      "hotkey": {
+        "keys": "G"
+      }
+    },
+    "toggleBrightnessDisplay": {
+      "hotkey": {
+        "keys": "L"
+      }
+    }
+  },
+  "Values": {
+    "fpsEnable": {
+      "value": false
+    },
+    "fpsGameLostFocus": {
+      "value": 61,
+      "useSlider": true
+    },
+    "fpsWindowIsInactive": {
+      "value": 21,
+      "useSlider": true
+    },
+    "fpsWindowIsHidden": {
+      "value": 0,
+      "useSlider": true
+    }
+  }
+}

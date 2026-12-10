@@ -1,0 +1,56 @@
+{
+  "Values": {
+    "keyBindingEnabled": {
+      "value": true,
+      "comment": "Enable keybindings"
+    },
+    "initiativeSync": {
+      "value": false,
+      "comment": "Sync stats on join"
+    },
+    "syncTicks": {
+      "value": 400,
+      "useSlider": false,
+      "comment": "Sync interval in ticks (min 20)"
+    },
+    "globalCostMultiplier": {
+      "value": 1.0,
+      "useSlider": false,
+      "comment": "Global cost multiplier"
+    },
+    "globalLimitMultiplier": {
+      "value": 2.5,
+      "useSlider": false,
+      "comment": "Global limit multiplier"
+    },
+    "globalBonusMultiplier": {
+      "value": 1.0,
+      "useSlider": false,
+      "comment": "Global bonus multiplier"
+    },
+    "loseStatsOnDeath": {
+      "value": false,
+      "comment": "Lose stats on death"
+    },
+    "loseStatsMultiplier": {
+      "value": 1.0,
+      "useSlider": false,
+      "comment": "Stats loss multiplier on death"
+    },
+    "globalMaxRevertLevel": {
+      "value": -1,
+      "useSlider": false,
+      "comment": "Max revert level (-1 \u003d unlimited)"
+    },
+    "globalRevertFactor": {
+      "value": 0.8,
+      "useSlider": false,
+      "comment": "Revert factor"
+    },
+    "reaperLimit": {
+      "value": 20.0,
+      "useSlider": false,
+      "comment": "Reaper limit"
+    }
+  }
+}
