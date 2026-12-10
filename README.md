@@ -5,10 +5,13 @@
 > MITE 1.6.4 + ITF-Reborn 17.3.4。
 
 Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17.3.4，
-基于 FishModLoader v3.4.4，从「MITE R196 多模组整合包 v1.3.3」移植了 77 个 mod。
+基于 FishModLoader v3.4.4，从 MITE 资源&闲聊群（1009606363）发布的「MITE R196 多模组整合包 v1.3.3」移植了 77 个 mod。
 
-本仓库负责整合包分发与配置备份。核心 mod 与启动器来自原作者：
+本仓库负责整合包分发与配置备份。客户端本体、mod、核心 mod 与启动器各有出处：
 
+- [postyizhan/MITE-Installer](https://github.com/postyizhan/MITE-Installer) —— **MITE 客户端本体**：本包的 `versions/1.6.4-MITE/1.6.4-MITE.jar` 按它公布的官方手动安装流程重打包（原版 1.6.4 去签名 + 覆盖 MITE class，重打包后 1868 个 class）
+- [MITE 资源&闲聊 2 群（1009606363）](https://qm.qq.com/q/TrpDjllvy2) —— **整合包来源**：「MITE R196 多模组整合包 v1.3.3」出自这个社区群。群号在游戏内「社交信息」面板（`config/social_info.json`）里可见
+- [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ) —— **mod 的出处索引**：ModdedMITE 社区维护的 mod 总目录，每个 mod 的功能、前置与下载链接都在里面
 - [MinecraftIsTooEasy/ITF-Reborn](https://github.com/MinecraftIsTooEasy/ITF-Reborn) —— 核心 mod
 - [voxelum/x-minecraft-launcher](https://github.com/voxelum/x-minecraft-launcher) —— XMCL 启动器
 
@@ -103,6 +106,9 @@ macOS（Apple Silicon）上实际跑起来的样子：中文界面正常（调�
 **规矩：存版和回档前先退出游戏**（脚本会检测并在游戏运行时拒绝执行）。
 
 ## 已安装的 mod（82 个）
+
+这 82 个 mod 的功能说明、前置与下载链接见 [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ)
+（ModdedMITE 社区的 mod 总目录）。
 
 ### ITF 深度适配（6 个）
 
