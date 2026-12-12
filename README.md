@@ -32,14 +32,41 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 
 ## 快速开始（推荐：XMCL 导入）
 
-1. 安装 [XMCL](https://github.com/voxelum/x-minecraft-launcher)（macOS 版）。
-2. 到 [Releases](https://github.com/bigbirdbrother/mite-itf-reborn-macos/releases/latest) 下载
-   `MITE-ITF-Reborn-17.3.4-xmcl.zip`。
-3. 把 zip 直接拖进 XMCL 窗口导入实例（需要 XMCL 0.7x；旧版用 `share/install-to-xmcl.sh` 手动安装）。
-4. 点实例的「安装 / 修复」拉取 legacy 资源（约 150 MB），然后启动。
-5. 登录账号选择 **LittleSkin**，输入用户名和密码即可；XMCL 会自动加载你当前的装扮，不需要再改 `config/littleskin.properties`。
+> **视频教程**：[MacBook Air M4 玩 MITE-ITF-Reborn 全流程](https://www.bilibili.com/video/BV1iBywzcE4T/)
+>
+> 与下面的图文步骤是同一套流程，卡住时对照视频看一遍最快。
 
-导入成功后的实例应类似下图（版本名形如 `mmc-MITE-ITF-Reborn-17.3.4-<hash>`）：
+### 第 1 步：安装 XMCL
+
+打开 [XMCL Releases](https://github.com/voxelum/x-minecraft-launcher/releases/latest)，
+在 **Downloads → Mac (arm64)** 处点击 `dmg` 下载安装包。
+
+![XMCL 下载页面](docs/images/xmcl-download-page.png)
+
+### 第 2 步：下载整合包
+
+打开 [Releases](https://github.com/bigbirdbrother/mite-itf-reborn-macos/releases/latest)，
+下载 `MITE-ITF-Reborn-17.3.4-xmcl.zip`。
+
+![XMCL 整合包下载页面](docs/images/MITE-ITF-Reborn-17.3.4-xmcl.zip-download-page.png)
+
+### 第 3 步：导入整合包
+
+1. 双击打开 XMCL 的 `dmg`，把 XMCL 拖进「应用程序」目录。
+2. 打开终端，去掉 macOS 的隔离属性：
+
+   ```bash
+   xattr -cr /Applications/XMCL.app
+   ```
+
+3. 启动 XMCL，安装向导一路用默认值；最后一步选择 **LittleSkin** 登录（没有账号就注册一个）。
+4. 点击左侧边栏的 `+` → **从本地文件导入**，选择刚下载的 `MITE-ITF-Reborn-17.3.4-xmcl.zip`。
+
+![XMCL 导入整合包](docs/images/import-zip.png)
+
+### 第 4 步：启动游戏
+
+导入完成的实例名形如 `mmc-MITE-ITF-Reborn-17.3.4-<hash>`，点「启动游戏」即可。
 
 ![XMCL 导入成功后的 MITE-ITF-Reborn 17.3.4 实例](docs/images/xmcl-import-success.png)
 
