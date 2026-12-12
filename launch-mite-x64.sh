@@ -46,7 +46,7 @@ cd "$GAME_DIR" || exit 1
 # 主菜单列表时会取到索引 7493 而抛 ArrayIndexOutOfBoundsException 直接崩游戏
 # (实测: LANG=zh_CN.UTF-8 必崩; 加上这两个属性后同样环境稳定运行)。
 # 系统 LANG 不受影响, 只改 JVM 内的 locale。游戏内语言仍可在设置里选中文。
-# -Dmixin.debug.countInjections=true 触发 Mixin 的注入数量校验。
+# (原先还有一条 -Dmixin.debug.countInjections=true, 已于 2026-12-12 移除, 见下方说明)
 #
 # ===== 针对 Apple Silicon / 16GB / 10 核实测调优的 JVM 参数 =====
 # 每条参数都是在本机跑基准测出来的, 不是抄来的通用模板。
@@ -114,15 +114,25 @@ cd "$GAME_DIR" || exit 1
 #                                基线慢约 22%(最差一次慢 43%), 转译环境下
 #                                没有优势。
 #
-# 为什么需要 -Dmixin.debug.countInjections=true(实测得出, 与直觉相反):
-# FML v3.4.3 有三个 mixin 在 MITE R196 上是坏的 —— 其中 MinecraftServerTrans
-# 的 @Inject 描述符里写死了混淆名 Ljv;(即 net/minecraft/ServerPlayer), 而 FML
-# 自己已经把 jar 重映射成 named, 于是描述符对不上。这是 FML 的上游 bug。
-#   不开这个校验: Mixin 不做数量核对, 这三个坏 mixin 被"静默应用", 产出的字节码
-#     有问题, 表现为 JVM 退出码 0、零异常输出、游戏根本不启动(最难查的那种)。
-#   开了这个校验: Mixin 检出它们无效, 打印 warning 后跳过不应用, 游戏正常启动。
-# 这三个 mixin 分别负责 mod 入口点调用与玩家登录回调, 对无 mod 的纯净 MITE
-# 客户端没有实际影响。实测连续 3 次均稳定跑到 OpenAL 初始化。
+# 关于 -Dmixin.debug.countInjections=true(已于 2026-12-12 移除, 原因如下):
+# 这条参数原先是给 FML v3.4.3 兜底的 —— 当时有三个 loader mixin 在 MITE R196 上
+# 是坏的(其中 MinecraftServerTrans 的 @Inject 描述符写死了混淆名 Ljv;, 即
+# net/minecraft/ServerPlayer, 而 FML 自己已把 jar 重映射成 named, 描述符对不上)。
+#   不开校验: 坏 mixin 被"静默应用", 产出的字节码有问题, 症状是 JVM 退出码 0、
+#     零异常输出、游戏根本不启动(最难查的那种)。
+#   开了校验: Mixin 检出它们无效, 打印 warning 后跳过不应用, 游戏正常启动。
+# 现在不再需要它, 两个原因:
+#   1) 加载器已换成 FishModLoader v3.4.4, 上游 bug 已修 —— MinecraftServerTrans 的
+#      注入目标已是命名描述符 (Lnet/minecraft/ServerPlayer;)V, 整个 3.4.4 jar 里
+#      已经没有 Ljv;。实测去掉这条参数后游戏正常启动。
+#   2) 它比想象中危险: 该开关让 Mixin 对"实际注入次数少于预期"的注入一律报错,
+#      连作者显式标了 require=0(找不到就跳过)的可选注入也不例外。例如暮色森林的
+#      FontRendererMixin 正是 require=0, 目的是在"更好的游戏设置"用 @Overwrite
+#      覆盖 FontRenderer.getCharWidth 时主动让路; 开了这条参数, 这种主动让路会被
+#      判成致命错误 InvalidInjectionException, 游戏起不来(2026-12-12 实测)。
+# 排查用: 万一出现"JVM 退出码 0、零异常输出、游戏不启动", 临时把
+#   -Dmixin.debug.countInjections=true 加回 VM 参数, Mixin 会打印哪些 mixin 无效,
+#   照着提示找加载器作者(Q 群 858391850)反馈; 用完记得去掉。
 exec "$JAVA_BIN" \
   -Xms"${XMS}M" \
   -Xmx"${MEM}M" \
@@ -136,7 +146,6 @@ exec "$JAVA_BIN" \
   -Duser.language=en \
   -Duser.country=US \
   -Dfile.encoding=UTF-8 \
-  -Dmixin.debug.countInjections=true \
   -Djava.library.path="$NATIVES" \
   -Dorg.lwjgl.librarypath="$NATIVES" \
   -cp "$CP" \

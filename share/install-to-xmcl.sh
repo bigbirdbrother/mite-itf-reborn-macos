@@ -20,7 +20,6 @@
 #   4) 实例的「VM 设置」里确认有这两条(没有就手动加):
 #        -Duser.language=en
 #        -Duser.country=US
-#        -Dmixin.debug.countInjections=true
 #      内存 2048~4096 MB, 分辨率 1280x720
 #   5) 启动。LittleSkin 照旧在实例目录的 config/littleskin.properties 里填。
 set -euo pipefail
@@ -113,7 +112,6 @@ version = {
             '-Duser.language=en',
             '-Duser.country=US',
             '-Dfile.encoding=UTF-8',
-            '-Dmixin.debug.countInjections=true',
             '-cp',
             '${classpath}',
         ],
@@ -139,5 +137,5 @@ echo
 echo "完成。接下来在 XMCL 里:"
 echo "  1) 版本列表里找到 ITF-Reborn-17.3.4, 点「安装」把 legacy 资源装上(约 150 MB)"
 echo "  2) 添加实例 → 版本选 ITF-Reborn-17.3.4"
-echo "  3) 实例 VM 设置里加上: -Duser.language=en -Duser.country=US -Dmixin.debug.countInjections=true"
+echo "  3) 实例 VM 设置里加上: -Duser.language=en -Duser.country=US"
 echo "  4) 内存 2048~4096 MB, 分辨率 1280x720, 然后启动"

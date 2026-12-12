@@ -43,10 +43,11 @@
 #    Java 端的 lwjgl/lwjgl_util 与官方 2.9.4-nightly-20150209 逐字节相同(已 diff 验证),
 #    所以统一用官方那份。natives 与 Java 端版本必须都是 2.9.4, 否则 AppKit Thread SIGSEGV。
 #
-# 4. 两条必需 JVM 参数通过 patches 的 "+jvmArgs" 传入 → 落到实例的 vmOptions:
+# 4. 必需 JVM 参数通过 patches 的 "+jvmArgs" 传入 → 落到实例的 vmOptions:
 #    -Duser.language=en -Duser.country=US  (中文 locale 下 MITE FontRenderer 数组越界直接崩)
-#    -Dmixin.debug.countInjections=true (FML 3.4.3 的三个坏 mixin 会被静默应用 →
-#      退出码 0、零异常、游戏不启动)
+#    注: 原先还有一条 -Dmixin.debug.countInjections=true, 已于 2026-12-12 移除 ——
+#    FishModLoader 3.4.4 已修复那三个坏 mixin 的描述符; 且该开关会把 require=0 的
+#    可选注入(如暮色森林 FontRendererMixin)误判成致命错误, 导致游戏起不来。
 #    注意: 实例 vmOptions 是"原样"传给 JVM 的, 不做 ${} 替换; 只有版本 json 的
 #    arguments.jvm 才会替换 ${natives_directory} 等占位符。所以 natives 路径由
 #    legacy 版本自动生成的 "-Djava.library.path=${natives_directory}" 提供
@@ -391,7 +392,6 @@ patch = {
         "-Duser.language=en",
         "-Duser.country=US",
         "-Dfile.encoding=UTF-8",
-        "-Dmixin.debug.countInjections=true",
     ],
 }
 

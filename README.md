@@ -101,13 +101,20 @@ macOS（Apple Silicon）上实际跑起来的样子：中文界面正常（调�
 > 不用 XMCL、直接跑 `launch-mite.sh` 时，LittleSkin 账号仍需写在 `config/littleskin.properties`；
 > XMCL 导入的用户不需要。
 
-**两条必需 JVM 参数，缺一个就崩**：
+**必需 JVM 参数，缺了会崩**：
 
 - `-Duser.language=en -Duser.country=US` —— 中文 locale 下 MITE 的 `FontRenderer.charWidth`
   只有 256 项，主菜单渲染会取到索引 7493 抛 `ArrayIndexOutOfBoundsException` 直接崩。
   只改 JVM 内 locale，系统 LANG 不动；游戏内语言仍可在设置里选中文。
-- `-Dmixin.debug.countInjections=true` —— FML 3.4.3 有三个坏 mixin 描述符写死了混淆名，
-  不开校验会被静默应用，症状是**退出码 0、零异常输出、游戏根本不启动**。
+
+> 原先还有一条 `-Dmixin.debug.countInjections=true`，已于 2026-12-12 移除。它原本是给
+> FML 3.4.3 兜底用的（那版有三个 loader mixin 描述符写死了混淆名，不开校验会被静默
+> 应用，症状是**退出码 0、零异常输出、游戏根本不启动**）；但 FishModLoader 3.4.4 已
+> 修复该问题，而且这个开关会让 Mixin 把 `require=0` 的可选注入也判成致命错误——
+> 暮色森林的 `FontRendererMixin` 正是 `require=0`（在「更好的游戏设置」用 `@Overwrite`
+> 覆盖 `FontRenderer.getCharWidth` 时主动让路），一开这个参数游戏就起不来。
+> 万一真遇到「退出码 0、零异常、游戏不启动」，可临时把这条加回 VM 参数，让 Mixin
+> 打印出哪些 mixin 无效，再找加载器作者（Q 群 858391850）反馈。
 
 **改了 jar / 资源包或增删 mod 后**，删掉 `.fml/remappedJars/` 清 FML 重映射缓存。
 
