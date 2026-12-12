@@ -57,7 +57,7 @@
       "useSlider": true
     },
     "extraGui.InfoSize": {
-      "value": 0.5,
+      "value": 1.25,
       "useSlider": true
     },
     "extraGui.infoColor": {
