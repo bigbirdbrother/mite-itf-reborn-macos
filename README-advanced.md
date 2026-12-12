@@ -65,9 +65,9 @@
 
 **规矩：存版和回档前先退出游戏**（脚本会检测并在游戏运行时拒绝执行）。
 
-## 已安装的 mod（83 个）
+## 已安装的 mod（84 个）
 
-这 83 个 mod 的功能说明、前置与下载链接见 [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ)
+这 84 个 mod 的功能说明、前置与下载链接见 [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ)
 （ModdedMITE 社区的 mod 总目录）。
 
 ### ITF 深度适配（6 个）
@@ -160,11 +160,12 @@
 | `team-1.1.1.jar` | `team` | 1.1.1 | 队伍系统，独立 |
 | `toro_health-2.0.7.jar` | `toro_health` | 2.0.7 | 生命机制，独立 |
 
-### 新增的 14 个 mod（实测可用）
+### 新增的 15 个 mod（实测可用）
 
 这一批原先在「未安装」名单里，因为与 ITF 有交叉或功能重叠被跳过。
 装进实例后**连续实测一天，没有出现崩溃、卡死或存档异常**，所以正式纳入整合包。
-（副手是唯一例外：2026-12-12 当天实测加入，当天多次启动正常，还没满一天。）
+（两个例外：副手是 2026-12-12 当天实测加入，当天多次启动正常，还没满一天；
+暮色森林功能正常，但会**偶发启动即崩**，见下「偶发闪退的三种成因」第 1 条。）
 按键绑定与配置已随包带上（`options.txt` 新增 goki_stats / veinminer 两条按键）。
 
 | mod 文件 | mod id | 版本 | 说明 |
@@ -183,20 +184,20 @@
 | `[隐藏职业]NoMoreSkill-1.0.1.jar` | `nomoreskill` | 1.0.1 | 隐藏职业，纯客户端 |
 | `veinminer-1.0.3.jar` | `veinminer` | 1.0.3 | 连锁挖矿，与 NewMultimine 并存；配置在 `config/veinminer.json` + `config/veinminer/` |
 | `[副手]offhand-3.1.0.jar` | `offhand` | 3.1.0 | 副手功能（副手持物、双持挖掘）；与 Baubles 饰品栏争背包格位；配置在 `config/Offhand.json` |
+| `[暮色森林]TwilightForest-MITE-1.0.0.jar` | `twilightforest` | 1.0.0+tf.2.3.8 | MITE 定制版暮色森林，依赖 rusted_iron_core >= 1.5.7；配置在 `config/twilightforest.json`；**会偶发启动即崩**，详见下「偶发闪退的三种成因」第 1 条 |
 
 > 这批 mod 的世界生成类（`bpt` / `betterterrain` / `roguelike_dungeons` / `battle_towers`）
 > 会改地形。**已经生成的老世界不会追溯改写**，只有新开的区块会带上它们的地形；
 > 装了之后再删掉某个 mod，旧世界里可能残留它的方块和物品（会变成未知方块），想干净回退请重开世界。
 
-## 未安装的 mod（12 个）
+## 未安装的 mod（11 个）
 
-来自同一个整合包。此前跳过的 26 个里，上一节那 14 个已实测可用并装上，剩下的仍然跳过。
+来自同一个整合包。此前跳过的 26 个里，上一节那 15 个已实测可用并装上，剩下的仍然跳过。
 
 | mod 文件 | 判定 | 跳过原因 |
 |---|---|---|
 | `341dev.jar` | C | FishModLoader 作者的开发调试 mod（改写 DevMinecraft），非玩家日常用 |
 | `ShadersModCore-dev-build.202610062008-v2.4.1.jar` | C | 光影核心，与 ITF 撞 7 个类；macOS OpenGL 走 Apple 转译层，着色器大概率不生效（实测客户端能起，但光影包要 GLSL 3.30，本机只有 2.1，见下「偶发闪退」） |
-| `TwilightForest-MITE-1.0.0.jar` | B | MITE 定制版暮色森林，与 ITF 撞 23 个类，体量大建议单独测；**实测会偶发启动即崩**：它的 `FontRendererMixin` 与「更好的游戏设置」对 `FontRenderer.getCharWidth` 的 `@Overwrite` 抢同一个注入点，失败时报 `InvalidInjectionException` 直接崩在启动阶段 |
 | `[内测][多态合成]polymorph-1.0.0.jar` | B | 内测版多态合成，ITF 内部类无交集但建议单独测 |
 | `[前置]conditional-mixin-0.6.4.jar` | A | 本机已有 0.6.4 同版本，沿用本机的 |
 | `[喜报]xibao-mite-1.0.3.jar` | A | **平台不支持** · OSChecker 只识别 Windows (WIN_X64/WIN_X32)，macOS 上抛 AssertionError「喜报模组不支持该设备」直接阻断启动 |
@@ -263,7 +264,7 @@ Caused by: InvalidInjectionException: Injection validation failed: Callback meth
 `FontRenderer.getCharWidth`）。**是偶发的**：同一天装暮色森林的 6 次启动里崩了 1 次，
 其余 5 次都正常进游戏。崩溃报告在 `crash-reports/crash-2026-12-12_17.02.29-client.txt`，
 `Description: Initializing game`。崩了直接重启即可，存档不受影响。
-**暮色森林目前仍装在 XMCL 实例里，但不在整合包内** —— 遇到「游戏起不来」先怀疑它。
+**暮色森林现在随整合包一起分发** —— 遇到「游戏起不来」先怀疑它，删掉 `mods/` 里那一个 jar 即可绕过。
 
 **2. 光影核心：着色器链接失败 —— 光影包一加载就崩**
 

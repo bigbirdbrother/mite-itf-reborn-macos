@@ -1,0 +1,425 @@
+{
+  "dimension": {
+    "dimensionID": {
+      "_comment": "ID of the Twilight Forest dimension, 2 to 127. Must be identical on client and server. / 暮色森林维度的ID,范围2到127。客户端与服务端必须一致。",
+      "value": 7
+    },
+    "blockIdBase": {
+      "_comment": "First of the 128 Twilight Forest block ids. 0 \u003d automatic: 3652, or the first free range from 1024 up when another mod already holds part of 3652-3779; the chosen value is then written here and kept. Changing it in an existing world turns its TF blocks into other blocks. Must be identical on client and server. / 暮色森林128个方块ID的起点。0为自动:默认3652,若3652-3779已被其他模组占用,则从1024起寻找第一段空闲范围,选定的值会写回此处并固定下来。在已有存档中修改会使其中的暮色方块变成别的方块。客户端与服务端必须一致。",
+      "value": 1283
+    },
+    "_comment": "Dimension settings / 维度设置"
+  },
+  "general": {
+    "SilentCicadas": {
+      "_comment": "Make cicadas silent for those finding them annoying / 让蝉不再发出声音",
+      "value": false
+    },
+    "TwilightForestSeed": {
+      "_comment": "If set, overrides the world seed when generating the Twilight Forest dimension. / 若填写,则生成暮色森林维度时使用该种子,而不是世界种子。",
+      "value": ""
+    },
+    "DisableUncrafting": {
+      "_comment": "Disable the uncrafting function of the uncrafting table. / 禁用拆解台的拆解功能。",
+      "value": false
+    },
+    "OldMapGen": {
+      "_comment": "Use the old (pre 1.7) map gen. May not be fully supported. / 使用旧版(1.7之前)的地图生成。可能不完全支持。",
+      "value": false
+    },
+    "_comment": "General options / 常规选项"
+  },
+  "safety": {
+    "selfCheck": {
+      "_comment": "Refuse to create portals when the startup self check fails (hard rule H1). / 启动自检失败时,拒绝创建传送门(硬性规则H1)。",
+      "value": true
+    },
+    "_comment": "Safety / 安全"
+  },
+  "portal": {
+    "portal.items": {
+      "_comment": "Items that open the portal when thrown into the pool (consumed), comma separated, e.g. ingotCopper, diamond, emerald. \u0027auto\u0027: copper ingot, or diamond when MITE-ITE, Extreme or Beyond Extreme is installed. / 投入水池即可开启传送门的物品(会被消耗),用逗号分隔,例如 ingotCopper(铜锭)、diamond(钻石)、emerald(绿宝石)。填auto:默认铜锭,安装了MITE-ITE、极难或极难拓展时为钻石。",
+      "value": "auto"
+    },
+    "portal.cost": {
+      "_comment": "Number of items consumed. / 消耗的物品数量。",
+      "value": 1
+    },
+    "portal.minLevel": {
+      "_comment": "Minimum experience level of the nearest player. 0 disables. / 最近玩家所需的最低经验等级。0为不限制。",
+      "value": 10
+    },
+    "portal.minDay": {
+      "_comment": "Minimum overworld day. 0 disables. / 主世界所需的最低天数。0为不限制。",
+      "value": 20
+    },
+    "portal.requireObsidianTool": {
+      "_comment": "Require that somebody in the world already made an obsidian-tier pickaxe (village_conditions \u0026 16). / 要求世界中已有人制作过黑曜石级镐(village_conditions \u0026 16)。",
+      "value": true
+    },
+    "portal.cooldownTicks": {
+      "_comment": "Ticks before the same player may create another portal with an item. / 同一玩家再次用物品创建传送门前的冷却时间(刻,20刻为1秒)。",
+      "value": 6000
+    },
+    "portal.scanRadius": {
+      "_comment": "Radius around a player in which thrown items are checked. / 检测玩家周围投掷物品的半径。",
+      "value": 32
+    },
+    "portal.cosmeticLightning": {
+      "_comment": "Visual only lightning on portal creation (no fire, no damage). / 创建传送门时仅有视觉效果的闪电(不起火,不伤人)。",
+      "value": true
+    },
+    "portal.allowInTF": {
+      "_comment": "Allow creating a return portal inside the forest. / 允许在暮色森林内创建返回传送门。",
+      "value": true
+    },
+    "portal.allowOtherDimensions": {
+      "_comment": "Allow portals in the Nether, Underworld and End. / 允许在下界、地下世界和末地创建传送门。",
+      "value": false
+    },
+    "portal.adminOnly": {
+      "_comment": "Only admins may create portals. / 只有管理员可以创建传送门。",
+      "value": false
+    },
+    "portal.disabled": {
+      "_comment": "Disable portal creation entirely. / 完全禁用传送门创建。",
+      "value": false
+    },
+    "portal.sanctuaryRadius": {
+      "_comment": "No hostile spawns this close to a Twilight Forest portal. / 暮色森林传送门附近此半径内不会生成敌对生物。",
+      "value": 24
+    },
+    "teleporter.searchRadius": {
+      "_comment": "Radius for finding an existing portal. / 寻找已有传送门的搜索半径。",
+      "value": 64
+    },
+    "stuckCommand": {
+      "_comment": "Enable /tf stuck (24 hour cooldown). / 启用 /tf stuck 指令(冷却24小时)。",
+      "value": true
+    },
+    "_comment": "Portal and return trip / 传送门与返程"
+  },
+  "rules": {
+    "spawn.hostileFactor": {
+      "_comment": "Hostile spawn rate in the forest (MITE uses 0.25 for other dimensions). / 森林中敌对生物的生成比例(MITE其他维度为0.25)。",
+      "value": 0.5
+    },
+    "spawn.miteMonsterWeightPct": {
+      "_comment": "MITE\u0027s own monsters (ghouls, wights, shadows, jellies, ...) spawn inside hollow hills and in caves below sea level with this percent of their MITE weight and vanilla stats; 0 turns it off. Other mods\u0027 monsters from MITE\u0027s list (e.g. ITF elites) are added at full weight whenever this is above 0. / MITE原版怪物(食尸鬼、尸妖、暗影、果冻怪等)在空心山丘内部和海平面以下的洞穴中按其MITE权重的此百分比生成,保持原版数值;0为关闭。其他模组加入MITE怪物列表的怪物(如ITF精英怪)在此值大于0时按其完整权重加入。",
+      "value": 20
+    },
+    "mirrorBloodMoon": {
+      "_comment": "The forest has a blood moon whenever the overworld has one. / 主世界出现血月时,森林也出现血月。",
+      "value": true
+    },
+    "mirrorBloodMoonBosses": {
+      "_comment": "Bosses are frenzied during the mirrored blood moon. / 镜像血月期间,首领会进入狂暴状态。",
+      "value": false
+    },
+    "mob.digging": {
+      "_comment": "Allow monsters to dig blocks inside the forest. / 允许怪物在森林中挖掘方块。",
+      "value": false
+    },
+    "mob.dayScaling.max": {
+      "_comment": "Extra mob strength after a year of days. 0 disables. / 经过一年天数后怪物额外增强的幅度。0为禁用。",
+      "value": 0.0
+    },
+    "spawner.maxSpawns": {
+      "_comment": "Mobs a single spawner produces before it is exhausted. / 单个刷怪笼耗尽前可生成的怪物数量。",
+      "value": 24
+    },
+    "spawner.xpMult": {
+      "_comment": "XP multiplier for mobs that came from a spawner. / 刷怪笼生成的怪物的经验倍率。",
+      "value": 0.25
+    },
+    "explosion.breakBlocks": {
+      "_comment": "Allow TF explosions to break blocks. / 允许暮色森林的爆炸破坏方块。",
+      "value": false
+    },
+    "ore.terrain": {
+      "_comment": "Generate ores in Twilight Forest terrain. / 在暮色森林地形中生成矿石。",
+      "value": true
+    },
+    "ore.scale.coal": {
+      "_comment": "Terrain ore frequency scale for coal. / 地形煤矿的生成频率倍率。",
+      "value": 0.5
+    },
+    "ore.scale.iron": {
+      "_comment": "Terrain ore frequency scale for iron. / 地形铁矿的生成频率倍率。",
+      "value": 0.5
+    },
+    "ore.scale.copper": {
+      "_comment": "Terrain ore frequency scale for copper. / 地形铜矿的生成频率倍率。",
+      "value": 0.5
+    },
+    "ore.scale.redstone": {
+      "_comment": "Terrain ore frequency scale for redstone. / 地形红石矿的生成频率倍率。",
+      "value": 0.5
+    },
+    "ore.scale.lapis": {
+      "_comment": "Terrain ore frequency scale for lapis. / 地形青金石矿的生成频率倍率。",
+      "value": 0.5
+    },
+    "ore.heightScale": {
+      "_comment": "Height range scale of terrain ores. / 地形矿石的高度范围倍率。",
+      "value": 0.6
+    },
+    "hill.oreCap.hill1": {
+      "_comment": "Ore block cap of a level 1 hollow hill. / 一级空心山丘的矿石方块数量上限。",
+      "value": 24
+    },
+    "hill.oreCap.hill2": {
+      "_comment": "Ore block cap of a level 2 hollow hill. / 二级空心山丘的矿石方块数量上限。",
+      "value": 40
+    },
+    "hill.oreCap.hill3": {
+      "_comment": "Ore block cap of a level 3 hollow hill. / 三级空心山丘的矿石方块数量上限。",
+      "value": 96
+    },
+    "_comment": "Dimension rules / 维度规则"
+  },
+  "progress": {
+    "progress.mode": {
+      "_comment": "enforced, lenient (boss structures only) or off. / enforced(强制)、lenient(宽松,仅保护首领建筑)或 off(关闭)。",
+      "value": "enforced"
+    },
+    "progress.byKill": {
+      "_comment": "Progress is granted by kills, never by picking items up. / 进度只通过击杀获得,拾取物品不会推进进度。",
+      "value": true
+    },
+    "progress.creditRadius": {
+      "_comment": "Players this close to a dying boss get credit. / 濒死首领周围此半径内的玩家可获得进度。",
+      "value": 48
+    },
+    "progress.penaltyHpFloor": {
+      "_comment": "Damaging biome penalties stop below this fraction of max health. / 生命值低于最大生命值的此比例时,群系伤害惩罚不再生效。",
+      "value": 0.5
+    },
+    "penalties.lethal": {
+      "_comment": "Allow biome penalties to kill. / 允许群系惩罚致死。",
+      "value": false
+    },
+    "boss.minLevelGate": {
+      "_comment": "Boss spawners need a nearby player of a minimum level. / 首领刷怪笼要求附近有达到最低等级的玩家。",
+      "value": true
+    },
+    "boss.minLevelOffset": {
+      "_comment": "Added to every boss level gate. / 叠加到每个首领等级门槛上的数值。",
+      "value": 0
+    },
+    "boss.hpMult": {
+      "_comment": "Boss health multiplier. / 首领生命值倍率。",
+      "value": 1.0
+    },
+    "mob.hpMult": {
+      "_comment": "Mob health multiplier. / 怪物生命值倍率。",
+      "value": 1.0
+    },
+    "mob.damageMult": {
+      "_comment": "Mob damage multiplier. / 怪物伤害倍率。",
+      "value": 1.0
+    },
+    "mob.xpMult": {
+      "_comment": "Mob XP multiplier. / 怪物经验倍率。",
+      "value": 1.0
+    },
+    "boss.repeatXpMult": {
+      "_comment": "XP multiplier when every credited player already has the boss flag. / 所有获得功劳的玩家都已击败过该首领时的经验倍率。",
+      "value": 0.25
+    },
+    "boss.repeatMaterialMult": {
+      "_comment": "Material drop multiplier on repeat kills. / 重复击杀首领时材料掉落的倍率。",
+      "value": 0.5
+    },
+    "boss.singleHitCapPct": {
+      "_comment": "Cap on a single hit in percent of player max health. 0 disables. / 单次受击伤害上限,按玩家最大生命值的百分比计。0为禁用。",
+      "value": 0.0
+    },
+    "boss.spawnRange": {
+      "_comment": "Range in which the boss spawner looks for players. / 首领刷怪笼搜索玩家的范围。",
+      "value": 50
+    },
+    "_comment": "Progression and bosses / 进度与首领"
+  },
+  "items": {
+    "items.freeEnchants": {
+      "_comment": "Allow recipes to output enchanted items. / 允许配方产出带附魔的物品。",
+      "value": false
+    },
+    "items.toolLevelCap": {
+      "_comment": "Maximum harvest level of TF tools. / 暮色森林工具的最高采集等级。",
+      "value": 3
+    },
+    "items.glassSwordDamage": {
+      "_comment": "Damage of the one-hit glass sword (not changed by compat.profile). Needs a restart. / 一击即碎的玻璃剑的伤害(不受 compat.profile 影响)。需重启生效。",
+      "value": 50.0
+    },
+    "ironwood.gateProxy": {
+      "_comment": "Ironwood stays at the iron tier of crafting gates. / 铁木在合成门槛中仍视为铁级。",
+      "value": true
+    },
+    "ironwood.ingotsPerIron": {
+      "_comment": "Ironwood ingots per iron ingot. / 每个铁锭对应的铁木锭数量。",
+      "value": 1
+    },
+    "fieryPick.smelt": {
+      "_comment": "Fiery pickaxe auto-smelt: off, heatN (furnace heat level N, heat2 \u003d iron/gold/copper/silver) or vanilla (no heat gate). / 炽热镐自动熔炼:off(关闭)、heatN(按熔炉热量等级N,heat2可熔铁/金/铜/银)或 vanilla(无热量限制)。",
+      "value": "heat2"
+    },
+    "giant.chain": {
+      "_comment": "Edge length of the giant pickaxe cell. / 巨型镐作用范围的边长。",
+      "value": 2
+    },
+    "giant.recipes": {
+      "_comment": "Giant blocks unpack to 16 items. / 巨型方块可拆分为16个物品。",
+      "value": true
+    },
+    "charmOfLifeCraftable": {
+      "_comment": "Charm of life II can be crafted. / 允许合成生命护符II。",
+      "value": false
+    },
+    "minotaurAxeSprintBonus": {
+      "_comment": "Minotaur axe sprint bonus. / 牛头人斧的疾跑加成。",
+      "value": false
+    },
+    "magnet.whitelist": {
+      "_comment": "Ores the ore magnet and ore map find. / 矿石磁铁和矿石地图可寻找的矿石。",
+      "value": "coal,iron,copper,redstone,lapis"
+    },
+    "magnet.veinMax": {
+      "_comment": "Maximum vein size of the ore magnet. / 矿石磁铁的最大矿脉大小。",
+      "value": 12
+    },
+    "magnet.durability": {
+      "_comment": "Ore magnet durability. / 矿石磁铁的耐久。",
+      "value": 6
+    },
+    "magnet.range": {
+      "_comment": "Ore magnet range. / 矿石磁铁的范围。",
+      "value": 16
+    },
+    "uncrafting": {
+      "_comment": "Uncrafting table: off (default, the table does not open), whitelist or vanilla. / 拆解台:off(默认,拆解台无法打开)、whitelist(白名单)或 vanilla(原版)。",
+      "value": "off"
+    },
+    "uncrafting.costDivisor": {
+      "_comment": "Uncrafting costs recipe difficulty / divisor experience points. / 拆解消耗的经验 \u003d 配方难度 / 此除数。",
+      "value": 5
+    },
+    "trees.mining": {
+      "_comment": "Enable the mining tree. / 启用采矿树。",
+      "value": false
+    },
+    "trees.time": {
+      "_comment": "Enable the time tree. / 启用时间树。",
+      "value": false
+    },
+    "trees.transformInterval": {
+      "_comment": "Transformation tree interval in ticks. / 转化树的作用间隔(刻)。",
+      "value": 100
+    },
+    "trees.sortInterval": {
+      "_comment": "Sorting tree interval in ticks. / 整理树的作用间隔(刻)。",
+      "value": 200
+    },
+    "trees.sortRadius": {
+      "_comment": "Sorting tree radius. / 整理树的作用半径。",
+      "value": 8
+    },
+    "questRam.reward": {
+      "_comment": "Quest ram reward items. / 任务公羊的奖励物品。",
+      "value": "iron3,gold2,lapis6,shardEmerald1,horn"
+    },
+    "beans.trollDropChance": {
+      "_comment": "Chance that a troll drops a magic bean. / 巨魔掉落魔豆的几率。",
+      "value": 0.01
+    },
+    "torchberry.torchesPerBerry": {
+      "_comment": "Torches crafted from one torchberry. / 一个火把莓可合成的火把数量。",
+      "value": 3
+    },
+    "_comment": "Items and economy / 物品与经济"
+  },
+  "loot": {
+    "loot.profile": {
+      "_comment": "mite or vanilla (vanilla breaks the economy). / mite 或 vanilla(原版会破坏经济平衡)。",
+      "value": "mite"
+    },
+    "loot.dayGates": {
+      "_comment": "Loot tables are gated by overworld day. / 战利品表受主世界天数限制。",
+      "value": true
+    },
+    "loot.enchantCap.T1": {
+      "_comment": "Enchantment level cap of tier 1 loot. / 一级战利品的附魔等级上限。",
+      "value": 4
+    },
+    "loot.enchantCap.T2": {
+      "_comment": "Enchantment level cap of tier 2 loot. / 二级战利品的附魔等级上限。",
+      "value": 8
+    },
+    "loot.enchantCap.T3": {
+      "_comment": "Enchantment level cap of tier 3 loot. / 三级战利品的附魔等级上限。",
+      "value": 12
+    },
+    "loot.enchantCap.T4": {
+      "_comment": "Enchantment level cap of tier 4 loot. / 四级战利品的附魔等级上限。",
+      "value": 16
+    },
+    "loot.enchantCap.T5": {
+      "_comment": "Enchantment level cap of tier 5 loot. / 五级战利品的附魔等级上限。",
+      "value": 16
+    },
+    "loot.budget.xpHard": {
+      "_comment": "Hard cap of experience value per chest. / 每个箱子的经验价值硬上限。",
+      "value": 300
+    },
+    "loot.budget.iieHard": {
+      "_comment": "Hard cap of item importance per chest. / 每个箱子的物品重要度硬上限。",
+      "value": 25
+    },
+    "loot.allowBlazeRod": {
+      "_comment": "Allow blaze rods in loot. / 允许战利品中出现烈焰棒。",
+      "value": false
+    },
+    "food.hydraChop": {
+      "_comment": "Hydra chop hunger/saturation. / 九头蛇肉排的饥饿值/饱和度。",
+      "value": "16/16"
+    },
+    "hunger.advisory": {
+      "_comment": "Tell players to bring food on first entry. / 首次进入时提醒玩家携带食物。",
+      "value": true
+    },
+    "compat.infernalMobsWarn": {
+      "_comment": "Warn when Infernal Mobs is installed. / 安装了Infernal Mobs时给出警告。",
+      "value": true
+    },
+    "_comment": "Loot and food / 战利品与食物"
+  },
+  "compat": {
+    "compat.profile": {
+      "_comment": "Difficulty profile, multiplied onto mob.hpMult, boss.hpMult and mob.damageMult, added to mob.dayScaling.max, and scaling TF weapon damage. auto: ite with MITE-ITE (mob hp x1.6, boss hp x1.5, mob damage x1.25, weapons x1.25, day scaling +1.4), extreme with Extreme or Beyond Extreme (mob damage x1.4, otherwise as ite), none otherwise (ITF-Reborn and BetterGameSetting change no mob or weapon numbers). Or force none, ite or extreme. The profile day scaling is added even when mob.dayScaling.max is 0; use none to turn it off. Needs a restart. / 难度档,会乘到 mob.hpMult、boss.hpMult、mob.damageMult 上、加到 mob.dayScaling.max 上,并缩放暮色武器伤害。auto:装了MITE-ITE为ite(怪物血量x1.6、Boss血量x1.5、怪物伤害x1.25、武器x1.25、天数成长+1.4),装了极难或极难拓展为extreme(怪物伤害x1.4,其余同ite),否则为none(黄昏重生与更好的游戏设置不改怪物和武器数值)。也可强制填 none、ite 或 extreme。即使 mob.dayScaling.max 为0也会加上难度档的天数成长,填none可关闭。需重启生效。",
+      "value": "auto"
+    },
+    "_comment": "Difficulty mods / 难度模组兼容"
+  },
+  "developer": {
+    "DevCommandsAlways": {
+      "_comment": "Let every player use /twilightforest tp, give and dump. Default false: MITE dev mode, admins and cheat-enabled worlds only. / 让所有玩家都能使用 /twilightforest tp、give 和 dump。默认关闭:仅MITE开发模式、管理员和允许作弊的世界可用。",
+      "value": false
+    },
+    "_comment": "Developer / cheat command options / 开发者/作弊指令选项"
+  },
+  "performance": {
+    "CanopyCoverage": {
+      "_comment": "Amount of canopy coverage, 0.0 and up. Lower is faster to generate but thinner. / 树冠覆盖量,0.0及以上。越低生成越快,但树冠越稀疏。",
+      "value": 1.7
+    },
+    "TwilightOakChance": {
+      "_comment": "Chance that a chunk in the Twilight Forest contains a twilight oak. Higher means fewer trees. / 暮色森林区块中出现暮色橡树的几率。数值越大,树越少。",
+      "value": 48
+    },
+    "_comment": "Performance options / 性能选项"
+  },
+  "_comment": "Twilight Forest",
+  "config_version": 3
+}
