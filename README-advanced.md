@@ -165,7 +165,7 @@
 这一批原先在「未安装」名单里，因为与 ITF 有交叉或功能重叠被跳过。
 装进实例后**连续实测一天，没有出现崩溃、卡死或存档异常**，所以正式纳入整合包。
 （两个例外：副手是 2026-12-12 当天实测加入，当天多次启动正常，还没满一天；
-暮色森林功能正常，但会**偶发启动即崩**，见下「偶发闪退的三种成因」第 1 条。）
+暮色森林功能正常，但它踩过 `-Dmixin.debug.countInjections=true` 这个坑，见下「偶发闪退的三种成因」第 1 条。）
 按键绑定与配置已随包带上（`options.txt` 新增 goki_stats / veinminer 两条按键）。
 
 | mod 文件 | mod id | 版本 | 说明 |
@@ -184,7 +184,7 @@
 | `[隐藏职业]NoMoreSkill-1.0.1.jar` | `nomoreskill` | 1.0.1 | 隐藏职业，纯客户端 |
 | `veinminer-1.0.3.jar` | `veinminer` | 1.0.3 | 连锁挖矿，与 NewMultimine 并存；配置在 `config/veinminer.json` + `config/veinminer/` |
 | `[副手]offhand-3.1.0.jar` | `offhand` | 3.1.0 | 副手功能（副手持物、双持挖掘）；与 Baubles 饰品栏争背包格位；配置在 `config/Offhand.json` |
-| `[暮色森林]TwilightForest-MITE-1.0.0.jar` | `twilightforest` | 1.0.0+tf.2.3.8 | MITE 定制版暮色森林，依赖 rusted_iron_core >= 1.5.7；配置在 `config/twilightforest.json`；**会偶发启动即崩**，详见下「偶发闪退的三种成因」第 1 条 |
+| `[暮色森林]TwilightForest-MITE-1.0.0.jar` | `twilightforest` | 1.0.0+tf.2.3.8 | MITE 定制版暮色森林，依赖 rusted_iron_core >= 1.5.7；配置在 `config/twilightforest.json`；**别给 JVM 加 `-Dmixin.debug.countInjections=true`**，加了会崩在启动阶段，详见下「偶发闪退的三种成因」第 1 条 |
 
 > 这批 mod 的世界生成类（`bpt` / `betterterrain` / `roguelike_dungeons` / `battle_towers`）
 > 会改地形。**已经生成的老世界不会追溯改写**，只有新开的区块会带上它们的地形；
@@ -260,11 +260,19 @@ Caused by: InvalidInjectionException: Injection validation failed: Callback meth
   in twilightforest.client.mixins.json:FontRendererMixin expected 1 invocation(s) but 0 succeeded.
 ```
 
-暮色森林和「更好的游戏设置」抢同一个注入点（后者用 `@Overwrite` 覆盖了
-`FontRenderer.getCharWidth`）。**是偶发的**：同一天装暮色森林的 6 次启动里崩了 1 次，
-其余 5 次都正常进游戏。崩溃报告在 `crash-reports/crash-2026-12-12_17.02.29-client.txt`，
-`Description: Initializing game`。崩了直接重启即可，存档不受影响。
-**暮色森林现在随整合包一起分发** —— 遇到「游戏起不来」先怀疑它，删掉 `mods/` 里那一个 jar 即可绕过。
+暮色森林的 `FontRendererMixin` 是 `require=0` 的可选注入；一旦 JVM 带上
+`-Dmixin.debug.countInjections=true`，Mixin 就会把「找不到注入点」从警告升级成致命错误——
+这正是 2026-12-12 17:02:29 那次崩溃的直接原因。该开关当天 **17:56** 才从
+`launch-mite.sh` 移除（提交 `ce7e5da`），而当天上午 09:30 的 `hs_err_pid27939.log`
+命令行里还明明白白带着它。崩溃报告在 `crash-reports/crash-2026-12-12_17.02.29-client.txt`，
+`Description: Initializing game`。
+
+当天装暮色森林的 6 次启动里崩了 1 次，其余 5 次都正常进游戏；调试开关移除后未再复现。
+**暮色森林现在随整合包一起分发。** 万一再遇到「游戏起不来」，先删掉 `mods/` 里那个
+暮色森林 jar 即可绕过，存档不受影响。
+
+至于为什么会「找不到注入点」：暮色森林包的是 `FontRenderer.getCharWidth`，
+而「更好的游戏设置」用 `@Overwrite` 覆盖了同一个方法——**这一层是推测，日志里没有直接证据**。
 
 **2. 光影核心：着色器链接失败 —— 光影包一加载就崩**
 
