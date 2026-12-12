@@ -1,0 +1,20 @@
+{
+  "Values": {
+    "offhand.offhandAttack": {
+      "value": false,
+      "comment": "Allows offhand weapons and melee tools to add damage and durability use during attacks."
+    },
+    "offhand.offhandBreakBlocks": {
+      "value": false,
+      "comment": "Adds offhand mining strength when both hands hold tools suitable for the target block."
+    },
+    "offhand.debugLogging": {
+      "value": false,
+      "comment": "Enables debug logging."
+    },
+    "offhand.offhandBlacklist": {
+      "value": [],
+      "comment": "Offhand item blacklist using item unlocalizedName values."
+    }
+  }
+}

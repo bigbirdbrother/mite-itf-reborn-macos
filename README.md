@@ -5,7 +5,7 @@
 > MITE 1.6.4 + ITF-Reborn 17.3.4。
 
 Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17.3.4，
-基于 FishModLoader v3.4.4，从 MITE 资源&闲聊群（1009606363）发布的「MITE R196 多模组整合包 v1.3.3」移植了 77 个 mod。
+基于 FishModLoader v3.4.4，从 MITE 资源&闲聊群（1009606363）发布的「MITE R196 多模组整合包 v1.3.3」移植了 78 个 mod。
 
 本仓库负责整合包分发与配置备份。客户端本体、mod、核心 mod 与启动器各有出处：
 
@@ -25,7 +25,7 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 | 加载器 | FishModLoader v3.4.4 |
 | Java | openjdk@17（arm64 原生） |
 | 渲染分辨率 | 固定 1280×720（`options.txt` 的 `overrideWidth/overrideHeight`） |
-| mod 总数 | 82（本机原有 5 + 移植 77） |
+| mod 总数 | 83（本机原有 5 + 移植 78） |
 
 整合包以 **ITF-Reborn 17.3.4** 作为版本号；`1.6.4-MITE` 只是底层客户端版本，
 两者不要混用。XMCL 整合包、实例名和版本 id 都使用 `ITF-Reborn-17.3.4`。
@@ -70,7 +70,7 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 
 ![XMCL 导入成功后的 MITE-ITF-Reborn 17.3.4 实例](docs/images/xmcl-import-success.png)
 
-整合包已带好 MITE 客户端、FishModLoader、82 个 mod 和官方资源包；皮肤通过 XMCL 的 LittleSkin 登录自动加载。
+整合包已带好 MITE 客户端、FishModLoader、83 个 mod 和官方资源包；皮肤通过 XMCL 的 LittleSkin 登录自动加载。
 详细导入与排错说明见 [share/使用说明.md](share/使用说明.md)。
 
 > 仅在 macOS（Apple Silicon）上实测；Windows / Linux 理论上可用 XMCL 导入，但未经验证。
@@ -139,7 +139,7 @@ macOS（Apple Silicon）上实际跑起来的样子：中文界面正常（调�
 
 **规矩：存版和回档前先退出游戏**（脚本会检测并在游戏运行时拒绝执行）。
 
-## 已安装的 mod（82 个）
+## 已安装的 mod（83 个）
 
 这 82 个 mod 的功能说明、前置与下载链接见 [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ)
 （ModdedMITE 社区的 mod 总目录）。
@@ -234,10 +234,11 @@ macOS（Apple Silicon）上实际跑起来的样子：中文界面正常（调�
 | `team-1.1.1.jar` | `team` | 1.1.1 | 队伍系统，独立 |
 | `toro_health-2.0.7.jar` | `toro_health` | 2.0.7 | 生命机制，独立 |
 
-### 新增的 13 个 mod（实测可用）
+### 新增的 14 个 mod（实测可用）
 
 这一批原先在「未安装」名单里，因为与 ITF 有交叉或功能重叠被跳过。
 装进实例后**连续实测一天，没有出现崩溃、卡死或存档异常**，所以正式纳入整合包。
+（副手是唯一例外：2026-12-12 当天实测加入，当天多次启动正常，还没满一天。）
 按键绑定与配置已随包带上（`options.txt` 新增 goki_stats / veinminer 两条按键）。
 
 | mod 文件 | mod id | 版本 | 说明 |
@@ -255,29 +256,29 @@ macOS（Apple Silicon）上实际跑起来的样子：中文界面正常（调�
 | `[纳戒]StorageRing-1.0.4.jar` | `storagering` | 1.0.4 | 纳戒存储，依赖 conditional-mixin + ManyLib |
 | `[隐藏职业]NoMoreSkill-1.0.1.jar` | `nomoreskill` | 1.0.1 | 隐藏职业，纯客户端 |
 | `veinminer-1.0.3.jar` | `veinminer` | 1.0.3 | 连锁挖矿，与 NewMultimine 并存；配置在 `config/veinminer.json` + `config/veinminer/` |
+| `[副手]offhand-3.1.0.jar` | `offhand` | 3.1.0 | 副手功能（副手持物、双持挖掘）；与 Baubles 饰品栏争背包格位；配置在 `config/Offhand.json` |
 
 > 这批 mod 的世界生成类（`bpt` / `betterterrain` / `roguelike_dungeons` / `battle_towers`）
 > 会改地形。**已经生成的老世界不会追溯改写**，只有新开的区块会带上它们的地形；
 > 装了之后再删掉某个 mod，旧世界里可能残留它的方块和物品（会变成未知方块），想干净回退请重开世界。
 
-## 未安装的 mod（13 个）
+## 未安装的 mod（12 个）
 
-来自同一个整合包。此前跳过的 26 个里，上一节那 13 个已实测可用并装上，剩下的仍然跳过。
+来自同一个整合包。此前跳过的 26 个里，上一节那 14 个已实测可用并装上，剩下的仍然跳过。
 
 | mod 文件 | 判定 | 跳过原因 |
 |---|---|---|
 | `341dev.jar` | C | FishModLoader 作者的开发调试 mod（改写 DevMinecraft），非玩家日常用 |
-| `ShadersModCore-dev-build.202610062008-v2.4.1.jar` | C | 光影核心，与 ITF 撞 7 个类；macOS OpenGL 走 Apple 转译层，着色器大概率不生效 |
-| `TwilightForest-MITE-1.0.0.jar` | B | MITE 定制版暮色森林，与 ITF 撞 23 个类，体量大建议单独测 |
+| `ShadersModCore-dev-build.202610062008-v2.4.1.jar` | C | 光影核心，与 ITF 撞 7 个类；macOS OpenGL 走 Apple 转译层，着色器大概率不生效（实测客户端能起，但光影包要 GLSL 3.30，本机只有 2.1，见下「偶发闪退」） |
+| `TwilightForest-MITE-1.0.0.jar` | B | MITE 定制版暮色森林，与 ITF 撞 23 个类，体量大建议单独测；**实测会偶发启动即崩**：它的 `FontRendererMixin` 与「更好的游戏设置」对 `FontRenderer.getCharWidth` 的 `@Overwrite` 抢同一个注入点，失败时报 `InvalidInjectionException` 直接崩在启动阶段 |
 | `[内测][多态合成]polymorph-1.0.0.jar` | B | 内测版多态合成，ITF 内部类无交集但建议单独测 |
 | `[前置]conditional-mixin-0.6.4.jar` | A | 本机已有 0.6.4 同版本，沿用本机的 |
-| `[副手]offhand-3.1.0.jar` | B | 副手功能，与 Baubles 饰品栏争背包格位 |
 | `[喜报]xibao-mite-1.0.3.jar` | A | **平台不支持** · OSChecker 只识别 Windows (WIN_X64/WIN_X32)，macOS 上抛 AssertionError「喜报模组不支持该设备」直接阻断启动 |
 | `[很多库]ManyLib-2.3.1.jar` | A | 本机已有 2.3.1 同版本，沿用本机的 |
 | `[投影生存版]Schematica_survival-0.3.7.jar` | A | 投影类，进世界行为复杂，与 ITF 交叉，建议单独测 |
 | `[拼音库]PinIn-Lib-1.6.0.jar` | A | 本机已有 1.6.0 同版本，沿用本机的 |
 | `[背包]Backpack-1.2.1.jar` | B | 背包 + Baubles 槽位，与 simplebackpack 重复；声明 breaks baubles<1.1.2 |
-| `[钕 优化模组]Neodymium-1.1.1.jar` | C | 现代 OpenGL 重写区块渲染，与 ITF 撞 1 类；macOS OpenGL 4.1 上不保证可用 |
+| `[钕 优化模组]Neodymium-1.1.1.jar` | C | **实测在本机自我禁用，装与不装完全无差别**。它重写区块渲染要用 GLSL 3.30 的自定义着色器，而 macOS 上 LWJGL2 只能拿到 OpenGL 2.1 兼容上下文（崩溃报告的 System Details 里写着 `OpenGL: Apple M4 GL version 2.1`），模组自己会打印 `Critical: OpenGL 3.3 is not supported.` 和 `Critical: Neodymium has been disabled due to a critical incompatibility.`，渲染器根本不会创建 |
 | `[锈铁核心]rustedironcore-1.5.9.jar` | D | 与本机 rusted-iron-core-1.5.8 同 id。核对整包 43 条版本要求最高仅 `>=1.5.7`，本机版本已全部满足，删掉这份即可，**无需升级** |
 
 判定含义：**A** 直接可用 · **B** 有前提/有交叉 · **C** 不建议 · **D** 冲突或平台不支持 · **—** 本机已有，无需重复安装。
@@ -318,6 +319,59 @@ ITF-Reborn 的水分条固定画在屏幕右下角 `高度-48`（10 个水滴）
 | `Realms: Server not available!` | Mojang 官方 Realms 云服务下线所致，与 mod 无关 |
 | `isItemStackEqual: subtypes are different...` | MITE 自身的物品比较警告 |
 | `EMI ... Error reading config` | 首次运行配置文件尚不存在时的一次性报错，EMI 随后正常初始化 |
+
+## 偶发闪退的三种成因（都不在本整合包的 mod 组合内）
+
+2026-12-12 在 XMCL 实例里实测到的崩溃，逐条对应到具体成因：
+
+**1. 暮色森林的 `FontRendererMixin` 注入失败 —— 崩在启动阶段，游戏根本起不来**
+
+```
+java.lang.RuntimeException: Mixin transformation of net.minecraft.FontRenderer failed
+Caused by: InvalidInjectionException: Injection validation failed: Callback method
+  tf$clampIndexWidth(Ljava/lang/String;ILcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)I
+  in twilightforest.client.mixins.json:FontRendererMixin expected 1 invocation(s) but 0 succeeded.
+```
+
+暮色森林和「更好的游戏设置」抢同一个注入点（后者用 `@Overwrite` 覆盖了
+`FontRenderer.getCharWidth`）。**是偶发的**：同一天装暮色森林的 6 次启动里崩了 1 次，
+其余 5 次都正常进游戏。崩溃报告在 `crash-reports/crash-2026-12-12_17.02.29-client.txt`，
+`Description: Initializing game`。崩了直接重启即可，存档不受影响。
+**暮色森林目前仍装在 XMCL 实例里，但不在整合包内** —— 遇到「游戏起不来」先怀疑它。
+
+**2. 光影核心：着色器链接失败 —— 光影包一加载就崩**
+
+装 ShadersModCore 的那次（2026-12-12 18:35），客户端本身能起来、在单人世界里正常玩了
+约 4 分钟才由玩家正常退出，**没有生成崩溃报告**。但关服时它把真实能力打印了出来：
+
+```
+OpenGL 2.0 = Y    2.1 = Y    3.0 = N    3.2 = N
+Program gbuffers_basic loaded
+Info log: /shaders/gbuffers_textured.vsh,/shaders/gbuffers_textured.fsh
+Validation Failed: Link error: Program is not successfully linked.
+[ERROR]: Failed to load shaders
+```
+
+也就是说 **本机只有 OpenGL 2.1，3.0 及以上没有**，需要 3.x 能力的着色器直接链接失败。
+「能用」的光影包是那些退回到 2.1 兼容路径的，「一开就崩」的是那些要求 3.0+ 的。
+macOS 上不要装光影核心。
+
+**3. JVM 级 SIGSEGV —— 两种签名，都不是 Minecraft 崩溃报告**
+
+特征是 `crash-reports/` 里没有东西，只在实例根目录留下 `hs_err_pid*.log`：
+
+```
+# (a) 09:30 那次：崩在 AppKit 线程的鼠标追踪区
+# Current thread ... JavaThread "AppKit Thread"
+C  [AppKit+0x8c906c] __58-[_NSTrackingAreaAKManager _activeTrackingAreasNeedUpdate]_block_invoke+0x13c
+
+# (b) 07-07 那次：崩在 Apple 的 GL 转译层创建 GL 资源时（主线程）
+# Problematic frame:
+# C  [AppleMetalOpenGLRenderer+0x17602]  GLRResourceList::addResource(GLRResource*)+0x30
+```
+
+(a) 是 LWJGL2 的 macOS 原生层问题，跟 mod 无关；(b) 是 Apple 的 OpenGL 转译层在创建
+GL 资源时崩，属于 macOS 跑老 OpenGL 的固有问题，两者都不影响存档，碰到就重启。
 
 ## Git 版本管理
 
