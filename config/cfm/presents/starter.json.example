@@ -1,0 +1,9 @@
+{
+  "id": "starter",
+  "name": "新手礼盒",
+  "color": 5,
+  "items": [
+    { "item": "minecraft:bread", "count": 4 },
+    { "item": "minecraft:stick", "count": 8 }
+  ]
+}

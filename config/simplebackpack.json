@@ -1,12 +1,4 @@
 {
-  "HotKeys": {
-    "simplebackpack.openBackpack": {
-      "hotkey": {
-        "keys": "B"
-      },
-      "comment": "打开背包快捷键"
-    }
-  },
   "Values": {
     "simplebackpack.backpackLeatherSize": {
       "value": 9,

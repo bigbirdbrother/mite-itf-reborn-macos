@@ -1,0 +1,93 @@
+{
+  "favorites": [],
+  "lookup_history": [
+    {
+      "type": "item",
+      "id": "id:956",
+      "meta": 0,
+      "amount": 4
+    },
+    {
+      "type": "item",
+      "id": "id:318",
+      "meta": 0,
+      "amount": 6
+    },
+    {
+      "type": "item",
+      "id": "id:287",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:1174",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:1092",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:1103",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:1097",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:57",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:58",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:35",
+      "meta": 13
+    },
+    {
+      "type": "item",
+      "id": "id:4070",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:50",
+      "meta": 0,
+      "amount": 2
+    },
+    {
+      "type": "item",
+      "id": "id:17",
+      "meta": 0,
+      "amount": 3
+    }
+  ],
+  "craft_history": [
+    "shaped:/2x3/318.0/null/280.0/null/280.0/1174.0/972.0",
+    "shaped:/1x2/5.32767/5.32767/280.0",
+    "shaped:/1x1/17.0/5.0",
+    "shaped:/1x1/334.0/1174.0",
+    "shaped:/2x2/287.0/280.0/280.0/280.0/4461.0",
+    "shaped:/2x2/956.0/null/null/318.0/4453.0",
+    "shapeless:/35.0/287.0",
+    "shaped:/1x3/5.32767/280.0/280.0/269.0",
+    "shaped:/2x3/318.0/318.0/318.0/280.0/1174.0/280.0/979.0",
+    "shaped:/2x2/318.0/1174.0/280.0/17.0/58.0"
+  ],
+  "recipe_defaults": {
+    "added": [],
+    "tags": {},
+    "resolutions": {},
+    "disabled": []
+  },
+  "hidden_stacks": []
+}

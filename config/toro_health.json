@@ -2,46 +2,96 @@
   "Values": {
     "toro_health.show_entity_model": {
       "value": true,
-      "comment": "显示实体3D模型"
+      "comment": "config.comment.toro_health.show_entity_model"
     },
     "toro_health.show_damage_particles": {
       "value": true,
-      "comment": "显示伤害数字粒子"
+      "comment": "config.comment.toro_health.show_damage_particles"
+    },
+    "toro_health.disable_damage_particle_through_walls": {
+      "value": false,
+      "comment": "config.comment.toro_health.disable_damage_particle_through_walls"
+    },
+    "toro_health.show_potion_effects": {
+      "value": true,
+      "comment": "config.comment.toro_health.show_potion_effects"
     },
     "toro_health.entity_status_display": {
       "value": "HEARTS",
-      "comment": "血量样式"
+      "comment": "config.comment.toro_health.entity_status_display"
     },
     "toro_health.status_display_position": {
       "value": "TOP_LEFT",
-      "comment": "显示位置"
+      "comment": "config.comment.toro_health.status_display_position"
     },
     "toro_health.skin": {
       "value": "BASIC",
-      "comment": "皮肤"
+      "comment": "config.comment.toro_health.skin"
     },
     "toro_health.status_display_x": {
       "value": 0,
       "useSlider": true,
-      "comment": "X偏移"
+      "comment": "config.comment.toro_health.status_display_x"
     },
     "toro_health.status_display_y": {
       "value": 0,
       "useSlider": true,
-      "comment": "Y偏移"
+      "comment": "config.comment.toro_health.status_display_y"
+    },
+    "toro_health.status_display_scale": {
+      "value": 100,
+      "useSlider": true,
+      "comment": "config.comment.toro_health.status_display_scale"
     },
     "toro_health.hide_delay": {
       "value": 400,
       "useSlider": true,
-      "comment": "隐藏延迟(ms)"
+      "comment": "config.comment.toro_health.hide_delay"
     },
     "toro_health.damage_color": {
       "color": "#FFFF0000",
-      "comment": "伤害数字颜色"
+      "comment": "config.comment.toro_health.damage_color"
     },
     "toro_health.heal_color": {
       "color": "#FF00FF00",
-      "comment": "治疗数字颜色"
+      "comment": "config.comment.toro_health.heal_color"
+    },
+    "toro_health.in_world_bar_visibility": {
+      "value": "ALWAYS",
+      "comment": "config.comment.toro_health.in_world_bar_visibility"
+    },
+    "toro_health.in_world_bar_light": {
+      "value": "ENTITY_LIGHT",
+      "comment": "config.comment.toro_health.in_world_bar_light"
+    },
+    "toro_health.in_world_bar_only_when_looking_at": {
+      "value": false,
+      "comment": "config.comment.toro_health.in_world_bar_only_when_looking_at"
+    },
+    "toro_health.in_world_bar_only_when_hurt": {
+      "value": false,
+      "comment": "config.comment.toro_health.in_world_bar_only_when_hurt"
+    },
+    "toro_health.in_world_bar_distance": {
+      "value": 64,
+      "useSlider": true,
+      "comment": "config.comment.toro_health.in_world_bar_distance"
+    },
+    "toro_health.in_world_friend_color": {
+      "color": "#FF00FF00",
+      "comment": "config.comment.toro_health.in_world_friend_color"
+    },
+    "toro_health.in_world_friend_color_secondary": {
+      "color": "#FF008000",
+      "comment": "config.comment.toro_health.in_world_friend_color_secondary"
+    },
+    "toro_health.in_world_foe_color": {
+      "color": "#FFFF0000",
+      "comment": "config.comment.toro_health.in_world_foe_color"
+    },
+    "toro_health.in_world_foe_color_secondary": {
+      "color": "#FF800000",
+      "comment": "config.comment.toro_health.in_world_foe_color_secondary"
     }
   }
 }

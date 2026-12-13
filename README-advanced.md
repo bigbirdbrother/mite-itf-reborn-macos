@@ -65,10 +65,15 @@
 
 **规矩：存版和回档前先退出游戏**（脚本会检测并在游戏运行时拒绝执行）。
 
-## 已安装的 mod（84 个）
+## 已安装的 mod（100 个）
 
-这 84 个 mod 的功能说明、前置与下载链接见 [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ)
+这 100 个 mod 的功能说明、前置与下载链接见 [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ)
 （ModdedMITE 社区的 mod 总目录）。
+
+> 想继续加 mod，先看 **[README-mods.md](README-mods.md)**：R196 可用 mod 目录里
+> 76 个 id 的**可用性判定**与**可玩性排序** —— 后者按「对 MITE-ITF-Reborn 核心玩法的影响程度」
+> 从小到大排，第 1 名是不影响玩法的表现层，第 55 名（最后）是「你是僵尸」这类颠覆生存前提的 mod。
+> 附缺前置清单、同 id 多版本取舍与推荐安装顺序。
 
 ### ITF 深度适配（6 个）
 
@@ -76,11 +81,11 @@
 
 | mod 文件 | mod id | 版本 | 说明 |
 |---|---|---|---|
-| `[奇异饰品]UncannyBaubles-1.0.4.jar` | `uncannybaubles` | 1.0.4 | Baubles 饰品实现，直接对接 ITF 的 FoodWater |
+| `[奇异饰品]uncannybaubles-1.0.5.jar` | `uncannybaubles` | 1.0.5 | Baubles 饰品实现，直接对接 ITF 的 FoodWater |
 | `[实用工艺]utilitycraft-1.1.1.jar` | `utilitycraft` | 1.1.1 | 直接对接 ITF 的附魔/铁砧/材料系统，ITF 深度适配 |
-| `[更多食物]MoreFood-1.1.0.jar` | `more_food` | 1.1.0 | 对接 ITF 的 ITFRegistry/ITFPlugin，ITF 深度适配 |
+| `[更多食物]MoreFood-1.1.1.jar` | `more_food` | 1.1.1 | 对接 ITF 的 ITFRegistry/ITFPlugin，ITF 深度适配 |
 | `[简易存储]SimpleStorage-1.0.3.jar` | `ezstorage` | 1.0.3 | 对接 ITF 材料/物品注册表，ITF 深度适配 |
-| `[简易背包]simplebackpack-1.0.2.jar` | `simplebackpack` | 1.0.2 | 对接 ITF 物品注册表 + Baubles 槽位 |
+| `[简易背包]simplebackpack-1.0.6.jar` | `simplebackpack` | 1.0.6 | 对接 ITF 物品注册表 + Baubles 槽位 |
 | `wgite-1.4.2.jar` | `rwg` | 1.4.2 | RWG 地形生成器，且已适配 ITF 的 ITFBiomes |
 
 ### 核心库 / 宿主 mod（11 个）
@@ -97,11 +102,11 @@
 | `[模组菜单]ModMenu-10.1.1.jar` | `modmenu` | 10.1.1 | mod 列表菜单，15 个 mod 的插件宿主 |
 | `[饰品栏]Baubles-1.1.3.jar` | `baubles` | 1.1.3 | 饰品栏，3 个 mod 的插件宿主；ITF 要求 >=1.1.1 |
 | `conditional-mixin-0.6.4.jar` | `conditional-mixin` | 0.6.4 | **本机原有** ·  |
-| `mite-itf-reborn-17.3.4-mc1.6.4-MITE-20261117.jar` | `mite-itf-reborn` | 17.3.4 | **本机原有** ·  |
-| `rusted-iron-core-1.5.8.jar` | `rusted_iron_core` | 1.5.8 | **本机原有** ·  |
+| `mite-itf-reborn-17.3.5-mc1.6.4-MITE-20261212.jar` | `mite-itf-reborn` | 17.3.5 | **本机原有** · 核心 jar，取自上游 [ITF-Reborn 17.3.5](https://github.com/MinecraftIsTooEasy/ITF-Reborn/releases/tag/17.3.5) 官方发布物，字节可校验 |
+| `[锈铁核心]rustedironcore-1.6.2.jar` | `rusted_iron_core` | 1.6.2 | **本机原有** ·  |
 | `waila-2.0.8.jar` | `waila` | 2.0.8 | 信息显示核心，ITF 要求 >=2.0.8；是 3 个 mod 的宿主 |
 
-### 独立功能 mod（52 个）
+### 独立功能 mod（53 个）
 
 自带玩法或内容，装上直接生效。
 
@@ -115,7 +120,7 @@
 | `LevelLimit-1.0.1.jar` | `lvllimit` | 1.0.1 | 等级上限，独立 |
 | `MapWriter-Mini-Map-MITE-2.0.21.jar` | `map_writer` | 2.0.21 | 小地图，需先装 ForgeConfig（本机没有） |
 | `NewMultimine-1.0.1.jar` | `multimine` | 1.0.1 | 连锁挖矿，独立 |
-| `OhMyCommands-3.0.0.jar` | `ohmycommands` | 3.0.0 | 命令系统，独立 |
+| `oh-my-commands-3.0.2.jar` | `ohmycommands` | 3.0.2 | 命令系统，独立 |
 | `RWG-Come-Last-1.0.0.jar` | `rwgcomelast` | 1.0.0 | RWG 最后一个参数，独立 |
 | `StartWithTorch-1.0.1.jar` | `start_with_torch` | 1.0.1 | 开局送火把，独立 |
 | `StarterKit-1.0.4.jar` | `starter_kit` | 1.0.4 | 开局礼包，独立 |
@@ -143,11 +148,12 @@
 | `[禁用全屏]NoFullScreen-1.0.1.jar` | `no-fullscreen` | 1.0.1 | 禁用全屏，独立 |
 | `[筛子]sieve-1.0.4.jar` | `sieve` | 1.0.4 | 筛子，独立 |
 | `[经验饰品]Exp-Baubles-1.1.0.jar` | `exp_baubles` | 1.1.0 | Baubles 经验饰品，需先装 Baubles |
-| `[网络音乐机]NetMusic-1.0.2.jar` | `netmusic` | 1.0.2 | 网络音乐机，独立 |
+| `LittleSkinLoader-1.3.0.jar` | `littleskin` | 1.3.0 | LittleSkin 皮肤加载，独立 |
+| `[网络音乐机]netmusic-1.0.3.jar` | `netmusic` | 1.0.3 | 网络音乐机，独立 |
 | `[羊毛机]WoolReaper-1.0.0.jar` | `woolreaper` | 1.0.0 | 羊毛机，独立 |
 | `[群系传送门]biome_runestone-1.2.0.jar` | `biomerunestone` | 1.2.0 | 群系传送门，独立 |
 | `[自动存档备份模组 fml3]AutoBackupClient-1.0.0.jar` | `autobuckupclient` | 1.0.0 | 自动存档备份，纯客户端 |
-| `[自动钓鱼]auto-fishing-1.0.1.jar` | `auto-fishing` | 1.0.1 | 自动钓鱼，独立 |
+| `[自动钓鱼]auto-fishing-1.0.2.jar` | `auto-fishing` | 1.0.2 | 自动钓鱼，独立 |
 | `[自定义世界]CustomWorld-1.0.jar` | `custom_world` | 1.0-FML3.0.0 | 自定义世界，独立 |
 | `[自定义出生群系]SpawnBiomeSelector-1.0.0.jar` | `spawn_biome_selector` | 1.0.0 | 自定义出生群系，独立 |
 | `[自定义生命值]HLEditor-1.1.2.jar` | `heal_editor` | 1.1.2 | 生命值编辑，独立 |
@@ -158,7 +164,7 @@
 | `[鼠标手势] _1.6.4_MITE__Mouse_Tweaks_2.3.4.jar` | `mod_mousetweaks` | 2.3.4 | 鼠标滚轮快速移动物品，独立 |
 | `simplemusicplayer-1.0.0.jar` | `simplemusicplayer` | 1.0.0 | 简单音乐播放器，独立 |
 | `team-1.1.1.jar` | `team` | 1.1.1 | 队伍系统，独立 |
-| `toro_health-2.0.7.jar` | `toro_health` | 2.0.7 | 生命机制，独立 |
+| `[伤害显示]toro-health-2.0.9.jar` | `torohealth` | 2.0.9 | 生命机制，独立 |
 
 ### 新增的 15 个 mod（实测可用）
 
@@ -174,10 +180,10 @@
 | `backport-terrain-1.0.0.jar` | `bpt` | 1.0.0 | 把 1.7+ 的地形生成搬回 MITE |
 | `[更好的地形.海陆变迁]BetterTerrain-0.1.0+FML3.2.0.jar` | `betterterrain` | 0.1.0+FML3.2.0 | 海陆变迁地形生成 |
 | `[冒险地牢]roguelike_dungeons-1.0.7.jar` | `roguelike_dungeons` | 1.0.7 | 地牢生成，按群系出主题地牢 |
-| `[战斗高塔]battle_towers-1.0.6.jar` | `battle_towers` | 1.0.6 | 战斗高塔，依赖 ManyLib >= 2.3.0 |
-| `[天赋技能树]goki_stats-1.0.6.jar` | `goki_stats` | 1.0.6 | 天赋技能树，配置在 `config/GokiStats.json` + `config/gokistats/` |
+| `[战斗高塔]battle_towers-1.0.8.jar` | `battle_towers` | 1.0.8 | 战斗高塔，依赖 ManyLib >= 2.3.0 |
+| `[天赋技能树]goki_stats-1.0.8.jar` | `goki_stats` | 1.0.8 | 天赋技能树，配置在 `config/GokiStats.json` + `config/gokistats/` |
 | `[未来MITE]FutureMITE-1.1.2.jar` | `futuremite` | 1.1.2 | 把高版本客户端特性搬回 1.6.4（与 ITF 有类重叠，实测无冲突） |
-| `[现代化MITE]ModernMITE-3.7.8.jar` | `modernmite` | 3.7.8 | 修 MITE bug + 输入法屏蔽，H+C 打开配置 |
+| `modern-mite-3.8.4.jar` | `modernmite` | 3.8.4 | 修 MITE bug + 输入法屏蔽，H+C 打开配置 |
 | `[秘银核心]MithrilCore-1.0.9.jar` | `mithrilcore` | 1.0.9 | 磷光光照引擎 + 代码优化，依赖 ManyLib >= 2.2.0 |
 | `[潜影盒]ShulkerBox-1.1.3.jar` | `shulkerbox` | 1.1.3 | 潜影盒，方块/物品 ID 见 `config/mite-shulkerbox.json` |
 | `[纳戒]StorageRing-1.0.4.jar` | `storagering` | 1.0.4 | 纳戒存储，依赖 conditional-mixin + ManyLib |
@@ -190,9 +196,43 @@
 > 会改地形。**已经生成的老世界不会追溯改写**，只有新开的区块会带上它们的地形；
 > 装了之后再删掉某个 mod，旧世界里可能残留它的方块和物品（会变成未知方块），想干净回退请重开世界。
 
+### 再新增的 15 个 mod（2026-12-13 实测）
+
+从 R196 可用目录里补装的第二批。这一批**实测全部可跑**：启动正常、进游戏正常、
+用刀杀动物不再闪退，种菜触发成就判定也不再报错。
+
+| mod 文件 | mod id | 版本 | 说明 |
+|---|---|---|---|
+| `BetterGrassAndLeaves-1.0.0.jar` | `bgal` | 1.0.0 | 更好的草与树叶（摇曳、破碎、血迹效果）；依赖 forge_config；配置 `config/BetterGrassAndLeavesMod.cfg` |
+| `InfernalMobs-1.6.6-beta2.jar` | `infernalmobs` | 1.6.6-beta2 | 精英 / 地狱怪变体，会额外掉装备；配置 `config/InfernalMobs.cfg` |
+| `MiTE-Atmos [1.0.0].jar` | `miteatmos` | 1.0.0 | MAtmos 的移植（材质与光影）；macOS 上 OpenGL 只有 2.1，实际观感有限 |
+| `PogWorld-1.1.0.jar` | `pogworld` | 1.1.0 | 结构生成参数微调。**本机是补丁版**：16→15 个 mixin（摘掉与 `FutureMITE` 抢同一个 `@Redirect` 调用点的村庄 mixin），详见 README-mods.md 第十一节 |
+| `[MrCrayfish的家具]MrCrayfishFurniture-1.0.0.jar` | `cfm` | 1.0.0 | 可交互家具（柜子、工作台、画布等）；依赖含水方块 >= 1.0.0 |
+| `[一键home]fml3.4.2AutoHome-1.0.1.jar` | `autohome` | 1.0.1 | 按键静默发 `/home` / `/back`；配置 `config/autohome.cfg` |
+| `[农夫乐事]farmers-delight-1.0.1.jar` | `farmersdelight` | 1.0.1 | 作物 / 烹饪 / 村庄农田。**本机是补丁版**：重编 2 个类修掉「用刀杀任何动物必崩」，详见 README-mods.md 第十一节；依赖含水方块 1.0.1 |
+| `[初始建筑]fangzi-1.0.0.jar` | `fangzi` | 1.0.0 | 建筑 mod：`export` 打包建筑 / `spawn_Building` 一次性生成 |
+| `[可以坐]SitMod-1.0.1.jar` | `sit-mod` | 1.0.1 | 右键楼梯或台阶坐下 |
+| `[合成随机品质]RandomQualityCrafting-0.0.2.jar` | `randomqualitycrafting` | 0.0.2 | 合成产物随机品质 |
+| `[含水方块]waterlogged-blocks-1.0.1.jar` | `waterlogged_blocks` | 1.0.1 | 高版本的含水方块行为；是 CFM 与农夫乐事的前置 |
+| `[搬运]carryon-1.0.7.jar` | `carryon` | 1.0.7 | 搬运方块实体与生物 |
+| `[游戏规则配置]GameRuleConfig-1.1.0+FML3.2.2-Universal.jar` | `gamerule_config` | 1.1.0 | 游戏规则配置界面；配置 `config/GameRules.json` |
+| `[物品物理掉落轻量版ItemPhysic-1.0.0.jar` | `itemphysic` | 1.0.0 | 物品掉落物理（轻量版），纯表现层 |
+| `[盲盒]BlindBox-1.0.0.jar` | `blindbox` | 1.0.0 | 盲盒物品；配置 `config/BlindBox.cfg` |
+
+> **装过又卸掉的：`pog-loot`（PogLoot）。** 它出厂就把「超级时运」「动物/怪物/沙砾掉落概率最大化」
+> 全部开着，玩着很爽但破坏平衡太狠（所有东西必掉、撸沙砾必出物品、动物固定掉 3 个），
+> 已从整合包移除。jar 留在 `mods-disabled/` 备用。
+
+> **两个补丁 jar 是本机改过的第三方 mod**，不是上游原版：
+> `farmersdelight` 重编了 2 个类（`FutureMITEEntityLootCompat` / `FutureMITEAdvancementCompat`），
+> `pogworld` 只改了 `pogworld.mixins.json`。根因、验证方式与回退命令见
+> [README-mods.md 第十一节](README-mods.md)。**上游至今没有修好的发布版**。
+
 ## 未安装的 mod（11 个）
 
 来自同一个整合包。此前跳过的 26 个里，上一节那 15 个已实测可用并装上，剩下的仍然跳过。
+（第二批的 15 个见上一节；完整评估见 [README-mods.md](README-mods.md)。）
+R196 可用 mod 目录里其余候选（76 个 id）的完整评估见 [README-mods.md](README-mods.md)。
 
 | mod 文件 | 判定 | 跳过原因 |
 |---|---|---|
@@ -206,9 +246,12 @@
 | `[拼音库]PinIn-Lib-1.6.0.jar` | A | 本机已有 1.6.0 同版本，沿用本机的 |
 | `[背包]Backpack-1.2.1.jar` | B | 背包 + Baubles 槽位，与 simplebackpack 重复；声明 breaks baubles<1.1.2 |
 | `[钕 优化模组]Neodymium-1.1.1.jar` | C | **实测在本机自我禁用，装与不装完全无差别**。它重写区块渲染要用 GLSL 3.30 的自定义着色器，而 macOS 上 LWJGL2 只能拿到 OpenGL 2.1 兼容上下文（崩溃报告的 System Details 里写着 `OpenGL: Apple M4 GL version 2.1`），模组自己会打印 `Critical: OpenGL 3.3 is not supported.` 和 `Critical: Neodymium has been disabled due to a critical incompatibility.`，渲染器根本不会创建 |
-| `[锈铁核心]rustedironcore-1.5.9.jar` | D | 与本机 rusted-iron-core-1.5.8 同 id。核对整包 43 条版本要求最高仅 `>=1.5.7`，本机版本已全部满足，删掉这份即可，**无需升级** |
+| `[锈铁核心]rustedironcore-1.5.9.jar` | D | 与本机 `rusted_iron_core` 1.6.2 同 id。整包对它的版本要求最高仅 `>=1.5.7`，本机 1.6.2 已全部满足，删掉这份即可，**无需升级** |
 
 判定含义：**A** 直接可用 · **B** 有前提/有交叉 · **C** 不建议 · **D** 冲突或平台不支持 · **—** 本机已有，无需重复安装。
+
+> 本表记录的是原整合包里的喜报 1.0.3；R196 目录里的 1.0.1 没有 OSChecker 断言，
+> 判定见 [README-mods.md](README-mods.md)，两个版本不要混为一谈。
 
 ### 跳过时特别要记住的两条
 

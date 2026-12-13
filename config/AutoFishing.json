@@ -1,0 +1,8 @@
+{
+  "Values": {
+    "autofishing.preserveLastDurability": {
+      "value": true,
+      "comment": "config.comment.autofishing.preserveLastDurability"
+    }
+  }
+}

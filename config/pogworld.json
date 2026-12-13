@@ -1,0 +1,76 @@
+{
+  "Values": {
+    "混乱": {
+      "value": false,
+      "comment": "结构生成无视维度"
+    },
+    "跳过群系检查": {
+      "value": false,
+      "comment": "结构生成不再检查群系"
+    },
+    "地狱要塞概率": {
+      "value": 0.0013,
+      "useSlider": true
+    },
+    "更近的要塞": {
+      "value": false,
+      "comment": "将末地要塞的距离调回原版"
+    },
+    "有眼概率": {
+      "value": 0.1,
+      "useSlider": true,
+      "comment": "末地传送门框架携带末影之眼的概率"
+    },
+    "村庄跳过检查": {
+      "value": false,
+      "comment": "生成村庄不再检查条件"
+    },
+    "村庄木箱子": {
+      "value": false,
+      "comment": "村庄铁匠铺不再使用铁箱子"
+    },
+    "结构最大间距": {
+      "value": 40,
+      "useSlider": true,
+      "comment": "女巫小屋,沙漠神殿,丛林神庙,村庄.必须比另一个更大!"
+    },
+    "结构最小间距": {
+      "value": 20,
+      "useSlider": true,
+      "comment": "女巫小屋,沙漠神殿,丛林神庙,村庄.必须比另一个更小!"
+    },
+    "神殿跳过检查": {
+      "value": false,
+      "comment": "取消了设定: 2000格内不生成沙漠神殿, 丛林神庙"
+    },
+    "疯狂生成高度": {
+      "value": false,
+      "comment": "要塞, 废弃矿井生成高度随机"
+    },
+    "最低Y": {
+      "value": 64,
+      "useSlider": true
+    },
+    "最高Y": {
+      "value": 128,
+      "useSlider": true
+    },
+    "矿井概率": {
+      "value": 0.005,
+      "useSlider": true
+    },
+    "矿井跳过检查": {
+      "value": false,
+      "comment": "取消了设定: 离出生点越近, 废弃矿井越少"
+    },
+    "地牢概率": {
+      "value": 0.1,
+      "useSlider": true,
+      "comment": "用来限制数量"
+    },
+    "地牢跳过检查": {
+      "value": false,
+      "comment": "地牢生成条件更加宽松"
+    }
+  }
+}

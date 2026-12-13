@@ -1,0 +1,10 @@
+{
+  "id": "lucky",
+  "name": "幸运礼盒",
+  "color": 14,
+  "rolls": 1,
+  "pool": [
+    { "item": "minecraft:iron_ingot", "min": 1, "max": 2, "weight": 8 },
+    { "item": "minecraft:diamond", "weight": 1 }
+  ]
+}

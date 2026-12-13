@@ -1,0 +1,205 @@
+{
+  "Values": {
+    "创世之书无检查": {
+      "value": false,
+      "comment": "[§4影响世界生成§r]创世之书生成不再检查条件"
+    },
+    "创世之书无限制": {
+      "value": false,
+      "comment": "[§4影响世界生成§r]创世之书不再只有9本"
+    },
+    "金属工具无检查": {
+      "value": false,
+      "comment": "[§4影响世界生成§r]金属工具不再检查天数"
+    },
+    "战利品箱子附魔书强制最大等级": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "战利品箱子物品强制最大数量": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "要塞战利品箱工具始终生成最大数量": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "要塞战利品箱只保留宝藏": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "村庄战利品箱工具始终生成最大数量": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "沙漠神殿战利品箱工具始终生成最大数量": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "沙漠神殿战利品箱只保留宝藏": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "丛林神庙战利品箱工具始终生成最大数量": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "丛林神庙战利品箱只保留宝藏": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "废弃矿道战利品箱子矿车工具始终生成最大数量": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "女巫小屋战利品箱工具始终生成最大数量": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "女巫小屋战战利品箱只保留宝藏": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "地牢战战利品箱只保留宝藏": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]"
+    },
+    "动物掉落战利品概率最大化": {
+      "value": true
+    },
+    "怪物掉落战利品概率最大化": {
+      "value": true
+    },
+    "超级时运": {
+      "value": true,
+      "comment": "小于1概率改为必掉, 1以上概率改为必翻倍"
+    },
+    "战利品避免槽位重叠": {
+      "value": true,
+      "comment": "[§4影响世界生成§r]原版中会出现覆盖现象"
+    },
+    "青金石矿石掉落概率最大化": {
+      "value": true
+    },
+    "红石矿石掉落概率最大化": {
+      "value": true
+    },
+    "沙砾掉落概率最大化": {
+      "value": true
+    },
+    "禁止破坏石头产生灰色史莱姆": {
+      "value": true
+    },
+    "禁止桶融毁": {
+      "value": true
+    },
+    "作物必生长": {
+      "value": true,
+      "comment": "配合随机刻速度调节更佳"
+    },
+    "覆写树叶掉落": {
+      "value": true,
+      "comment": "允许一个树叶掉落多个物品\n若你开启了超级时运,务必也开启这个,否则只会掉树苗"
+    },
+    "随机刻速度": {
+      "value": 10,
+      "useSlider": true,
+      "comment": "原版默认3"
+    },
+    "树叶更新时掉落物品概率": {
+      "value": 0.01,
+      "useSlider": false,
+      "comment": "游戏默认0.002"
+    },
+    "树叶破坏时掉落水果概率": {
+      "value": 0.1,
+      "useSlider": false,
+      "comment": "游戏默认0.005\n树叶掉落物顺序: 树苗, 木棍, 水果\n前者成功掉落时, 后者将跳过\n若超级时运开启, 概率不为0者将必定成功掉落, 跳过其后的物品"
+    },
+    "树叶破坏时掉落树苗概率": {
+      "value": 0.1,
+      "useSlider": false,
+      "comment": "游戏默认0.01\n树叶掉落物顺序: 树苗, 木棍, 水果\n前者成功掉落时, 后者将跳过\n若超级时运开启, 概率不为0者将必定成功掉落, 跳过其后的物品"
+    },
+    "树叶破坏时掉落木棍概率": {
+      "value": 0.5,
+      "useSlider": false,
+      "comment": "游戏默认0.05\n树叶掉落物顺序: 树苗, 木棍, 水果\n前者成功掉落时, 后者将跳过\n若超级时运开启, 概率不为0者将必定成功掉落, 跳过其后的物品"
+    },
+    "枯死的灌木破坏时掉落木棍概率": {
+      "value": 1.0,
+      "useSlider": false,
+      "comment": "游戏默认0.05"
+    },
+    "凋灵灌木破坏时掉落木棍概率": {
+      "value": 1.0,
+      "useSlider": false,
+      "comment": "游戏默认0.5"
+    },
+    "草破坏时掉落种子概率": {
+      "value": 1.0,
+      "useSlider": false,
+      "comment": "游戏默认0.2"
+    },
+    "要塞创世之书概率": {
+      "value": 1.0,
+      "useSlider": false,
+      "comment": "[§4影响世界生成§r]游戏默认0.5"
+    },
+    "沙漠神殿创世之书概率": {
+      "value": 1.0,
+      "useSlider": false,
+      "comment": "[§4影响世界生成§r]游戏默认0.1"
+    },
+    "丛林神庙创世之书概率": {
+      "value": 1.0,
+      "useSlider": false,
+      "comment": "[§4影响世界生成§r]游戏默认0.25"
+    },
+    "食用腐肉中毒概率": {
+      "value": 0.0,
+      "useSlider": false,
+      "comment": "游戏默认0.8"
+    },
+    "矿脉大小覆写": {
+      "value": false,
+      "comment": "[§4影响世界生成§r]需重启游戏生效"
+    },
+    "煤矿大小": {
+      "value": 16,
+      "useSlider": true
+    },
+    "铜矿大小": {
+      "value": 6,
+      "useSlider": true
+    },
+    "银矿大小": {
+      "value": 6,
+      "useSlider": true
+    },
+    "金矿大小": {
+      "value": 6,
+      "useSlider": true
+    },
+    "秘银矿大小": {
+      "value": 3,
+      "useSlider": true
+    },
+    "艾德曼矿大小": {
+      "value": 3,
+      "useSlider": true
+    },
+    "红石矿大小": {
+      "value": 5,
+      "useSlider": true
+    },
+    "钻石矿大小": {
+      "value": 3,
+      "useSlider": true
+    },
+    "青金石矿大小": {
+      "value": 3,
+      "useSlider": true
+    }
+  }
+}

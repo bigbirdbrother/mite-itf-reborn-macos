@@ -1,0 +1,104 @@
+{
+  "probabilities": {
+    "wretched": 0.03,
+    "poor": 0.12,
+    "average": 0.65,
+    "fine": 0.09,
+    "excellent": 0.06,
+    "superb": 0.03,
+    "masterwork": 0.015,
+    "legendary": 0.005
+  },
+  "attributes": {
+    "wretched": {
+      "durability": 0.6,
+      "totalAffixLevel": 1
+    },
+    "poor": {
+      "durability": 0.75,
+      "totalAffixLevel": 1
+    },
+    "average": {
+      "durability": 1.0,
+      "totalAffixLevel": 2
+    },
+    "fine": {
+      "durability": 1.5,
+      "totalAffixLevel": 4
+    },
+    "excellent": {
+      "durability": 2.0,
+      "totalAffixLevel": 6
+    },
+    "superb": {
+      "durability": 2.5,
+      "totalAffixLevel": 8
+    },
+    "masterwork": {
+      "durability": 3.0,
+      "totalAffixLevel": 10
+    },
+    "legendary": {
+      "durability": 3.5,
+      "totalAffixLevel": 12
+    }
+  },
+  "enableRecast": true,
+  "enableITECompatibility": true,
+  "enableAffixes": true,
+  "affixCountMin": 1,
+  "affixCountMax": 3,
+  "affixWeightedRandom": false,
+  "affixes": [
+    {
+      "id": "sharpness",
+      "nameKey": "affix.sharpness.name",
+      "type": "weapon",
+      "effect": "damage",
+      "base": 0.1,
+      "maxLevel": 5,
+      "color": "§a",
+      "weight": 10
+    },
+    {
+      "id": "efficiency",
+      "nameKey": "affix.efficiency.name",
+      "type": "tool",
+      "effect": "mining_speed",
+      "base": 0.1,
+      "maxLevel": 5,
+      "color": "§a",
+      "weight": 10
+    },
+    {
+      "id": "protection",
+      "nameKey": "affix.protection.name",
+      "type": "armor",
+      "effect": "armor",
+      "base": 0.1,
+      "maxLevel": 5,
+      "color": "§a",
+      "weight": 10
+    },
+    {
+      "id": "unbreaking",
+      "nameKey": "affix.unbreaking.name",
+      "type": "universal",
+      "effect": "durability",
+      "base": 0.1,
+      "maxLevel": 5,
+      "color": "§a",
+      "weight": 10
+    },
+    {
+      "id": "swiftness",
+      "nameKey": "affix.swiftness.name",
+      "type": "universal",
+      "effect": "movement_speed",
+      "base": 0.02,
+      "maxLevel": 3,
+      "color": "§b",
+      "weight": 8
+    }
+  ]
+}

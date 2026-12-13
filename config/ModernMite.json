@@ -1,81 +1,100 @@
 {
   "HotKeys": {
-    "打开配置屏幕": {
+    "modernmite.openWindow": {
       "hotkey": {
         "keys": "H,C"
-      }
+      },
+      "comment": "config.comment.modernmite.openWindow"
     }
   },
   "Values": {
-    "IMBlocker": {
-      "value": true
+    "modernmite.imBlocker": {
+      "value": true,
+      "comment": "config.comment.modernmite.imBlocker"
     },
-    "强制启用输入法的屏幕的类路径": {
+    "modernmite.forceEnableInputMethodGuiScreens": {
       "value": [
         "net.minecraft.GuiScreenBook",
         "net.minecraft.GuiEditSign",
         "net.minecraft.GuiContainerCreative"
-      ]
+      ],
+      "comment": "config.comment.modernmite.forceEnableInputMethodGuiScreens"
     },
-    "SlashIM": {
-      "value": false
-    },
-    "NoSpamLog": {
-      "value": true
-    },
-    "NoAttackDump": {
+    "modernmite.slashIM": {
       "value": false,
-      "comment": "创造模式按下Ctrl攻击时, 不再打开弹窗"
+      "comment": "config.comment.modernmite.slashIM"
     },
-    "SprintingMode": {
-      "value": "Toggle"
-    },
-    "NoReferenceFile": {
+    "modernmite.noSpamLog": {
       "value": true,
-      "comment": "即MITE/reference目录的文件, 这会稍微提升游戏启动速度"
+      "comment": "config.comment.modernmite.noSpamLog"
     },
-    "VanillaChat": {
+    "modernmite.noAttackDump": {
       "value": false,
-      "comment": "打开聊天界面暂停玩家行为，并不再锁定鼠标指针"
+      "comment": "config.comment.modernmite.noAttackDump"
     },
-    "模组更改警告": {
+    "modernmite.sprintingMode": {
+      "value": "Toggle",
+      "comment": "config.comment.modernmite.sprintingMode"
+    },
+    "modernmite.noReferenceFile": {
       "value": true,
-      "comment": "当你更改模组后进入旧存档时会警告"
+      "comment": "config.comment.modernmite.noReferenceFile"
     },
-    "屏蔽MITE网站请求": {
+    "modernmite.vanillaChat": {
       "value": true,
-      "comment": "屏蔽游戏对 minecraft-is-too-easy.com 的网络请求及相关网页跳转，可消除杀毒软件误报"
+      "comment": "config.comment.modernmite.vanillaChat"
     },
-    "资源定位修复": {
+    "modernmite.modChangeWarning": {
       "value": true,
-      "comment": "空指针问题"
+      "comment": "config.comment.modernmite.modChangeWarning"
     },
-    "合成速度修复": {
-      "value": true
+    "modernmite.blockMiteWebRequests": {
+      "value": true,
+      "comment": "config.comment.modernmite.blockMiteWebRequests"
     },
-    "网络包24修复": {
-      "value": true
+    "modernmite.resourceLocationFix": {
+      "value": true,
+      "comment": "config.comment.modernmite.resourceLocationFix"
     },
-    "Dev诅咒修复": {
-      "value": true
+    "modernmite.craftingSpeedFix": {
+      "value": true,
+      "comment": "config.comment.modernmite.craftingSpeedFix"
     },
-    "合成踢出修复": {
-      "value": true
+    "modernmite.packet24Fix": {
+      "value": true,
+      "comment": "config.comment.modernmite.packet24Fix"
     },
-    "乘船摔伤修复": {
+    "modernmite.worldLoadingInputFix": {
+      "value": true,
+      "comment": "config.comment.modernmite.worldLoadingInputFix"
+    },
+    "modernmite.devCurseFix": {
+      "value": true,
+      "comment": "config.comment.modernmite.devCurseFix"
+    },
+    "modernmite.craftingKickFix": {
+      "value": true,
+      "comment": "config.comment.modernmite.craftingKickFix"
+    },
+    "modernmite.boatFallDamageFix": {
       "value": false,
-      "comment": "乘船时免受摔落伤害"
+      "comment": "config.comment.modernmite.boatFallDamageFix"
     },
-    "蜘蛛空指针修复": {
-      "value": true
-    },
-    "下界之星修复": {
+    "modernmite.spiderNpeFix": {
       "value": true,
-      "comment": "使其对爆炸免疫"
+      "comment": "config.comment.modernmite.spiderNpeFix"
     },
-    "死亡信息修复": {
+    "modernmite.netherStarFix": {
       "value": true,
-      "comment": "修复了在服务器上只能翻译一半的问题"
+      "comment": "config.comment.modernmite.netherStarFix"
+    },
+    "modernmite.explosionDropFix": {
+      "value": true,
+      "comment": "config.comment.modernmite.explosionDropFix"
+    },
+    "modernmite.deathMessageFix": {
+      "value": true,
+      "comment": "config.comment.modernmite.deathMessageFix"
     }
   }
 }

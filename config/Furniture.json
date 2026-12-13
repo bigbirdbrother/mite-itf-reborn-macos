@@ -1,0 +1,105 @@
+{
+  "Values": {
+    "cfm.printer_1": {
+      "value": false,
+      "comment": "config.comment.cfm.printer_1"
+    },
+    "cfm.frez_4": {
+      "value": true,
+      "comment": "config.comment.cfm.frez_4"
+    },
+    "cfm.frez_5": {
+      "value": true,
+      "comment": "config.comment.cfm.frez_5"
+    },
+    "cfm.frez_6": {
+      "value": true,
+      "comment": "config.comment.cfm.frez_6"
+    },
+    "cfm.mine_1": {
+      "value": true,
+      "comment": "config.comment.cfm.mine_1"
+    },
+    "cfm.mine_2": {
+      "value": true,
+      "comment": "config.comment.cfm.mine_2"
+    },
+    "cfm.mine_3": {
+      "value": true,
+      "comment": "config.comment.cfm.mine_3"
+    },
+    "cfm.mine_4": {
+      "value": true,
+      "comment": "config.comment.cfm.mine_4"
+    },
+    "cfm.mine_5": {
+      "value": true,
+      "comment": "config.comment.cfm.mine_5"
+    },
+    "cfm.mine_6": {
+      "value": true,
+      "comment": "config.comment.cfm.mine_6"
+    },
+    "cfm.mine_7": {
+      "value": true,
+      "comment": "config.comment.cfm.mine_7"
+    },
+    "cfm.mine_8": {
+      "value": true,
+      "comment": "config.comment.cfm.mine_8"
+    },
+    "cfm.mine_9": {
+      "value": true,
+      "comment": "config.comment.cfm.mine_9"
+    },
+    "cfm.mine_10": {
+      "value": true,
+      "comment": "config.comment.cfm.mine_10"
+    },
+    "cfm.checkTrustedUrlDomains": {
+      "value": false,
+      "comment": "config.comment.cfm.checkTrustedUrlDomains"
+    },
+    "cfm.trustedUrlDomains": {
+      "value": [],
+      "comment": "config.comment.cfm.trustedUrlDomains"
+    },
+    "cfm.imageFileLimitMb": {
+      "value": 16,
+      "useSlider": true,
+      "comment": "config.comment.cfm.imageFileLimitMb"
+    },
+    "cfm.gifFileLimitMb": {
+      "value": 8,
+      "useSlider": true,
+      "comment": "config.comment.cfm.gifFileLimitMb"
+    },
+    "cfm.gifDecodedLimitMb": {
+      "value": 64,
+      "useSlider": true,
+      "comment": "config.comment.cfm.gifDecodedLimitMb"
+    },
+    "cfm.customRecipes": {
+      "value": [],
+      "comment": "config.comment.cfm.customRecipes"
+    },
+    "cfm.mirrorEnabled": {
+      "value": true,
+      "comment": "config.comment.cfm.mirrorEnabled"
+    },
+    "cfm.mirrorClouds": {
+      "value": false,
+      "comment": "config.comment.cfm.mirrorClouds"
+    },
+    "cfm.mirrorQuality": {
+      "value": 64,
+      "useSlider": true,
+      "comment": "config.comment.cfm.mirrorQuality"
+    },
+    "cfm.mirrorFov": {
+      "value": 80.0,
+      "useSlider": true,
+      "comment": "config.comment.cfm.mirrorFov"
+    }
+  }
+}

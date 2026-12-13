@@ -1,0 +1,9 @@
+{
+  "Values": {
+    "farmersdelight.richSoilBoostChance": {
+      "value": 0.2,
+      "useSlider": true,
+      "comment": "config.comment.farmersdelight.richSoilBoostChance"
+    }
+  }
+}

@@ -65,7 +65,11 @@
     "Item Generations per Floor": {
       "value": 16,
       "useSlider": true,
-      "comment": "每层物品生成尝试次数"
+      "comment": "每个箱子每层生成物品的次数(每次必出1件, 地下塔翻倍)"
+    },
+    "Tower Loot Equipment Damaged": {
+      "value": true,
+      "comment": "高塔战利品中的装备/工具是否随机损失耐久"
     },
     "Floor 1": {
       "value": [

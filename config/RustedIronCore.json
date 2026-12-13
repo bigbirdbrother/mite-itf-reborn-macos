@@ -19,5 +19,9 @@
     "_comment": "提前加载游戏对象",
     "value": true
   },
-  "config_version": 1
+  "config_version": 1,
+  "FabulousTransparency": {
+    "_comment": "Fabulous 离屏透明合成（需要 OpenGL 3.2）",
+    "value": false
+  }
 }

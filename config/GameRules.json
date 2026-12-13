@@ -1,0 +1,78 @@
+{
+  "Values": {
+    "火焰蔓延": {
+      "value": true,
+      "comment": "火焰是否向其他可燃方块蔓延"
+    },
+    "允许破坏性生物行为": {
+      "value": true,
+      "comment": "比如苦力怕爆炸破坏方块"
+    },
+    "保留物品栏": {
+      "value": false,
+      "comment": "死亡不掉落"
+    },
+    "生物自然生成": {
+      "value": true,
+      "comment": "生物自然生成"
+    },
+    "生物战利品掉落": {
+      "value": true,
+      "comment": "生物战利品掉落"
+    },
+    "方块掉落": {
+      "value": true,
+      "comment": "挖掘方块后掉落掉落物及经验球"
+    },
+    "广播命令方块输出": {
+      "value": true,
+      "comment": "在聊天栏中输出命令方块的执行效果"
+    },
+    "生命值自然恢复": {
+      "value": true,
+      "comment": "生命值自然恢复"
+    },
+    "游戏内时间流逝": {
+      "value": true,
+      "comment": "日夜更替"
+    },
+    "gameRules": {
+      "火焰蔓延": {
+        "value": true,
+        "comment": "火焰是否向其他可燃方块蔓延"
+      },
+      "允许破坏性生物行为": {
+        "value": true,
+        "comment": "比如苦力怕爆炸破坏方块"
+      },
+      "保留物品栏": {
+        "value": false,
+        "comment": "死亡不掉落"
+      },
+      "生物自然生成": {
+        "value": true,
+        "comment": "生物自然生成"
+      },
+      "生物战利品掉落": {
+        "value": true,
+        "comment": "生物战利品掉落"
+      },
+      "方块掉落": {
+        "value": true,
+        "comment": "挖掘方块后掉落掉落物及经验球"
+      },
+      "广播命令方块输出": {
+        "value": true,
+        "comment": "在聊天栏中输出命令方块的执行效果"
+      },
+      "生命值自然恢复": {
+        "value": true,
+        "comment": "生命值自然恢复"
+      },
+      "游戏内时间流逝": {
+        "value": true,
+        "comment": "日夜更替"
+      }
+    }
+  }
+}
