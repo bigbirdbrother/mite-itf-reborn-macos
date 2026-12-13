@@ -1,8 +1,8 @@
 #!/bin/bash
-# 构建 XMCL 可导入的 MITE 1.6.4 + ITF-Reborn 17.3.4 整合包 (MultiMC/Prism 格式)
+# 构建 XMCL 可导入的 MITE 1.6.4 + ITF-Reborn 17.3.5 整合包 (MultiMC/Prism 格式)
 #
-# 版本命名：整合包版本 = ITF-Reborn 17.3.4（Minecraft 1.6.4 只是底层客户端版本）。
-# XMCL 里显示的版本 id 为 ITF-Reborn-17.3.4；MITE 客户端 jar 的 maven 坐标
+# 版本命名：整合包版本 = ITF-Reborn 17.3.5（Minecraft 1.6.4 只是底层客户端版本）。
+# XMCL 里显示的版本 id 为 ITF-Reborn-17.3.5；MITE 客户端 jar 的 maven 坐标
 # 仍保留 com.mite:mite-client:1.6.4-MITE，因为那是客户端本体自己的版本号。
 #
 # ============================ 为什么用 MultiMC/Prism 格式 ============================
@@ -58,8 +58,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 GAME_DIR="${GAME_DIR:-$(cd "$HERE/.." && pwd)}"
 OUT_DIR="${OUT_DIR:-$HERE}"
 WORK="$(mktemp -d)"
-PACK="$WORK/MITE-ITF-Reborn-17.3.4-xmcl"
-ZIP="$OUT_DIR/MITE-ITF-Reborn-17.3.4-xmcl.zip"
+PACK="$WORK/MITE-ITF-Reborn-17.3.5-xmcl"
+ZIP="$OUT_DIR/MITE-ITF-Reborn-17.3.5-xmcl.zip"
 
 trap 'cd /; rm -rf "$WORK" 2>/dev/null || true' EXIT
 
@@ -116,6 +116,15 @@ flatten=true
 # flattenHat: 烘焙时是否包含帽子
 flattenHat=true
 enabled=true
+EOF
+
+# NetMusic 的 VIP cookie 是个人凭证(网易云 / QQ 音乐登录态),
+# 绝对不能进分享包。上面 cp -R config 时会把它一起复制过来, 这里换成空模板。
+# 历史上 v17.3.4-r2 就是因为漏了这一步, 把 cookie 原样打进了公开的 release。
+cat > "$PACK/minecraft/config/netmusic-player-vip-cookies.json" <<'EOF'
+{
+  "players": {}
+}
 EOF
 
 # ---------------------------------------------------------------- 2. 本地库
@@ -361,8 +370,8 @@ libraries.append(native_entry(
 patch = {
     "formatVersion": 1,
     "uid": "net.minecraft",
-    "version": "ITF-Reborn-17.3.4",
-    "name": "MITE ITF-Reborn 17.3.4",
+    "version": "ITF-Reborn-17.3.5",
+    "name": "MITE ITF-Reborn 17.3.5",
     # FishModLoader 的 relaunch 入口, 不是原版 Main
     "mainClass": "net.xiaoyu233.fml.relaunch.client.Main",
     # legacy 1.6.4 参数格式 (XMCL 会把 minecraftArguments 转成 arguments)
@@ -402,13 +411,13 @@ with open(os.path.join(pack, 'patches', 'net.minecraft.json'), 'w') as f:
 with open(os.path.join(pack, 'mmc-pack.json'), 'w') as f:
     json.dump({
         "formatVersion": 1,
-        "components": [{"uid": "net.minecraft", "version": "ITF-Reborn-17.3.4"}],
+        "components": [{"uid": "net.minecraft", "version": "ITF-Reborn-17.3.5"}],
         "instance_type": "minecraft",
     }, f, indent=2)
 
 with open(os.path.join(pack, 'instance.cfg'), 'w') as f:
     f.write("""[Instance]
-name=MITE-ITF-Reborn-17.3.4
+name=MITE-ITF-Reborn-17.3.5
 iconKey=minecraft
 OverrideCommands=false
 MinMemAlloc=2048
@@ -420,6 +429,26 @@ MinecraftWinWidth=1280
 """)
 PY
 
+# ---------------------------------------------------------------- 3.5 发布前安全检查
+# 分享包绝不能带个人凭证。上面已经把两个凭证文件换成了空模板,
+# 这里再断言一次 —— 防止以后改脚本时漏掉覆盖步骤, 悄悄把凭证发出去。
+SEC_FAIL=0
+LS="$PACK/minecraft/config/littleskin.properties"
+if [ -f "$LS" ] && grep -qE '^(password|accessToken|account|profile|profileId)=[^[:space:]]' "$LS"; then
+  echo "⚠️ 打包中止: config/littleskin.properties 仍有非空凭证" >&2
+  SEC_FAIL=1
+fi
+NM="$PACK/minecraft/config/netmusic-player-vip-cookies.json"
+if [ -f "$NM" ] && grep -qE '"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-' "$NM"; then
+  echo "⚠️ 打包中止: config/netmusic-player-vip-cookies.json 仍含玩家 cookie" >&2
+  SEC_FAIL=1
+fi
+if [ "$SEC_FAIL" -ne 0 ]; then
+  echo "分享包已中止生成, 请先清理个人凭证。" >&2
+  exit 1
+fi
+echo "✔ 凭证检查通过 (LittleSkin / NetMusic 均为空模板)"
+
 # ---------------------------------------------------------------- 4. 打包
 # 用 python 的 zipfile 而不是 macOS 自带的 zip:
 # Info-ZIP 会把非 ASCII 文件名按本地代码页(GBK)存进包, 解压出来是乱码。
@@ -427,7 +456,7 @@ python3 - "$WORK" "$ZIP" <<'PY'
 import os, sys, zipfile
 
 work, zip_path = sys.argv[1], sys.argv[2]
-root = os.path.join(work, 'MITE-ITF-Reborn-17.3.4-xmcl')
+root = os.path.join(work, 'MITE-ITF-Reborn-17.3.5-xmcl')
 if os.path.exists(zip_path):
     os.remove(zip_path)
 count = 0

@@ -1,5 +1,5 @@
 #!/bin/bash
-# 把 MITE ITF-Reborn 17.3.4 整合包手动装进 XMCL —— 给"不支持整合包 patches 的旧版 XMCL"用
+# 把 MITE ITF-Reborn 17.3.5 整合包手动装进 XMCL —— 给"不支持整合包 patches 的旧版 XMCL"用
 #
 # 背景:
 #   XMCL 的"拖入 zip 自动导入"依赖新版(0.7x)的 MultiMC patches 支持:
@@ -14,9 +14,9 @@
 #
 # 做完之后:
 #   1) 打开 XMCL → 左侧「设置」→ 找到「游戏目录/存储」, 确认就是这个根目录
-#   2) XMCL 的「版本」列表里应该出现 ITF-Reborn-17.3.4, 点它旁边的「安装」把资源装上
+#   2) XMCL 的「版本」列表里应该出现 ITF-Reborn-17.3.5, 点它旁边的「安装」把资源装上
 #      (legacy 资源约 150 MB, XMCL 从 resources.download.minecraft.net 下载)
-#   3) 「添加实例」→ 版本选 ITF-Reborn-17.3.4 → 建实例
+#   3) 「添加实例」→ 版本选 ITF-Reborn-17.3.5 → 建实例
 #   4) 实例的「VM 设置」里确认有这两条(没有就手动加):
 #        -Duser.language=en
 #        -Duser.country=US
@@ -25,7 +25,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-ZIP="${ZIP:-$HERE/MITE-ITF-Reborn-17.3.4-xmcl.zip}"
+ZIP="${ZIP:-$HERE/MITE-ITF-Reborn-17.3.5-xmcl.zip}"
 ROOT="${1:-}"
 
 if [ ! -f "$ZIP" ]; then
@@ -57,7 +57,7 @@ python3 -c "
 import zipfile,sys
 zipfile.ZipFile('$ZIP').extractall('$WORK')
 "
-PACK="$WORK/MITE-ITF-Reborn-17.3.4-xmcl"
+PACK="$WORK/MITE-ITF-Reborn-17.3.5-xmcl"
 
 # ---- 1. 把随包携带的库拷进共享 libraries/ (保持 maven 目录结构) ----
 if [ -d "$PACK/libraries" ]; then
@@ -79,21 +79,21 @@ patch = json.load(open(os.path.join(pack, 'patches', 'net.minecraft.json'), enco
 # FishModLoader 用"classpath 上第一个含 net.minecraft.client.main.Main 的 jar"
 # 定位 Minecraft jar, 若同时还存在第二份(例如作为普通库), 就会加载到没被重映射的
 # 那一份 → rustedironcore 的 ClientMainMixin 立刻失败。
-version_dir = os.path.join(root, 'versions', 'ITF-Reborn-17.3.4')
+version_dir = os.path.join(root, 'versions', 'ITF-Reborn-17.3.5')
 os.makedirs(version_dir, exist_ok=True)
 shutil.copyfile(
     os.path.join(pack, 'libraries', 'com', 'mite', 'mite-client', '1.6.4-MITE',
                  'mite-client-1.6.4-MITE.jar'),
-    os.path.join(version_dir, 'ITF-Reborn-17.3.4.jar'),
+    os.path.join(version_dir, 'ITF-Reborn-17.3.5.jar'),
 )
 
 libs = [l for l in patch['libraries'] if l.get('name') != 'com.mite:mite-client:1.6.4-MITE']
 
 version = {
-    'id': 'ITF-Reborn-17.3.4',
+    'id': 'ITF-Reborn-17.3.5',
     'type': 'release',
     'mainClass': patch['mainClass'],
-    'clientVersion': 'ITF-Reborn-17.3.4',
+    'clientVersion': 'ITF-Reborn-17.3.5',
     'assets': patch['assets'],
     'assetIndex': patch['assetIndex'],
     'releaseTime': patch['releaseTime'],
@@ -127,15 +127,15 @@ version = {
     },
 }
 
-with open(os.path.join(version_dir, 'ITF-Reborn-17.3.4.json'), 'w', encoding='utf-8') as f:
+with open(os.path.join(version_dir, 'ITF-Reborn-17.3.5.json'), 'w', encoding='utf-8') as f:
     json.dump(version, f, indent=2, ensure_ascii=False)
-print('版本 json 已写入', os.path.join(version_dir, 'ITF-Reborn-17.3.4.json'))
+print('版本 json 已写入', os.path.join(version_dir, 'ITF-Reborn-17.3.5.json'))
 PY
 
 # ---- 3. 顺带把实例侧的东西准备好(可选: 说明文件) ----
 echo
 echo "完成。接下来在 XMCL 里:"
-echo "  1) 版本列表里找到 ITF-Reborn-17.3.4, 点「安装」把 legacy 资源装上(约 150 MB)"
-echo "  2) 添加实例 → 版本选 ITF-Reborn-17.3.4"
+echo "  1) 版本列表里找到 ITF-Reborn-17.3.5, 点「安装」把 legacy 资源装上(约 150 MB)"
+echo "  2) 添加实例 → 版本选 ITF-Reborn-17.3.5"
 echo "  3) 实例 VM 设置里加上: -Duser.language=en -Duser.country=US"
 echo "  4) 内存 2048~4096 MB, 分辨率 1280x720, 然后启动"
