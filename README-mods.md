@@ -23,7 +23,7 @@
 | 核心 mod | ITF-Reborn **17.3.5**（实例 `mods/` 里的核心 jar）· 百科词条 [MITE：重生](https://www.mcmod.cn/class/3288.html) |
 | 加载器 | FishModLoader 3.4.4 |
 | 关键前置 | rusted_iron_core 1.6.2、ManyLib 2.3.1、Baubles 1.1.3、Waila 2.0.8、EMI 1.1.27、BetterGameSetting 1.5.0.2、ForgeConfig 0.0.2 |
-| 实例规模 | 评估基线：`mods/` 下 **85** 个 jar（85 个不同 mod id，含核心与前置）。**2026-12-13 实装**：追加装了 16 个候选 mod → 现为 **100** 个 jar / 100 个唯一 id。其中 **`pogworld` 与 `farmersdelight` 装的是本机自打的补丁版**（上游有 bug，装原版必崩，补丁内容与回退方式见第十一节）；**`pog-loot` 装完当天又卸掉了**（破坏平衡，见第三档明细） |
+| 实例规模 | 评估基线：`mods/` 下 **85** 个 jar（85 个不同 mod id，含核心与前置）。**2026-12-13 实装**：追加装了 16 个候选 mod（其中 `pog-loot` 装完当天又卸掉）→ **100** 个 jar / 100 个唯一 id。**2026-12-14** 再补装 `mite_tpa` → **101** 个 jar / 101 个唯一 id。其中 **`pogworld` 与 `farmersdelight` 装的是本机自打的补丁版**（上游有 bug，装原版必崩，补丁内容与回退方式见第十一节）；**`pog-loot` 已从 `mods/` 移除**（破坏平衡，见第三档明细） |
 | 候选来源 | 本地 R196 可用 mod 目录：94 个文件（89 个 jar + 5 个说明）→ **76 个 mod id**（同 id 多版本已合并）。**已按本文档的档位拆成 10 个子目录**（`T0-零影响/` … `T5-颠覆/` `作弊-调试/` `装不上-重复旧版/` `macOS-不建议/` `仅服务端/`），目录说明见该目录下的 [分类索引.md](<../../Downloads/fml3.x加载器的mod(R196可用)/分类索引.md>) |
 
 ---
@@ -164,8 +164,8 @@ MITE-ITF-Reborn 的「核心玩法」是这 6 条。任何 mod 好不好玩，�
 | 26 | `spirecraft` | 杀戮尖塔 | `1.0.0` · limingzxc | 双端 · RIC≥1.5.5 | T2 | ✅ | **独立维度**肉鸽卡牌爬塔，进出还原背包，不进主世界进度 | [GitHub](https://github.com/limingzxc/spire) |
 | 27 | `cfm` | MrCrayfish的家具 | `1.0.0` · MrCrayfish | 双端 · ManyLib≥2.3.0, RIC≥1.6.0, **waterlogged_blocks>=1.0.0** | T2 | ⚠️ | 892 件家具；床走 MITE 原生 Bed；自带食物比原版还弱；**需配合 waterlogged_blocks** | [百科](https://www.mcmod.cn/class/263.html) · [GitHub](https://github.com/MinecraftIsTooEasy/MrCrayfishFurniture-MITE) |
 | 28 | `emperorqin` | 我是秦始皇 | `1.0.0` · Inf1nlty | 双端 · — | T3 | ✅ | 皮肤切换 + **一只专属无敌坐骑猪**（名字唬人，其实不换身份） | [GitHub](https://github.com/MinecraftIsTooEasy/Emperor-Qin) |
-| 29 | `autohome` | 一键home | `1.0.1` · Wan | 客户端 · — | T3 | ⚠️ | 侧键静默发 `/home` `/back`；**本身不传送，要配 mite_tpa** | — |
-| 30 | `mite_tpa` | 地精多home传送 | `3.1.0` · yuezhuxue、Xy_Lose | 双端 · — | T3 | ⚠️ | 多个命名 home + 免费快速旅行；和 AutoHome、dragonfly 三选一 | — |
+| 29 | `autohome` | 一键home | `1.0.1` · Wan | 客户端 · — | T3 | ⚠️ | **已装**。侧键静默发 `/home` `/back`（默认键码 12 / 13）；**本身不传送**，已与 `mite_tpa` 配套 | — |
+| 30 | `mite_tpa` | 地精多home传送 | `3.1.2` · yuezhuxue、Xy_Lose | 双端 · — | T3 | ⚠️ | **已装 3.1.2**。多个命名 home + 免费快速旅行；和 `dragonfly` 二选一（与 AutoHome 是配套关系） | — |
 | 31 | `cursed-ring` | 七咒之戒 | `1.0.9` · Aizistral、Debris | 双端 · Baubles≥1.1.1, ManyLib≥2.2.0, RIC≥1.3.3 | T3 | ✅ | 戒指：受伤害 ×2 / 对怪伤害 −50% / 经验 ×4，自愿佩戴才生效 | [百科](https://www.mcmod.cn/class/22564.html) · [百科·物品](https://www.mcmod.cn/item/447586.html) · [GitHub](https://github.com/MinecraftIsTooEasy/CursedRing) |
 | 32 | `wither` | 你是一只凋灵 | `1.0.0` · ZXiao、albert721 | 双端 · RIC≥1.3.5 | T3 | ✅ | 玩家变凋灵皮肤 + 回血 / 爆炸 / 夜视 / 凋灵头颅四个技能 | [原版帖](https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/1286681-1-5-1-you-are-the-wither-mod-be-the-wither-v1-8) |
 | 33 | `smpmod` | Multiplayer Commands | `1.0` · B, Cubed | 双端 · — | T3 | ✅ | BTW 多人指令；**`/tpaccept` 会清空背包并扣血**，且与 mite_tpa 抢 `/tpa` | [GitHub](https://github.com/MinecraftIsTooEasy/SMP-Commands) |
@@ -341,8 +341,8 @@ MITE-ITF-Reborn 的「核心玩法」是这 6 条。任何 mod 好不好玩，�
 | mod id | 方向 | 说明 |
 |---|---|---|
 | `emperorqin` | 更容易 | **名字唬人**：`EntityPigMixin` 把专属猪的受伤直接 `setReturnValue` 取消、移除 AI 任务、可骑乘，NBT 存 `EmperorQinOwner`。**不换玩家身份**，就是给一只无敌坐骑猪 + 皮肤切换 |
-| `autohome` | 更容易 | 纯客户端侧键转发 `/home` `/back` `/setback`（默认键码 12 / 13）。**它自己不提供传送**，必须配 `mite_tpa` 之类才有意义 |
-| `mite_tpa` | 更容易 | 多个命名 home + `/back` + `/tpa`。`getRequiredPermissionLevel()` 返回 −1 → **player 级，任何人可用**；`whitelist=0` 默认不限白名单。免费快速旅行把「走回去」的成本抹掉，是这三个里对 ④ 冲击最大的 |
+| `autohome` | 更容易 | 纯客户端侧键转发 `/home` `/back` `/setback`（默认键码 12 / 13）。**它自己不提供传送**，必须配 `mite_tpa` 之类才有意义。**本机已与 `mite_tpa` 一起装** |
+| `mite_tpa` | 更容易 | 多个命名 home + `/back` + `/tpa`。`getRequiredPermissionLevel()` 返回 −1 → **player 级，任何人可用**；`whitelist=0` 默认不限白名单。免费快速旅行把「走回去」的成本抹掉，是这三个里对 ④ 冲击最大的。**本机已装 3.1.2** |
 | `cursed-ring` | 两极 | 佩戴后：受伤害 ×2、受击退 ×2、盔甲效力 −30%、**对怪伤害 −50%**；换来 +1 抢夺 / 屠宰 / 时运、**经验 ×4**、附魔能力 +0.33。`MandatoryWear`（首次进世界强制佩戴）**默认 false** | 
 | `wither` | 更容易 | 玩家换成凋灵皮肤 + 四个技能：凋灵头颅、回血（+1 血，CD 500 tick）、爆炸（强度 4.0）、夜视。**没改任何基础属性**，但白送了一条回血途径 |
 | `smpmod` | 更严 / 有陷阱 | BTW 多人指令。**`/tpaccept` 会清空背包并扣血**（提示 `CAUTION: Your inventory will be WIPED!!`）；`/smite` `/spawn` `/tpabove` 是 OP 级。另外它也注册 `/tpa`，**和 `mite_tpa` 撞车** |
@@ -502,7 +502,7 @@ MITE-ITF-Reborn 的「核心玩法」是这 6 条。任何 mod 好不好玩，�
 > 判据很明确：
 >
 > - **同一个目标类被多个 mod 注入 → 不要紧**。`@Inject` 在同一个点可以共存，多个 mod 一起改同一个类很常见
->   （本机 100 个 jar 里 `net.minecraft.ItemStack` 有 6 个 mod 注入、`net.minecraft.WorldServer` 有 6 个，都正常跑）。
+>   （本机 101 个 jar 里 `net.minecraft.ItemStack` 有 6 个 mod 注入、`net.minecraft.WorldServer` 有 6 个，都正常跑）。
 > - **两个 `@Redirect` / `@ModifyExpressionValue` 抢同一个调用点 → 炸**。Mixin 一个调用点只能有一个 redirector，
 >   后应用的那个会 0/1 命中然后直接抛 `InjectionError`。
 > - 谁赢取决于 **mixin 应用顺序**，和 jar 装的时间先后无关。

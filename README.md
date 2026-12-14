@@ -5,7 +5,7 @@
 > MITE 1.6.4 + ITF-Reborn 17.3.5。
 
 Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17.3.5，
-基于 FishModLoader v3.4.4，从 MITE 资源&闲聊群（1009606363）发布的「MITE R196 多模组整合包 v1.3.3」移植了 80 个 mod。
+基于 FishModLoader v3.4.4，从 MITE 资源&闲聊群（1009606363）发布的「MITE R196 多模组整合包 v1.3.3」移植了 96 个 mod。
 
 本仓库负责整合包分发与配置备份。客户端本体、mod、核心 mod 与启动器各有出处：
 
@@ -25,7 +25,7 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 | 加载器 | FishModLoader v3.4.4 |
 | Java | openjdk@17（arm64 原生） |
 | 渲染分辨率 | 固定 1280×720（`options.txt` 的 `overrideWidth/overrideHeight`） |
-| mod 总数 | 85（本机原有 5 + 移植 80） |
+| mod 总数 | 101（本机原有 5 + 移植 96） |
 
 整合包以 **ITF-Reborn 17.3.5** 作为版本号；`1.6.4-MITE` 只是底层客户端版本，
 两者不要混用。XMCL 整合包、实例名和版本 id 都使用 `ITF-Reborn-17.3.5`。
@@ -70,7 +70,7 @@ Apple Silicon (arm64) 上的 MITE 1.6.4 客户端，社区原版 + ITF-Reborn 17
 
 ![XMCL 导入成功后的 MITE-ITF-Reborn 17.3.5 实例](docs/images/xmcl-import-success.png)
 
-整合包已带好 MITE 客户端、FishModLoader、85 个 mod 和官方资源包；皮肤通过 XMCL 的 LittleSkin 登录自动加载。
+整合包已带好 MITE 客户端、FishModLoader、101 个 mod 和官方资源包；皮肤通过 XMCL 的 LittleSkin 登录自动加载。
 详细导入与排错说明见 [share/使用说明.md](share/使用说明.md)。
 
 > 仅在 macOS（Apple Silicon）上实测；Windows / Linux 理论上可用 XMCL 导入，但未经验证。

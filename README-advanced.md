@@ -65,9 +65,9 @@
 
 **规矩：存版和回档前先退出游戏**（脚本会检测并在游戏运行时拒绝执行）。
 
-## 已安装的 mod（100 个）
+## 已安装的 mod（101 个）
 
-这 100 个 mod 的功能说明、前置与下载链接见 [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ)
+这 101 个 mod 的功能说明、前置与下载链接见 [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ)
 （ModdedMITE 社区的 mod 总目录）。
 
 > 想继续加 mod，先看 **[README-mods.md](README-mods.md)**：R196 可用 mod 目录里
@@ -227,6 +227,17 @@
 > `farmersdelight` 重编了 2 个类（`FutureMITEEntityLootCompat` / `FutureMITEAdvancementCompat`），
 > `pogworld` 只改了 `pogworld.mixins.json`。根因、验证方式与回退命令见
 > [README-mods.md 第十一节](README-mods.md)。**上游至今没有修好的发布版**。
+
+### 再补装：地精多 home 传送（2026-12-14）
+
+`autohome` 只负责把按键转成聊天命令，真正提供 `/home` 的是这个服务端实现，两个一起装才有效。
+
+| mod 文件 | mod id | 版本 | 说明 |
+|---|---|---|---|
+| `[地精多home传送]MITETPA-3.1.2+FML3.1.0-Universial.jar` | `mite_tpa` | 3.1.2 | 多命名 home：`/sethome <名字>` / `/home <名字>` / `/listhome` / `/delhome <名字>`，另有 `/back` `/setback` `/tpa`；player 级权限，单人 / 局域网直接可用。按作者说明，装 3.1.2 前必须先删 3.1.1 |
+
+> 首次使用先 `/sethome`（默认 home 名为 `default`）。`autohome` 的默认键位是 `-` → `/back`、`=` → `/home`，
+> 想改去「选项 → 控制」，或改 `config/autohome.cfg`（改前退出游戏）。
 
 ## 未安装的 mod（11 个）
 
