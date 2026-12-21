@@ -3,6 +3,91 @@
   "lookup_history": [
     {
       "type": "item",
+      "id": "id:345",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:247",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:247",
+      "meta": 1
+    },
+    {
+      "type": "item",
+      "id": "id:198",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:198",
+      "meta": 1
+    },
+    {
+      "type": "item",
+      "id": "id:198",
+      "meta": 7
+    },
+    {
+      "type": "item",
+      "id": "id:198",
+      "meta": 9
+    },
+    {
+      "type": "item",
+      "id": "id:247",
+      "meta": 15
+    },
+    {
+      "type": "item",
+      "id": "id:247",
+      "meta": 9
+    },
+    {
+      "type": "item",
+      "id": "id:247",
+      "meta": 10
+    },
+    {
+      "type": "item",
+      "id": "id:3262",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:247",
+      "meta": 11
+    },
+    {
+      "type": "item",
+      "id": "id:247",
+      "meta": 8
+    },
+    {
+      "type": "item",
+      "id": "id:198",
+      "meta": 15
+    },
+    {
+      "type": "item",
+      "id": "id:198",
+      "meta": 13
+    },
+    {
+      "type": "item",
+      "id": "id:247",
+      "meta": 3
+    },
+    {
+      "type": "item",
+      "id": "id:247",
+      "meta": 7
+    },
+    {
+      "type": "item",
       "id": "id:956",
       "meta": 0,
       "amount": 4
@@ -72,6 +157,8 @@
     }
   ],
   "craft_history": [
+    "shaped:/3x3/null/247.32767/null/247.32767/345.0/247.32767/null/247.32767/null/4678.0",
+    "shaped:/3x3/null/959.0/null/959.0/49.32767/959.0/null/959.0/null/247.0",
     "shaped:/2x3/318.0/null/280.0/null/280.0/1174.0/972.0",
     "shaped:/1x2/5.32767/5.32767/280.0",
     "shaped:/1x1/17.0/5.0",
@@ -87,7 +174,9 @@
     "added": [],
     "tags": {},
     "resolutions": {},
-    "disabled": []
+    "disabled": [
+      "shaped:/3x3/null/959.0/null/959.0/49.32767/959.0/null/959.0/null/247.0"
+    ]
   },
   "hidden_stacks": []
 }

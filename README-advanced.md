@@ -212,7 +212,7 @@
 | `[农夫乐事]farmers-delight-1.0.1.jar` | `farmersdelight` | 1.0.1 | 作物 / 烹饪 / 村庄农田。**本机是补丁版**：重编 2 个类修掉「用刀杀任何动物必崩」，详见 README-mods.md 第十一节；依赖含水方块 1.0.1 |
 | `[初始建筑]fangzi-1.0.0.jar` | `fangzi` | 1.0.0 | 建筑 mod：`export` 打包建筑 / `spawn_Building` 一次性生成 |
 | `[可以坐]SitMod-1.0.1.jar` | `sit-mod` | 1.0.1 | 右键楼梯或台阶坐下 |
-| `[合成随机品质]RandomQualityCrafting-0.0.2.jar` | `randomqualitycrafting` | 0.0.2 | 合成产物随机品质 |
+| `[符文门寻路]MiteRuneJourney-0.1.0.jar` | `mite-rune-journey` | 0.1.0 | 符文门寻路罗盘：查询结构坐标并反推符文门四角摆法；配置 `config/mite-rune-journey/`；源码在独立仓库 `mod-src/mite-rune-journey/` |
 | `[含水方块]waterlogged-blocks-1.0.1.jar` | `waterlogged_blocks` | 1.0.1 | 高版本的含水方块行为；是 CFM 与农夫乐事的前置 |
 | `[搬运]carryon-1.0.7.jar` | `carryon` | 1.0.7 | 搬运方块实体与生物 |
 | `[游戏规则配置]GameRuleConfig-1.1.0+FML3.2.2-Universal.jar` | `gamerule_config` | 1.1.0 | 游戏规则配置界面；配置 `config/GameRules.json` |
@@ -222,6 +222,9 @@
 > **装过又卸掉的：`pog-loot`（PogLoot）。** 它出厂就把「超级时运」「动物/怪物/沙砾掉落概率最大化」
 > 全部开着，玩着很爽但破坏平衡太狠（所有东西必掉、撸沙砾必出物品、动物固定掉 3 个），
 > 已从整合包移除。jar 留在 `mods-disabled/` 备用。
+
+> **同样已移除：`randomqualitycrafting`（合成随机品质）。** 它会让「右键切换符文石合成」功能失效，
+> 已从 `mods/` 移除，jar 留在 `mods-disabled/` 备用；空出的名额由 `mite-rune-journey` 补上，mod 总数仍为 101。
 
 > **两个补丁 jar 是本机改过的第三方 mod**，不是上游原版：
 > `farmersdelight` 重编了 2 个类（`FutureMITEEntityLootCompat` / `FutureMITEAdvancementCompat`），

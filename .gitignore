@@ -87,3 +87,17 @@ mod-src/**/build/
 # 该文件里会写 LittleSkin 账号/密码/访问令牌，属于个人凭证，不进版本库。
 # 模板见 config/littleskin.properties.example
 config/littleskin.properties
+
+# ---------- AI 助手 mod（已拆为独立仓库）----------
+# 源码目录下有自己的 .git，父仓库不再跟踪，避免同一份代码出现两套历史。
+mod-src/mite-ai-assistant/
+# 该 mod 的构建产物（由它自己的 ./build.sh 生成，不随整合包入库）
+mods/\[AI助手\]MiteAIAssistant-*.jar
+# 该 mod 的运行时配置、IME 事件日志与原生库（首次启动生成 / 编译生成）
+config/mite-ai-assistant/
+
+# ---------- 符文门寻路 mod（独立仓库）----------
+# 源码目录下有自己的 .git，父仓库不跟踪，和 mite-ai-assistant 保持一致。
+# 构建产物 mods/[符文门寻路]MiteRuneJourney-*.jar 与运行配置仍随整合包入库。
+mod-src/mite-rune-journey/
+

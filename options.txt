@@ -40,7 +40,7 @@ incompatibleResourcePacks:[]
 fovSetting:70.0
 renderDistance:8
 maxFps:120
-soundCategory_master:1.0
+soundCategory_master:0.0
 soundCategory_music:1.0
 soundCategory_record:1.0
 soundCategory_weather:1.0
@@ -60,8 +60,9 @@ directionalAudio:false
 showSubtitles:false
 musicFrequency:0
 chatWidth:1.0
+key_key.fart.desc:34
 key_key.attack:-100
-key_key.use:-99
+key_key.use:219
 key_key.forward:17
 key_key.left:30
 key_key.back:31
@@ -78,6 +79,8 @@ key_key.toggleRun:15
 key_key.zoom:44
 key_key.redrawChunks:19
 key_key.categories.goki_stats:ui.opmenu.name:21
+key_key.offhand.swap:33
+key_key.simplebackpack.open:48
 key_veinminer.key.enable:41
 key_keybind.baublesinventory:48
 key_key.hotbar.1:2
@@ -91,8 +94,12 @@ key_key.hotbar.8:9
 key_key.hotbar.9:10
 key_key.screenshot:60
 key_key.togglePerspective:63
+key_bgal.keybinding.name:68
 key_key.team.team_gui:24
 key_key.modmenu.open_menu:0
+key_key.autohome.back:12
+key_key.autohome.home:13
+key_key.autohome.setback:0
 key_key.child:46
 key_key.player_head_hud.minimap_name_toggle:62
 key_key.player_head_hud.overlay_toggle:65

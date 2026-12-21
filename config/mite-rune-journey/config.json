@@ -1,0 +1,4 @@
+{
+  "defaultRadius": 2000,
+  "structureFinderJar": "tools/miteStructureFinder.jar"
+}
