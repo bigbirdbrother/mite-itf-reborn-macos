@@ -69,6 +69,10 @@ mkdir -p "$PACK"/{minecraft,patches,libraries} "$OUT_DIR"
 # minecraft/ 前缀 = 实例的 gameDir (mods / config / options.txt / 资源包)
 cp -R "$GAME_DIR/mods"        "$PACK/minecraft/"
 cp -R "$GAME_DIR/config"      "$PACK/minecraft/"
+# AI 助手是本机自研开发中的 mod（jar 与 config/mite-ai-assistant 均被根仓库 .gitignore 排除），
+# 不进分享包，避免把本地知识库/输入法日志一起发出去。
+find "$PACK/minecraft/mods" -maxdepth 1 -name '*MiteAIAssistant-*.jar' -delete
+rm -rf "$PACK/minecraft/config/mite-ai-assistant"
 cp "$GAME_DIR/options.txt"   "$PACK/minecraft/"
 mkdir -p "$PACK/minecraft/resourcepacks"
 cp "$GAME_DIR/resourcepacks/"*.zip "$PACK/minecraft/resourcepacks/" 2>/dev/null || true
