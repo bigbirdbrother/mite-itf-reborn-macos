@@ -12,6 +12,8 @@
 | 实例日志 | `/Users/bigbirdbrother/Game/mc/instances/MITE-ITF-Reborn-17.3.4/logs/latest.log` |
 | 打包脚本 | `share/build-xmcl-pack.sh` |
 | 打包产物 | `share/MITE-ITF-Reborn-17.3.5-xmcl.zip` |
+| 版本 / mod 数 / 禁止项常量 | `share/pack.env` |
+| 包体校验 / 发版 | `share/verify-pack.sh`、`share/release.sh`、`docs/release.md` |
 
 ## 规则
 
@@ -21,8 +23,19 @@
   需要把 jar 或配置同步回仓库对应目录，再重新打包，否则包里不会有。
 - 同步时用 `cp` 并校验两边的 SHA-1 / 内容一致；不要只改实例。
 - 实例目录是游玩环境，仓库目录是版本管理与发布源；两者不要混用。
-- 当前整合包版本：ITF-Reborn **17.3.5**（Minecraft 1.6.4-MITE 只是底层客户端版本）。
-- 发布仓库：`bigbirdbrother/mite-itf-reborn-macos`，最新 release tag 为 `v17.3.5`。
+- 当前整合包版本常量、预期 mod 数见 `share/pack.env`（当前 17.3.5 / 101）；Minecraft 1.6.4-MITE 只是底层客户端版本。
+- 发布仓库：`bigbirdbrother/mite-itf-reborn-macos`，最新 release tag 为 `v17.3.5`。**发版流程（打包、校验、上传、更新 notes）见 `docs/release.md`**；改版本或增删 mod 时同步更新 `share/pack.env` 与文档计数。
+- 一次性原型/草稿放 `.scratch/` 或 `share/prototype-*/`（已忽略，不进包）；不要混进 `mods/`、`config/`。
+
+## 自研 mod 与仓库边界
+
+| 目录 | 仓库归属 | 进分享包？ |
+|---|---|---|
+| `mod-src/mite-rune-journey/` | 独立 git 仓库，父仓库 `.gitignore` 忽略 | 是：`mods/[符文门寻路]MiteRuneJourney-*.jar` + `config/mite-rune-journey/` |
+| `mod-src/mite-ai-assistant/` | 独立 git 仓库，父仓库 `.gitignore` 忽略 | 否：仅本地开发，jar 与 `config/mite-ai-assistant/` 被打包脚本剔除 |
+| `mod-src/littleskin/` | 源码由父仓库跟踪 | 是：`mods/LittleSkinLoader-*.jar` |
+
+子 mod 仓库有自己的 `AGENTS.md`；改动只在其仓库提交。父仓库的提交/打包/发布只在用户明确要求时执行。
 
 ## Agent skills
 

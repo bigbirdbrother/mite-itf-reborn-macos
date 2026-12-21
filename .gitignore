@@ -96,6 +96,11 @@ mods/\[AI助手\]MiteAIAssistant-*.jar
 # 该 mod 的运行时配置、IME 事件日志与原生库（首次启动生成 / 编译生成）
 config/mite-ai-assistant/
 
+# ---------- 一次性原型 / 草稿 ----------
+# 可视化原型放这里，不提交、不进 mods/config、不进分享包
+.scratch/
+share/prototype-*/
+
 # ---------- 符文门寻路 mod（独立仓库）----------
 # 源码目录下有自己的 .git，父仓库不跟踪，和 mite-ai-assistant 保持一致。
 # 构建产物 mods/[符文门寻路]MiteRuneJourney-*.jar 与运行配置仍随整合包入库。

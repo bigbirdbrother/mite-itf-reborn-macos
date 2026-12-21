@@ -55,11 +55,13 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=pack.env
+source "$HERE/pack.env"
 GAME_DIR="${GAME_DIR:-$(cd "$HERE/.." && pwd)}"
 OUT_DIR="${OUT_DIR:-$HERE}"
 WORK="$(mktemp -d)"
-PACK="$WORK/MITE-ITF-Reborn-17.3.5-xmcl"
-ZIP="$OUT_DIR/MITE-ITF-Reborn-17.3.5-xmcl.zip"
+PACK="$WORK/$PACK_ID"
+ZIP="$OUT_DIR/$PACK_ZIP"
 
 trap 'cd /; rm -rf "$WORK" 2>/dev/null || true' EXIT
 
@@ -73,6 +75,7 @@ cp -R "$GAME_DIR/config"      "$PACK/minecraft/"
 # 不进分享包，避免把本地知识库/输入法日志一起发出去。
 find "$PACK/minecraft/mods" -maxdepth 1 -name '*MiteAIAssistant-*.jar' -delete
 rm -rf "$PACK/minecraft/config/mite-ai-assistant"
+rm -rf "$PACK/minecraft/config/spark/tmp" "$PACK/minecraft/config/spark/tmp-client"
 cp "$GAME_DIR/options.txt"   "$PACK/minecraft/"
 mkdir -p "$PACK/minecraft/resourcepacks"
 cp "$GAME_DIR/resourcepacks/"*.zip "$PACK/minecraft/resourcepacks/" 2>/dev/null || true
@@ -247,10 +250,10 @@ copy_local_lib "net.java.jinput" "jinput-platform" "2.0.5:natives-linux" \
   "$LIBCACHE/jinput-platform-natives-linux.jar"
 
 # ---------------------------------------------------------------- 3. 版本 patch
-python3 - "$PACK" "$LIBCACHE" <<'PY'
+python3 - "$PACK" "$LIBCACHE" "$PACK_VERSION" <<'PY'
 import hashlib, json, os, sys
 
-pack, libcache = sys.argv[1], sys.argv[2]
+pack, libcache, PACK_VERSION = sys.argv[1], sys.argv[2], sys.argv[3]
 
 def sha1(path):
     h = hashlib.sha1()
@@ -374,8 +377,8 @@ libraries.append(native_entry(
 patch = {
     "formatVersion": 1,
     "uid": "net.minecraft",
-    "version": "ITF-Reborn-17.3.5",
-    "name": "MITE ITF-Reborn 17.3.5",
+    "version": f"ITF-Reborn-{PACK_VERSION}",
+    "name": f"MITE ITF-Reborn {PACK_VERSION}",
     # FishModLoader 的 relaunch 入口, 不是原版 Main
     "mainClass": "net.xiaoyu233.fml.relaunch.client.Main",
     # legacy 1.6.4 参数格式 (XMCL 会把 minecraftArguments 转成 arguments)
@@ -415,13 +418,13 @@ with open(os.path.join(pack, 'patches', 'net.minecraft.json'), 'w') as f:
 with open(os.path.join(pack, 'mmc-pack.json'), 'w') as f:
     json.dump({
         "formatVersion": 1,
-        "components": [{"uid": "net.minecraft", "version": "ITF-Reborn-17.3.5"}],
+        "components": [{"uid": "net.minecraft", "version": f"ITF-Reborn-{PACK_VERSION}"}],
         "instance_type": "minecraft",
     }, f, indent=2)
 
 with open(os.path.join(pack, 'instance.cfg'), 'w') as f:
-    f.write("""[Instance]
-name=MITE-ITF-Reborn-17.3.5
+    f.write(f"""[Instance]
+name=MITE-ITF-Reborn-{PACK_VERSION}
 iconKey=minecraft
 OverrideCommands=false
 MinMemAlloc=2048
@@ -447,20 +450,41 @@ if [ -f "$NM" ] && grep -qE '"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-' "$NM"; then
   echo "⚠️ 打包中止: config/netmusic-player-vip-cookies.json 仍含玩家 cookie" >&2
   SEC_FAIL=1
 fi
+MOD_COUNT="$(find "$PACK/minecraft/mods" -maxdepth 1 -type f -name '*.jar' | wc -l | tr -d ' ')"
+if [ "$MOD_COUNT" -ne "$EXPECTED_MOD_COUNT" ]; then
+  echo "⚠️ 打包中止: 包内 mod 数量为 $MOD_COUNT，预期 $EXPECTED_MOD_COUNT（见 share/pack.env）" >&2
+  SEC_FAIL=1
+fi
+for kw in $FORBIDDEN_MOD_KEYWORDS; do
+  if find "$PACK/minecraft/mods" -maxdepth 1 -type f -iname "*${kw}*" | grep -q .; then
+    echo "⚠️ 打包中止: mods/ 里出现禁止进包的 mod: $kw" >&2
+    SEC_FAIL=1
+  fi
+done
+for rel in $FORBIDDEN_CONFIG_PATHS; do
+  if [ -e "$PACK/minecraft/config/$rel" ]; then
+    echo "⚠️ 打包中止: config/ 里出现禁止进包的路径: $rel" >&2
+    SEC_FAIL=1
+  fi
+done
+if find "$PACK/minecraft/config" -type f -name '*.log' | grep -q .; then
+  echo "⚠️ 打包中止: config/ 里仍有日志文件（*.log）" >&2
+  SEC_FAIL=1
+fi
 if [ "$SEC_FAIL" -ne 0 ]; then
-  echo "分享包已中止生成, 请先清理个人凭证。" >&2
+  echo "分享包已中止生成, 请先清理个人凭证/禁止文件。" >&2
   exit 1
 fi
-echo "✔ 凭证检查通过 (LittleSkin / NetMusic 均为空模板)"
+echo "✔ 输入检查通过: $MOD_COUNT 个 mod / 无禁止 mod 与日志 / 凭证为空模板"
 
 # ---------------------------------------------------------------- 4. 打包
 # 用 python 的 zipfile 而不是 macOS 自带的 zip:
 # Info-ZIP 会把非 ASCII 文件名按本地代码页(GBK)存进包, 解压出来是乱码。
-python3 - "$WORK" "$ZIP" <<'PY'
+python3 - "$WORK" "$ZIP" "$PACK_ID" <<'PY'
 import os, sys, zipfile
 
-work, zip_path = sys.argv[1], sys.argv[2]
-root = os.path.join(work, 'MITE-ITF-Reborn-17.3.5-xmcl')
+work, zip_path, pack_id = sys.argv[1], sys.argv[2], sys.argv[3]
+root = os.path.join(work, pack_id)
 if os.path.exists(zip_path):
     os.remove(zip_path)
 count = 0
@@ -477,3 +501,6 @@ print(f"已生成: {zip_path}")
 print(f"大小: {os.path.getsize(zip_path) / 1024 / 1024:.0f}M")
 print(f"文件数: {count}")
 PY
+
+# 对最终 zip 再做一次独立校验（mod 数量、禁止项、凭证、文档计数）
+"$OUT_DIR/verify-pack.sh" "$ZIP"
