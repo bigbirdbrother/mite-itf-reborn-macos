@@ -73,7 +73,7 @@ cp -R "$GAME_DIR/mods"        "$PACK/minecraft/"
 cp -R "$GAME_DIR/config"      "$PACK/minecraft/"
 # AI 助手是本机自研开发中的 mod（jar 与 config/mite-ai-assistant 均被根仓库 .gitignore 排除），
 # 不进分享包，避免把本地知识库/输入法日志一起发出去。
-find "$PACK/minecraft/mods" -maxdepth 1 -name '*MiteAIAssistant-*.jar' -delete
+find "$PACK/minecraft/mods" -maxdepth 1 \( -name '*MiteAIAssistant-*.jar' -o -name '*MagicConchAIAssistant-*.jar' \) -delete
 rm -rf "$PACK/minecraft/config/mite-ai-assistant"
 rm -rf "$PACK/minecraft/config/spark/tmp" "$PACK/minecraft/config/spark/tmp-client"
 cp "$GAME_DIR/options.txt"   "$PACK/minecraft/"

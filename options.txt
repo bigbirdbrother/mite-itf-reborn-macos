@@ -40,7 +40,7 @@ incompatibleResourcePacks:[]
 fovSetting:70.0
 renderDistance:8
 maxFps:120
-soundCategory_master:0.0
+soundCategory_master:1.0
 soundCategory_music:1.0
 soundCategory_record:1.0
 soundCategory_weather:1.0
@@ -55,7 +55,7 @@ transparentBackground:true
 highlightButtonText:true
 deferChunkUpdates:true
 bgsSlowChunkLoadingMigration:true
-soundDevice:
+soundDevice:QWlyIFBybyA0
 directionalAudio:false
 showSubtitles:false
 musicFrequency:0

@@ -196,14 +196,13 @@
 > 会改地形。**已经生成的老世界不会追溯改写**，只有新开的区块会带上它们的地形；
 > 装了之后再删掉某个 mod，旧世界里可能残留它的方块和物品（会变成未知方块），想干净回退请重开世界。
 
-### 再新增的 15 个 mod（2026-12-13 实测）
+### 再新增的 14 个 mod（2026-12-13 实测）
 
 从 R196 可用目录里补装的第二批。这一批**实测全部可跑**：启动正常、进游戏正常、
 用刀杀动物不再闪退，种菜触发成就判定也不再报错。
 
 | mod 文件 | mod id | 版本 | 说明 |
 |---|---|---|---|
-| `BetterGrassAndLeaves-1.0.0.jar` | `bgal` | 1.0.0 | 更好的草与树叶（摇曳、破碎、血迹效果）；依赖 forge_config；配置 `config/BetterGrassAndLeavesMod.cfg` |
 | `InfernalMobs-1.6.6-beta2.jar` | `infernalmobs` | 1.6.6-beta2 | 精英 / 地狱怪变体，会额外掉装备；配置 `config/InfernalMobs.cfg` |
 | `MiTE-Atmos [1.0.0].jar` | `miteatmos` | 1.0.0 | MAtmos 的移植（材质与光影）；macOS 上 OpenGL 只有 2.1，实际观感有限 |
 | `PogWorld-1.1.0.jar` | `pogworld` | 1.1.0 | 结构生成参数微调。**本机是补丁版**：16→15 个 mixin（摘掉与 `FutureMITE` 抢同一个 `@Redirect` 调用点的村庄 mixin），详见 README-mods.md 第十一节 |
@@ -224,10 +223,14 @@
 > 已从整合包移除。jar 留在 `mods-disabled/` 备用。
 
 > **同样已移除：`randomqualitycrafting`（合成随机品质）。** 它会让「右键切换符文石合成」功能失效，
-> 已从 `mods/` 移除，jar 留在 `mods-disabled/` 备用；空出的名额由 `mite-rune-journey` 补上，mod 总数仍为 101。
+> 已从 `mods/` 移除，jar 留在 `mods-disabled/` 备用；空出的名额由 `mite-rune-journey` 补上，mod 总数为 101。
+
+> **同样已移除：`BetterGrassAndLeaves`（更好的草与树叶）。** 已从 `mods/` 移除，jar 留在 `mods-disabled/` 备用。
 
 > **两个补丁 jar 是本机改过的第三方 mod**，不是上游原版：
 > `farmersdelight` 重编了 2 个类（`FutureMITEEntityLootCompat` / `FutureMITEAdvancementCompat`），
+> 另外把 `FDEntityDrops$1` 的掉落判定从 `ItemKnife` 放宽到 `ItemDagger`（让 MITE 匕首也按小刀掉落火腿），
+> 并移除了农夫乐事自带的 8 个刀类合成配方（避免与 MITE 匕首/小刀合成表冲突）；
 > `pogworld` 只改了 `pogworld.mixins.json`。根因、验证方式与回退命令见
 > [README-mods.md 第十一节](README-mods.md)。**上游至今没有修好的发布版**。
 

@@ -3,6 +3,228 @@
   "lookup_history": [
     {
       "type": "item",
+      "id": "id:1033",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:2658",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:1050",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:58",
+      "meta": 4
+    },
+    {
+      "type": "item",
+      "id": "id:4563",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:3101",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:351",
+      "meta": 5
+    },
+    {
+      "type": "item",
+      "id": "id:35",
+      "meta": 1
+    },
+    {
+      "type": "item",
+      "id": "id:25",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:24",
+      "meta": 2
+    },
+    {
+      "type": "item",
+      "id": "id:35",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:3237",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:50",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:58",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:58",
+      "meta": 11
+    },
+    {
+      "type": "item",
+      "id": "id:4678",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4730",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4681",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4670",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:29",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:35",
+      "meta": 5
+    },
+    {
+      "type": "item",
+      "id": "id:58",
+      "meta": 14
+    },
+    {
+      "type": "item",
+      "id": "id:58",
+      "meta": 2
+    },
+    {
+      "type": "item",
+      "id": "id:47",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:61",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:49",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:3261",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4373",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4343",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4308",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:2546",
+      "meta": 2
+    },
+    {
+      "type": "item",
+      "id": "id:2546",
+      "meta": 9
+    },
+    {
+      "type": "item",
+      "id": "id:4309",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4296",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4317",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4759",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4320",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4321",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4304",
+      "meta": 0,
+      "amount": 64
+    },
+    {
+      "type": "item",
+      "id": "id:964",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:959",
+      "meta": 0,
+      "amount": 64
+    },
+    {
+      "type": "item",
+      "id": "id:967",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4376",
+      "meta": 0
+    },
+    {
+      "type": "item",
+      "id": "id:4335",
+      "meta": 0
+    },
+    {
+      "type": "item",
       "id": "id:345",
       "meta": 0
     },
@@ -130,11 +352,6 @@
     },
     {
       "type": "item",
-      "id": "id:58",
-      "meta": 0
-    },
-    {
-      "type": "item",
       "id": "id:35",
       "meta": 13
     },
@@ -145,19 +362,16 @@
     },
     {
       "type": "item",
-      "id": "id:50",
-      "meta": 0,
-      "amount": 2
-    },
-    {
-      "type": "item",
       "id": "id:17",
       "meta": 0,
       "amount": 3
     }
   ],
   "craft_history": [
-    "shaped:/3x3/null/247.32767/null/247.32767/345.0/247.32767/null/247.32767/null/4678.0",
+    "shaped:/1x2/962.0/280.0/1033.0",
+    "shaped:/3x3/959.0/959.0/959.0/959.0/959.0/959.0/959.0/959.0/959.0/964.0",
+    "shaped:/2x2/966.0/334.0/280.0/5.0/58.8",
+    "shaped:/3x3/961.0/961.0/961.0/961.0/961.0/961.0/961.0/961.0/961.0/966.0",
     "shaped:/3x3/null/959.0/null/959.0/49.32767/959.0/null/959.0/null/247.0",
     "shaped:/2x3/318.0/null/280.0/null/280.0/1174.0/972.0",
     "shaped:/1x2/5.32767/5.32767/280.0",
@@ -175,6 +389,8 @@
     "tags": {},
     "resolutions": {},
     "disabled": [
+      "shaped:/2x2/964.0/334.0/280.0/5.0/58.9",
+      "shaped:/1x2/962.0/280.0/1033.0",
       "shaped:/3x3/null/959.0/null/959.0/49.32767/959.0/null/959.0/null/247.0"
     ]
   },
