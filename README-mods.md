@@ -23,7 +23,7 @@
 | 核心 mod | ITF-Reborn **17.3.5**（实例 `mods/` 里的核心 jar）· 百科词条 [MITE：重生](https://www.mcmod.cn/class/3288.html) |
 | 加载器 | FishModLoader 3.4.4 |
 | 关键前置 | rusted_iron_core 1.6.2、ManyLib 2.3.1、Baubles 1.1.3、Waila 2.0.8、EMI 1.1.27、BetterGameSetting 1.5.0.2、ForgeConfig 0.0.2 |
-| 实例规模 | 评估基线：`mods/` 下 **85** 个 jar（85 个不同 mod id，含核心与前置）。**2026-12-13 实装**：追加装了 16 个候选 mod（其中 `pog-loot` 装完当天又卸掉）→ **100** 个 jar / 100 个唯一 id。**2026-12-14** 再补装 `mite_tpa` → **101** 个 jar / 101 个唯一 id。**2026-12-19** 移除 `randomqualitycrafting`（会破坏右键切换符文石合成），补入自研 `mite-rune-journey` → 仍为 **101** 个 jar / 101 个唯一 id。**2026-12-28** 再补入自研 `mite-grill-compat`（按熔炉产物补 MITE 生↔熟火烤配对，让农夫乐事培根之类也能用羊毛烤肉法烤熟）→ **102** 个 jar / 102 个唯一 id。其中 **`pogworld` 与 `farmersdelight` 装的是本机自打的补丁版**（上游有 bug，装原版必崩，补丁内容与回退方式见第十一节）；**`pog-loot` 已从 `mods/` 移除**（破坏平衡，见第三档明细） |
+| 实例规模 | 评估基线：`mods/` 下 **85** 个 jar（85 个不同 mod id，含核心与前置）。**2026-12-13 实装**：追加装了 16 个候选 mod（其中 `pog-loot` 装完当天又卸掉）→ **100** 个 jar / 100 个唯一 id。**2026-12-14** 再补装 `mite_tpa` → **101** 个 jar / 101 个唯一 id。**2026-12-19** 移除 `randomqualitycrafting`（会破坏右键切换符文石合成），补入自研 `mite-rune-journey` → 仍为 **101** 个 jar / 101 个唯一 id。**2026-12-28** 再补入自研 `mite-grill-compat`（按熔炉产物补 MITE 生↔熟火烤配对，让农夫乐事培根之类也能用羊毛烤肉法烤熟）→ **102** 个 jar / 102 个唯一 id。**2026-12-28** 再补入自研 `mite-recipe-ban`（禁农夫乐事面团的熔炼产出，保留切意面与做饺子）→ **103** 个 jar / 103 个唯一 id。其中 **`pogworld` 与 `farmersdelight` 装的是本机自打的补丁版**（上游有 bug，装原版必崩，补丁内容与回退方式见第十一节）；**`pog-loot` 已从 `mods/` 移除**（破坏平衡，见第三档明细） |
 | 候选来源 | 本地 R196 可用 mod 目录：94 个文件（89 个 jar + 5 个说明）→ **76 个 mod id**（同 id 多版本已合并）。**已按本文档的档位拆成 10 个子目录**（`T0-零影响/` … `T5-颠覆/` `作弊-调试/` `装不上-重复旧版/` `macOS-不建议/` `仅服务端/`），目录说明见该目录下的 [分类索引.md](<../../Downloads/fml3.x加载器的mod(R196可用)/分类索引.md>) |
 
 ---
@@ -661,7 +661,7 @@ cp "mods-backup-before-patch-20261213/PogWorld-1.1.0.jar" mods/
 
 | # | 动作 | 期望 |
 |---|---|---|
-| 1 | 启动游戏 | 不崩；日志**预期** `Loading 103 mods`（上次 100 个 jar 报 102 条 = 99 个 mod + `fishmodloader` + `java` + `minecraft`，本次多一个 `pogworld` → 103）。`sodp` 的 `fml.mod.json` 写的是 `"environment": "server"`，**据此外推**客户端不会加载它 —— 日志里没有明说，只是没出现在列表中 |
+| 1 | 启动游戏 | 不崩；日志**预期** `Loading 106 mods`（103 个 mod + `fishmodloader` + `java` + `minecraft`）。`sodp` 的 `fml.mod.json` 写的是 `"environment": "server"`，**据此外推**客户端不会加载它 —— 日志里没有明说，只是没出现在列表中 |
 | 2 | 拿农夫乐事的**刀**杀牛 / 兔子 | 不崩；**兔子额外掉 1 张兔皮**（`dropScavengedRabbitHide` 保住了） |
 | 3 | 杀潜影（装了 `shulkerbox` 的话） | 潜影壳照掉（走反射路径） |
 | 4 | 种甜菜 / 任何作物触发 `plant_all_crops` 成就判定 | 不崩（原来这里会 `NoSuchFieldError`） |
