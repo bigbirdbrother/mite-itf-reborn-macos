@@ -2,5 +2,8 @@
   "enabled": true,
   "blockedNames": [
     "wheat_dough"
-  ]
+  ],
+  "blockedItemIds": [],
+  "scanIntervalTicks": 40,
+  "warnOnMiss": true
 }
