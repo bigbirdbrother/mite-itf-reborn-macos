@@ -212,6 +212,8 @@
 | `[初始建筑]fangzi-1.0.0.jar` | `fangzi` | 1.0.0 | 建筑 mod：`export` 打包建筑 / `spawn_Building` 一次性生成 |
 | `[可以坐]SitMod-1.0.1.jar` | `sit-mod` | 1.0.1 | 右键楼梯或台阶坐下 |
 | `[符文门寻路]MiteRuneJourney-0.1.0.jar` | `mite-rune-journey` | 0.1.0 | 符文门寻路罗盘：查询结构坐标并反推符文门四角摆法；配置 `config/mite-rune-journey/`；源码在独立仓库 `mod-src/mite-rune-journey/` |
+| `[火烤兼容]MiteGrillCompat-1.0.0.jar` | `mite-grill-compat` | 1.0.0 | 给「有熔炉产物、但没做 MITE 生↔熟配对」的食物补上火烤配对，让它们能用羊毛烤肉法烤熟（农夫乐事培根等）；配置 `config/mite-grill-compat/`；源码在独立仓库 `mod-src/mite-grill-compat/` |
+| `[配方禁用]MiteRecipeBan-1.0.0.jar` | `mite-recipe-ban` | 1.0.0 | 让农夫乐事面团不再有熔炼产出（保留切意面与做饺子），MITE 原生面团火烤出面包的正路不变；在熔炉表写入层拦截，规则可配置可关；配置 `config/mite-recipe-ban/`；源码在独立仓库 `mod-src/mite-recipe-ban/` |
 | `[含水方块]waterlogged-blocks-1.0.1.jar` | `waterlogged_blocks` | 1.0.1 | 高版本的含水方块行为；是 CFM 与农夫乐事的前置 |
 | `[搬运]carryon-1.0.7.jar` | `carryon` | 1.0.7 | 搬运方块实体与生物 |
 | `[游戏规则配置]GameRuleConfig-1.1.0+FML3.2.2-Universal.jar` | `gamerule_config` | 1.1.0 | 游戏规则配置界面；配置 `config/GameRules.json` |
