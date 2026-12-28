@@ -23,7 +23,7 @@
 | 核心 mod | ITF-Reborn **17.3.5**（实例 `mods/` 里的核心 jar）· 百科词条 [MITE：重生](https://www.mcmod.cn/class/3288.html) |
 | 加载器 | FishModLoader 3.4.4 |
 | 关键前置 | rusted_iron_core 1.6.2、ManyLib 2.3.1、Baubles 1.1.3、Waila 2.0.8、EMI 1.1.27、BetterGameSetting 1.5.0.2、ForgeConfig 0.0.2 |
-| 实例规模 | 评估基线：`mods/` 下 **85** 个 jar（85 个不同 mod id，含核心与前置）。**2026-12-13 实装**：追加装了 16 个候选 mod（其中 `pog-loot` 装完当天又卸掉）→ **100** 个 jar / 100 个唯一 id。**2026-12-14** 再补装 `mite_tpa` → **101** 个 jar / 101 个唯一 id。**2026-12-19** 移除 `randomqualitycrafting`（会破坏右键切换符文石合成），补入自研 `mite-rune-journey` → 仍为 **101** 个 jar / 101 个唯一 id。其中 **`pogworld` 与 `farmersdelight` 装的是本机自打的补丁版**（上游有 bug，装原版必崩，补丁内容与回退方式见第十一节）；**`pog-loot` 已从 `mods/` 移除**（破坏平衡，见第三档明细） |
+| 实例规模 | 评估基线：`mods/` 下 **85** 个 jar（85 个不同 mod id，含核心与前置）。**2026-12-13 实装**：追加装了 16 个候选 mod（其中 `pog-loot` 装完当天又卸掉）→ **100** 个 jar / 100 个唯一 id。**2026-12-14** 再补装 `mite_tpa` → **101** 个 jar / 101 个唯一 id。**2026-12-19** 移除 `randomqualitycrafting`（会破坏右键切换符文石合成），补入自研 `mite-rune-journey` → 仍为 **101** 个 jar / 101 个唯一 id。**2026-12-28** 再补入自研 `mite-grill-compat`（按熔炉产物补 MITE 生↔熟火烤配对，让农夫乐事培根之类也能用羊毛烤肉法烤熟）→ **102** 个 jar / 102 个唯一 id。其中 **`pogworld` 与 `farmersdelight` 装的是本机自打的补丁版**（上游有 bug，装原版必崩，补丁内容与回退方式见第十一节）；**`pog-loot` 已从 `mods/` 移除**（破坏平衡，见第三档明细） |
 | 候选来源 | 本地 R196 可用 mod 目录：94 个文件（89 个 jar + 5 个说明）→ **76 个 mod id**（同 id 多版本已合并）。**已按本文档的档位拆成 10 个子目录**（`T0-零影响/` … `T5-颠覆/` `作弊-调试/` `装不上-重复旧版/` `macOS-不建议/` `仅服务端/`），目录说明见该目录下的 [分类索引.md](<../../Downloads/fml3.x加载器的mod(R196可用)/分类索引.md>) |
 
 ---
@@ -502,7 +502,7 @@ MITE-ITF-Reborn 的「核心玩法」是这 6 条。任何 mod 好不好玩，�
 > 判据很明确：
 >
 > - **同一个目标类被多个 mod 注入 → 不要紧**。`@Inject` 在同一个点可以共存，多个 mod 一起改同一个类很常见
->   （本机 101 个 jar 里 `net.minecraft.ItemStack` 有 6 个 mod 注入、`net.minecraft.WorldServer` 有 6 个，都正常跑）。
+>   （本机 102 个 jar 里 `net.minecraft.ItemStack` 有 6 个 mod 注入、`net.minecraft.WorldServer` 有 6 个，都正常跑）。
 > - **两个 `@Redirect` / `@ModifyExpressionValue` 抢同一个调用点 → 炸**。Mixin 一个调用点只能有一个 redirector，
 >   后应用的那个会 0/1 命中然后直接抛 `InjectionError`。
 > - 谁赢取决于 **mixin 应用顺序**，和 jar 装的时间先后无关。

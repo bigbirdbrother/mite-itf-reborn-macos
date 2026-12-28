@@ -223,7 +223,7 @@ java.lang.NullPointerException: Cannot invoke "com.github.FlyBird.Tombstone.Tile
 
 ### 5. 已排除的干扰项
 
-- **`mite-ai-assistant`**：实例 `mods/` 下没有 `[AI助手]MiteAIAssistant-*.jar`（当前实例共 101 个 jar）；
+- **`mite-ai-assistant`**：实例 `mods/` 下没有 `[AI助手]MiteAIAssistant-*.jar`（当前实例共 102 个 jar）；
   崩溃会话 `2026-12-19-1.log.gz` 中 `miteime|mite-ai|AI助手` 匹配次数为 0，
   堆栈中也没有 `GuiChat` / `Minecraft.runTick` / `libmiteime.dylib` 相关帧。**与本次崩溃无关。**
 - **MithrilCore / Phosphor 线程警告**：`16:43:09` 传送后出现

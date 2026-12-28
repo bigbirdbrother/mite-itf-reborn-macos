@@ -1,6 +1,6 @@
 # 打包与发布（Release Runbook）
 
-版本号、资产名、预期 mod 数和禁止进包项统一在 `share/pack.env`；当前 `PACK_VERSION=17.3.5`、release tag `v17.3.5`、`EXPECTED_MOD_COUNT=101`。
+版本号、资产名、预期 mod 数和禁止进包项统一在 `share/pack.env`；当前 `PACK_VERSION=17.3.5`、release tag `v17.3.5`、`EXPECTED_MOD_COUNT=102`。
 
 ## 一键流程
 

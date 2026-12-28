@@ -106,3 +106,8 @@ share/prototype-*/
 # 构建产物 mods/[符文门寻路]MiteRuneJourney-*.jar 与运行配置仍随整合包入库。
 mod-src/mite-rune-journey/
 
+# ---------- 火烤兼容 mod（独立仓库）----------
+# 源码目录下有自己的 .git，父仓库不跟踪，和 mite-rune-journey 保持一致。
+# 构建产物 mods/[火烤兼容]MiteGrillCompat-*.jar 与运行配置仍随整合包入库。
+mod-src/mite-grill-compat/
+

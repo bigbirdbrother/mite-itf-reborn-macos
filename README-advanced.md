@@ -65,9 +65,9 @@
 
 **规矩：存版和回档前先退出游戏**（脚本会检测并在游戏运行时拒绝执行）。
 
-## 已安装的 mod（101 个）
+## 已安装的 mod（102 个）
 
-这 101 个 mod 的功能说明、前置与下载链接见 [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ)
+这 102 个 mod 的功能说明、前置与下载链接见 [MITE FML 模组介绍](https://www.kdocs.cn/l/cabc4n66CYbJ)
 （ModdedMITE 社区的 mod 总目录）。
 
 > 想继续加 mod，先看 **[README-mods.md](README-mods.md)**：R196 可用 mod 目录里
@@ -223,7 +223,7 @@
 > 已从整合包移除。jar 留在 `mods-disabled/` 备用。
 
 > **同样已移除：`randomqualitycrafting`（合成随机品质）。** 它会让「右键切换符文石合成」功能失效，
-> 已从 `mods/` 移除，jar 留在 `mods-disabled/` 备用；空出的名额由 `mite-rune-journey` 补上，mod 总数为 101。
+> 已从 `mods/` 移除，jar 留在 `mods-disabled/` 备用；空出的名额由 `mite-rune-journey` 补上，mod 总数为 102。
 
 > **同样已移除：`BetterGrassAndLeaves`（更好的草与树叶）。** 已从 `mods/` 移除，jar 留在 `mods-disabled/` 备用。
 
