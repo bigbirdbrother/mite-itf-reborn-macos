@@ -46,8 +46,11 @@ MITE 里有三样容易混的名字，**别混用**：
 
 | 名字 | 是什么 | 例 |
 |---|---|---|
-| 纹理名（`iconString`） | 图标/纹理标识串 | 农夫乐事面团 `food/wheat_dough`、原生面团 `food/dough` |
+| 纹理名（`iconString`） | 图标/纹理标识串 | 农夫乐事面团 `farmersdelight:wheat_dough`、原生面团 `food/dough` |
 | 未本地化名 | 显示名，多数模组会正经设置 | 农夫乐事的物品恒为 `"item.null"`（不可用） |
 | itemID | 数字 id | 农夫乐事是运行时动态分配的，跨版本会漂移（不可作主键） |
+
+注意**前缀因模组而异**：MITE 自带物品走 `food/` 前缀，农夫乐事的物品带自己的 mod 前缀
+（`farmersdelight:`）。所以认物品要用**后缀**，不要写死整串。
 
 项目自己的术语定义见根目录 `GLOSSARY.md`。

@@ -48,7 +48,7 @@ _Avoid_: 配方、熔炉配方
 _Avoid_: 配方、熔炉配方
 
 **纹理名**:
-MITE 给物品的图标标识串（农夫乐事面团是 `food/wheat_dough`，**原生面团**是 `food/dough`）；
+MITE 给物品的图标标识串（农夫乐事面团是 `farmersdelight:wheat_dough`，**原生面团**是 `food/dough`）；
 辨认「这是哪个物品」要靠它，不是靠未本地化名。
 _Avoid_: 未本地化名、物品 id
 
