@@ -111,3 +111,8 @@ mod-src/mite-rune-journey/
 # 构建产物 mods/[火烤兼容]MiteGrillCompat-*.jar 与运行配置仍随整合包入库。
 mod-src/mite-grill-compat/
 
+
+# ---------- 配方禁用 mod（独立仓库）----------
+# 源码目录下有自己的 .git，父仓库不跟踪，和 mite-grill-compat 保持一致。
+# 构建产物 mods/[配方禁用]MiteRecipeBan-*.jar 与运行配置仍随整合包入库。
+mod-src/mite-recipe-ban/

@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "blockedNames": [
+    "wheat_dough"
+  ]
+}
