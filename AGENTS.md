@@ -13,7 +13,8 @@
 | 打包脚本 | `share/build-xmcl-pack.sh` |
 | 打包产物 | `share/MITE-ITF-Reborn-17.3.5-xmcl.zip` |
 | 版本 / mod 数 / 禁止项常量 | `share/pack.env` |
-| 包体校验 / 发版 | `share/verify-pack.sh`、`share/release.sh`、`docs/release.md` |
+| 分享包契约校验（唯一实现） | `share/tools/pack-guard.py`（入口 `check-stage` 打包前 / `check-zip` 打包后） |
+| 包体校验 / 发版 | `share/verify-pack.sh`（转调 `check-zip`）、`share/release.sh`、`docs/release.md` |
 
 ## 规则
 

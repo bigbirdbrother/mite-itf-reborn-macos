@@ -2,6 +2,8 @@
 
 版本号、资产名、预期 mod 数和禁止进包项统一在 `share/pack.env`；当前 `PACK_VERSION=17.3.5`、release tag `v17.3.5`、`EXPECTED_MOD_COUNT=103`。
 
+分享包契约的唯一实现是 `share/tools/pack-guard.py`，入口 `check-stage`（打包前查暂存目录）与 `check-zip`（打包后查最终 zip），两个检查点跑同一套规则：打包脚本调 `check-stage`，`verify-pack.sh` 转调 `check-zip`。
+
 ## 一键流程
 
 ```bash
@@ -13,8 +15,8 @@
 ## 手动步骤
 
 1. **先提交并推送**工作区，再打包（避免 tag 对应提交与包不一致）。
-2. **打包**：`./share/build-xmcl-pack.sh`。脚本会把 `mods/`、`config/` 复制进包，自动剔除本地 AI 助手 mod/配置与 `spark/tmp*`，把凭证写成空模板，检查 mod 数与禁止项，最后调用 `verify-pack.sh`。
-3. **独立校验**（可单独跑）：`./share/verify-pack.sh [zip路径]`。它会确认：
+2. **打包**：`./share/build-xmcl-pack.sh`。脚本会把 `mods/`、`config/` 复制进包，自动剔除本地 AI 助手 mod/配置与 `spark/tmp*`，把凭证写成空模板；打包前调 `pack-guard.py check-stage` 校验暂存目录（mod 数、禁止项、凭证空模板、文档计数），打包后调 `verify-pack.sh`。
+3. **独立校验**（可单独跑）：`./share/verify-pack.sh [zip路径]`（转调 `pack-guard.py check-zip`）。它会确认：
    - 包内恰好 `EXPECTED_MOD_COUNT` 个 mod；
    - 不包含 `FORBIDDEN_MOD_KEYWORDS` / `FORBIDDEN_CONFIG_PATHS`、`mods-disabled/`、`config/**/*.log`；
    - LittleSkin 与 NetMusic 凭证为空模板；

@@ -437,45 +437,10 @@ MinecraftWinWidth=1280
 PY
 
 # ---------------------------------------------------------------- 3.5 发布前安全检查
-# 分享包绝不能带个人凭证。上面已经把两个凭证文件换成了空模板,
-# 这里再断言一次 —— 防止以后改脚本时漏掉覆盖步骤, 悄悄把凭证发出去。
-SEC_FAIL=0
-LS="$PACK/minecraft/config/littleskin.properties"
-if [ -f "$LS" ] && grep -qE '^(password|accessToken|account|profile|profileId)=[^[:space:]]' "$LS"; then
-  echo "⚠️ 打包中止: config/littleskin.properties 仍有非空凭证" >&2
-  SEC_FAIL=1
-fi
-NM="$PACK/minecraft/config/netmusic-player-vip-cookies.json"
-if [ -f "$NM" ] && grep -qE '"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-' "$NM"; then
-  echo "⚠️ 打包中止: config/netmusic-player-vip-cookies.json 仍含玩家 cookie" >&2
-  SEC_FAIL=1
-fi
-MOD_COUNT="$(find "$PACK/minecraft/mods" -maxdepth 1 -type f -name '*.jar' | wc -l | tr -d ' ')"
-if [ "$MOD_COUNT" -ne "$EXPECTED_MOD_COUNT" ]; then
-  echo "⚠️ 打包中止: 包内 mod 数量为 $MOD_COUNT，预期 $EXPECTED_MOD_COUNT（见 share/pack.env）" >&2
-  SEC_FAIL=1
-fi
-for kw in $FORBIDDEN_MOD_KEYWORDS; do
-  if find "$PACK/minecraft/mods" -maxdepth 1 -type f -iname "*${kw}*" | grep -q .; then
-    echo "⚠️ 打包中止: mods/ 里出现禁止进包的 mod: $kw" >&2
-    SEC_FAIL=1
-  fi
-done
-for rel in $FORBIDDEN_CONFIG_PATHS; do
-  if [ -e "$PACK/minecraft/config/$rel" ]; then
-    echo "⚠️ 打包中止: config/ 里出现禁止进包的路径: $rel" >&2
-    SEC_FAIL=1
-  fi
-done
-if find "$PACK/minecraft/config" -type f -name '*.log' | grep -q .; then
-  echo "⚠️ 打包中止: config/ 里仍有日志文件（*.log）" >&2
-  SEC_FAIL=1
-fi
-if [ "$SEC_FAIL" -ne 0 ]; then
-  echo "分享包已中止生成, 请先清理个人凭证/禁止文件。" >&2
-  exit 1
-fi
-echo "✔ 输入检查通过: $MOD_COUNT 个 mod / 无禁止 mod 与日志 / 凭证为空模板"
+# 分享包契约规则（mod 数、禁止 mod/配置路径、mods-disabled/、config 日志、
+# 凭证空模板、文档 mod 计数）唯一实现在 share/tools/pack-guard.py。
+# 这里只调它校验暂存目录，失败即中止，不会产出 zip。
+python3 "$HERE/tools/pack-guard.py" check-stage "$PACK" --game-dir "$GAME_DIR"
 
 # ---------------------------------------------------------------- 4. 打包
 # 用 python 的 zipfile 而不是 macOS 自带的 zip:
@@ -502,5 +467,5 @@ print(f"大小: {os.path.getsize(zip_path) / 1024 / 1024:.0f}M")
 print(f"文件数: {count}")
 PY
 
-# 对最终 zip 再做一次独立校验（mod 数量、禁止项、凭证、文档计数）
+# 打包后检查点：对最终 zip 再跑同一份分享包契约（verify-pack.sh 转调 pack-guard.py check-zip）
 "$OUT_DIR/verify-pack.sh" "$ZIP"
