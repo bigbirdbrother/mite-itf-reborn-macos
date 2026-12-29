@@ -250,10 +250,10 @@ copy_local_lib "net.java.jinput" "jinput-platform" "2.0.5:natives-linux" \
   "$LIBCACHE/jinput-platform-natives-linux.jar"
 
 # ---------------------------------------------------------------- 3. 版本 patch
-python3 - "$PACK" "$LIBCACHE" "$PACK_VERSION" <<'PY'
+python3 - "$PACK" "$LIBCACHE" "$PACK_VERSION" "$VERSION_ID" <<'PY'
 import hashlib, json, os, sys
 
-pack, libcache, PACK_VERSION = sys.argv[1], sys.argv[2], sys.argv[3]
+pack, libcache, PACK_VERSION, VERSION_ID = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 
 def sha1(path):
     h = hashlib.sha1()
@@ -377,7 +377,7 @@ libraries.append(native_entry(
 patch = {
     "formatVersion": 1,
     "uid": "net.minecraft",
-    "version": f"ITF-Reborn-{PACK_VERSION}",
+    "version": VERSION_ID,
     "name": f"MITE ITF-Reborn {PACK_VERSION}",
     # FishModLoader 的 relaunch 入口, 不是原版 Main
     "mainClass": "net.xiaoyu233.fml.relaunch.client.Main",
@@ -418,7 +418,7 @@ with open(os.path.join(pack, 'patches', 'net.minecraft.json'), 'w') as f:
 with open(os.path.join(pack, 'mmc-pack.json'), 'w') as f:
     json.dump({
         "formatVersion": 1,
-        "components": [{"uid": "net.minecraft", "version": f"ITF-Reborn-{PACK_VERSION}"}],
+        "components": [{"uid": "net.minecraft", "version": VERSION_ID}],
         "instance_type": "minecraft",
     }, f, indent=2)
 
