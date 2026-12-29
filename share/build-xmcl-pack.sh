@@ -445,10 +445,13 @@ python3 "$HERE/tools/pack-guard.py" check-stage "$PACK" --game-dir "$GAME_DIR"
 # ---------------------------------------------------------------- 4. 打包
 # 用 python 的 zipfile 而不是 macOS 自带的 zip:
 # Info-ZIP 会把非 ASCII 文件名按本地代码页(GBK)存进包, 解压出来是乱码。
-python3 - "$WORK" "$ZIP" "$PACK_ID" <<'PY'
+# 先写到 $WORK 暂存路径, 校验通过后才替换 $OUT_DIR 里的最终产物,
+# 这样校验失败或中途被中断都不会在 share/ 留下坏 zip。
+ZIP_TMP="$WORK/$PACK_ZIP"
+python3 - "$WORK" "$ZIP_TMP" "$PACK_ID" "$ZIP" <<'PY'
 import os, sys, zipfile
 
-work, zip_path, pack_id = sys.argv[1], sys.argv[2], sys.argv[3]
+work, zip_path, pack_id, display_path = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 root = os.path.join(work, pack_id)
 if os.path.exists(zip_path):
     os.remove(zip_path)
@@ -462,10 +465,11 @@ with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             full = os.path.join(base, name)
             z.write(full, os.path.relpath(full, work))
             count += 1
-print(f"已生成: {zip_path}")
+print(f"已生成: {display_path}")
 print(f"大小: {os.path.getsize(zip_path) / 1024 / 1024:.0f}M")
 print(f"文件数: {count}")
 PY
 
-# 打包后检查点：对最终 zip 再跑同一份分享包契约（verify-pack.sh 转调 pack-guard.py check-zip）
-"$OUT_DIR/verify-pack.sh" "$ZIP"
+# 打包后检查点：对暂存 zip 再跑同一份分享包契约（verify-pack.sh 转调 pack-guard.py check-zip）
+"$OUT_DIR/verify-pack.sh" "$ZIP_TMP"
+mv -f "$ZIP_TMP" "$ZIP"

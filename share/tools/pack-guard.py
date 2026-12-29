@@ -61,11 +61,11 @@ def load_pack_env(path=PACK_ENV):
     return values
 
 
-def entries_from_zip(zip_path, pack_id):
+def entries_from_zip(zip_path):
+    if not os.path.isfile(zip_path):
+        sys.exit(f"⚠️ 找不到待校验的 zip: {zip_path}")
     try:
         zf = zipfile.ZipFile(zip_path)
-    except FileNotFoundError:
-        sys.exit(f"⚠️ 找不到待校验的 zip: {zip_path}")
     except zipfile.BadZipFile as e:
         sys.exit(f"⚠️ 不是有效的 zip（{zip_path}）: {e}")
     names = zf.namelist()
@@ -190,7 +190,7 @@ def resolve_game_dir(cli_value):
 
 def cmd_check_zip(args, env):
     game_dir = resolve_game_dir(getattr(args, "game_dir", None))
-    names, read_entry = entries_from_zip(args.zip, env["PACK_ID"])
+    names, read_entry = entries_from_zip(args.zip)
     return check_contract(names, read_entry, env, game_dir, root_check=True, mode="zip")
 
 
